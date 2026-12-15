@@ -842,6 +842,222 @@ body.imlec-basili .imlec {
 	.filtre-dugme { padding: 0.65rem 0.9rem; }
 }
 
+/* =========================================================
+   7. AYNA (SANAL DENEME)
+   Altın kemer çerçeveli ayna; içindeki tuvale portre ve
+   seçilen ton çizilir.
+   ========================================================= */
+.ayna {
+	padding: 8rem 0;
+	background: radial-gradient(ellipse at 30% 50%, #17120C 0%, var(--zemin) 60%);
+	overflow: hidden;
+}
+
+:root[data-tema="inci"] .ayna { background: var(--zemin-ara); }
+
+.ayna-ic {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 5rem;
+	align-items: center;
+}
+
+.ayna-ic > * { min-width: 0; }
+
+.ayna-cerceve {
+	position: relative;
+	width: min(460px, 100%);
+	margin-inline: auto;
+	padding: 7px;
+	border-radius: 999px 999px 26px 26px;
+	background: linear-gradient(150deg, #F6E7C1, #B8904F 30%, #FFF1C9 52%, #9C7536 78%, #E9D29A);
+	box-shadow: 0 50px 100px -30px rgba(0, 0, 0, 0.85), 0 0 90px -10px rgba(201, 169, 110, 0.35);
+}
+
+/* Aynanın arkasında hafif bir hale */
+.ayna-cerceve::before {
+	content: "";
+	position: absolute;
+	inset: -14%;
+	z-index: -1;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(201, 169, 110, 0.18), transparent 65%);
+}
+
+.ayna-cam {
+	position: relative;
+	aspect-ratio: 3 / 4;
+	overflow: hidden;
+	border-radius: 999px 999px 20px 20px;
+	background: #0E0C0A;
+}
+
+.ayna-cam canvas {
+	width: 100%;
+	height: 100%;
+	display: block;
+	object-fit: cover;
+}
+
+/* Cam parlaması: aynanın üstünden geçen ince ışık */
+.ayna-cam::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.10) 45%, transparent 55%);
+	background-size: 250% 100%;
+	animation: ayna-parlama 7s ease-in-out infinite;
+}
+
+@keyframes ayna-parlama {
+	0%, 60% { background-position: 120% 0; }
+	100%    { background-position: -120% 0; }
+}
+
+.ayna-durum {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	gap: 1rem;
+	background: rgba(10, 9, 8, 0.55);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	color: #E8D3A2;
+	font-family: var(--font-body);
+	font-size: 0.75rem;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	transition: opacity 0.6s;
+}
+
+.ayna-durum.gizli { opacity: 0; pointer-events: none; }
+
+.ayna-yukleniyor {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	border: 1px solid rgba(232, 211, 162, 0.25);
+	border-top-color: #E8D3A2;
+	animation: halka-don 1s linear infinite;
+}
+
+.ayna-karsilastir {
+	position: absolute;
+	left: 50%;
+	bottom: 1.2rem;
+	transform: translateX(-50%);
+	padding: 0.6rem 1.2rem;
+	border-radius: 40px;
+	border: 1px solid rgba(232, 211, 162, 0.5);
+	background: rgba(10, 9, 8, 0.5);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	color: #F3ECE0;
+	font-family: var(--font-body);
+	font-size: 0.62rem;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.koleksiyon-h2 em {
+	font-style: italic;
+	color: var(--color-gold);
+}
+
+.ayna-aciklama {
+	max-width: 440px;
+	margin: 1.6rem 0 2.2rem;
+	font-family: var(--font-body);
+	line-height: 1.9;
+	color: var(--metin-soft);
+}
+
+.ayna-sekmeler {
+	display: inline-flex;
+	gap: 0.4rem;
+	padding: 0.35rem;
+	border-radius: 60px;
+	border: 1px solid var(--cizgi);
+}
+
+.ayna-tonlar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.9rem;
+	margin: 2rem 0 1rem;
+}
+
+/* Yalnızca seçili bölgenin tonları görünür */
+.ayna-tonlar[data-bolge="dudak"] .ton-sec[data-bolge="goz"],
+.ayna-tonlar[data-bolge="goz"] .ton-sec[data-bolge="dudak"] { display: none; }
+
+.ton-sec {
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	border: 0;
+	cursor: pointer;
+	background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.35), transparent 40%), var(--ton);
+	box-shadow: 0 0 0 3px var(--zemin), 0 0 0 4px var(--cizgi);
+	transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.ton-sec:hover { transform: translateY(-3px); }
+
+.ton-sec.secili {
+	box-shadow: 0 0 0 3px var(--zemin), 0 0 0 5px var(--color-gold), 0 8px 24px -6px var(--ton);
+	transform: scale(1.08);
+}
+
+.ayna-secili {
+	min-height: 1.6em;
+	font-family: var(--font-display);
+	font-size: 1.5rem;
+	color: var(--metin);
+}
+
+.ayna-yogunluk {
+	display: flex;
+	align-items: center;
+	gap: 1.2rem;
+	margin: 1.4rem 0 2.4rem;
+	max-width: 380px;
+	font-family: var(--font-body);
+	font-size: 0.68rem;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--metin-soft);
+}
+
+.ayna-yogunluk input {
+	flex: 1;
+	accent-color: var(--color-gold);
+}
+
+.ayna-butonlar {
+	display: flex;
+	align-items: center;
+	gap: 2rem;
+}
+
+.ayna-butonlar .link-kesfet {
+	background: none;
+	border-width: 0 0 1px;
+	cursor: pointer;
+}
+
+:root[data-tema="gece"] .ayna .btn-cam { color: #F3ECE0; }
+
+@media (max-width: 960px) {
+	.ayna-ic { grid-template-columns: 1fr; gap: 3rem; }
+	.ayna-cerceve { width: min(360px, 100%); }
+}
+
 /* Hareket azaltma tercihi olanlara saygı */
 @media (prefers-reduced-motion: reduce) {
 	.acilis { display: none; }
