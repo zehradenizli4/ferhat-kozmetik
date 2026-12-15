@@ -193,3 +193,74 @@
       });
    });
 })();
+/* ---------- 6. Hikâye ----------
+   Manifesto kelimelere bölünür; bölüm ekranda ilerledikçe
+   kelimeler sırayla aydınlanır. Fotoğraf hafif paralaks yapar,
+   sayaçlar görününce sıfırdan sayar. */
+(function hikaye() {
+   const manifesto = document.getElementById('manifesto');
+   if (!manifesto) return;
+
+   const vurgular = ['kimyagerdi.', 'şiir', 'bilim', 'sanattır.'];
+   manifesto.innerHTML = manifesto.textContent.trim().split(/\s+/)
+      .map(k => `<span${vurgular.includes(k) ? ' class="vurgu"' : ''}>${k}</span>`)
+      .join(' ');
+   const kelimeler = manifesto.querySelectorAll('span');
+   const foto = document.querySelector('.hikaye-foto.ana img');
+
+   function guncelle() {
+      const kutu = manifesto.getBoundingClientRect();
+      const ekran = window.innerHeight;
+      // Paragraf ekranın altından girip ortasına gelene kadar 0 → 1
+      const oran = Math.min(1, Math.max(0, (ekran * 0.9 - kutu.top) / (ekran * 0.55)));
+      const yanacak = Math.round(oran * kelimeler.length);
+      kelimeler.forEach((k, i) => k.classList.toggle('yandi', i < yanacak));
+
+      if (foto) {
+         const f = foto.parentElement.getBoundingClientRect();
+         const merkez = (f.top + f.height / 2 - ekran / 2) / ekran;
+         foto.style.setProperty('--paralaks', (merkez * -40).toFixed(1) + 'px');
+      }
+   }
+   window.addEventListener('scroll', guncelle, { passive: true });
+   guncelle();
+
+   // Sayaçlar: bir kez, ekrana girince say
+   const sayaclar = document.querySelectorAll('[data-sayac]');
+   const gozcu = new IntersectionObserver(girdiler => {
+      girdiler.forEach(girdi => {
+         if (!girdi.isIntersecting) return;
+         gozcu.unobserve(girdi.target);
+         const hedef = +girdi.target.dataset.sayac;
+         const ek = girdi.target.dataset.ek || '';
+         const sure = 1800;
+         const bas = performance.now();
+         (function say(simdi) {
+            const t = Math.min(1, (simdi - bas) / sure);
+            const yumusak = 1 - Math.pow(1 - t, 3);
+            girdi.target.textContent = Math.round(hedef * yumusak).toLocaleString('tr-TR') + (t === 1 ? ek : '');
+            if (t < 1) requestAnimationFrame(say);
+         })(bas);
+      });
+   }, { threshold: 0.6 });
+   sayaclar.forEach(s => gozcu.observe(s));
+})();
+
+/* ---------- 7. Koku piramidi ----------
+   Uzun bölümün ne kadarının kaydırıldığını 0-1 arası hesaplar,
+   --ilerleme değişkenine ve data-asama'ya yazar. */
+(function piramit() {
+   const bolum = document.querySelector('.piramit');
+   if (!bolum) return;
+
+   function guncelle() {
+      const kutu = bolum.getBoundingClientRect();
+      const yol = kutu.height - window.innerHeight;
+      const oran = Math.min(1, Math.max(0, -kutu.top / yol));
+      bolum.style.setProperty('--ilerleme', oran.toFixed(3));
+      bolum.dataset.asama = oran < 0.02 ? 0 : Math.min(3, Math.floor(oran * 3) + 1);
+   }
+   window.addEventListener('scroll', guncelle, { passive: true });
+   window.addEventListener('resize', guncelle);
+   guncelle();
+})();

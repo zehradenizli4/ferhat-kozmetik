@@ -1058,6 +1058,352 @@ body.imlec-basili .imlec {
 	.ayna-cerceve { width: min(360px, 100%); }
 }
 
+/* =========================================================
+   8. HİKÂYE
+   Manifesto kelime kelime aydınlanır (JS her kelimeyi bir
+   <span>'e sarar ve kaydırma ilerledikçe "yandi" sınıfı ekler).
+   ========================================================= */
+.hikaye {
+	padding: 9rem 0;
+	background: var(--zemin);
+}
+
+.hikaye-ic {
+	display: grid;
+	grid-template-columns: 0.9fr 1.1fr;
+	gap: 6rem;
+	align-items: center;
+}
+
+.hikaye-ic > * { min-width: 0; }
+
+.hikaye-gorseller {
+	position: relative;
+	padding: 0 3rem 5rem 0;
+}
+
+.hikaye-foto {
+	overflow: hidden;
+	border-radius: 999px 999px 22px 22px;
+	border: 1px solid var(--cizgi);
+}
+
+.hikaye-foto img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transform: scale(1.15) translateY(var(--paralaks, 0px));
+}
+
+.hikaye-foto.ana { aspect-ratio: 3 / 4; }
+
+.hikaye-foto.kucuk {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: 46%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	border: 6px solid var(--zemin);
+	box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+}
+
+/* Dönen yazılı mühür */
+.hikaye-muhur {
+	position: absolute;
+	top: 8%;
+	right: 2%;
+	width: 120px;
+	height: 120px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--zemin) 70%, transparent);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	border: 1px solid var(--cizgi);
+}
+
+.hikaye-muhur svg {
+	position: absolute;
+	inset: 0;
+	animation: halka-don 24s linear infinite;
+}
+
+.hikaye-muhur text {
+	fill: var(--color-gold);
+	font-family: var(--font-body);
+	font-size: 9px;
+	letter-spacing: 1px;
+}
+
+.hikaye-muhur b {
+	font-family: var(--font-display);
+	font-size: 2.2rem;
+	font-weight: 400;
+	font-style: italic;
+	color: var(--color-gold);
+}
+
+.manifesto {
+	margin: 1.8rem 0 2.5rem;
+	font-family: var(--font-display);
+	font-weight: 300;
+	font-size: clamp(1.8rem, 2.8vw, 2.7rem);
+	line-height: 1.35;
+	color: var(--metin);
+}
+
+.manifesto span {
+	opacity: 0.16;
+	transition: opacity 0.5s, color 0.5s;
+}
+
+.manifesto span.yandi { opacity: 1; }
+.manifesto span.vurgu.yandi { color: var(--color-gold); font-style: italic; }
+
+.imza {
+	display: flex;
+	align-items: baseline;
+	gap: 1.2rem;
+}
+
+.imza-ad {
+	font-family: var(--font-display);
+	font-style: italic;
+	font-size: 2.6rem;
+	color: var(--color-gold);
+}
+
+.imza-unvan {
+	font-family: var(--font-body);
+	font-size: 0.68rem;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+	color: var(--metin-soft);
+}
+
+.sayaclar {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	margin-top: 3.5rem;
+	border-top: 1px solid var(--cizgi);
+}
+
+.sayaclar div {
+	padding: 1.8rem 1rem 0 0;
+}
+
+.sayaclar div + div {
+	padding-left: 1.6rem;
+	border-left: 1px solid var(--cizgi);
+}
+
+.sayaclar b {
+	display: block;
+	font-family: var(--font-display);
+	font-weight: 300;
+	font-size: clamp(2.4rem, 4vw, 3.4rem);
+	color: var(--metin);
+	font-variant-numeric: tabular-nums;
+}
+
+.sayaclar span {
+	font-family: var(--font-body);
+	font-size: 0.66rem;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--metin-soft);
+}
+
+/* =========================================================
+   9. KOKU PİRAMİDİ
+   Bölüm 300vh uzunluğunda; içindeki sahne yapışkan (sticky)
+   kalır. JS kaydırma oranını --ilerleme (0-1) ve
+   data-asama (1-3) olarak yazar; CSS gerisini halleder.
+   ========================================================= */
+.piramit {
+	position: relative;
+	height: 300vh;
+	background: radial-gradient(ellipse at 75% 50%, #1A130B 0%, var(--zemin) 60%);
+}
+
+:root[data-tema="inci"] .piramit { background: var(--zemin-ara); }
+
+.piramit-sabit {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	display: flex;
+	align-items: center;
+	overflow: hidden;
+}
+
+.piramit-ic {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 4rem;
+	align-items: center;
+	width: 100%;
+}
+
+.piramit-ic > * { min-width: 0; }
+
+.notalar {
+	list-style: none;
+	margin-top: 3rem;
+	padding: 0;
+}
+
+.nota {
+	display: flex;
+	gap: 1.6rem;
+	padding: 1.6rem 0;
+	border-top: 1px solid var(--cizgi);
+	opacity: 0.3;
+	transform: translateX(-10px);
+	transition: opacity 0.6s, transform 0.6s;
+}
+
+.nota:last-child { border-bottom: 1px solid var(--cizgi); }
+
+.nota-no {
+	font-family: var(--font-display);
+	font-size: 1rem;
+	color: var(--color-gold);
+	padding-top: 0.4rem;
+}
+
+.nota h3 {
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: 1.9rem;
+	color: var(--metin);
+}
+
+.nota p {
+	margin-top: 0.3rem;
+	font-family: var(--font-body);
+	font-size: 0.9rem;
+	color: var(--metin-soft);
+}
+
+/* Aktif ve geçilmiş aşamalar parlak kalır */
+.piramit[data-asama="1"] .nota[data-asama="1"],
+.piramit[data-asama="2"] .nota[data-asama="1"],
+.piramit[data-asama="2"] .nota[data-asama="2"],
+.piramit[data-asama="3"] .nota {
+	opacity: 1;
+	transform: none;
+}
+
+.piramit-sag {
+	position: relative;
+	height: min(560px, 70vh);
+	display: grid;
+	place-items: center;
+}
+
+.sise-kesit {
+	height: min(480px, 58vh);
+	width: auto;
+	overflow: visible;
+	filter: drop-shadow(0 0 40px rgba(201, 169, 110, 0.18));
+}
+
+.sise-cizgi {
+	fill: rgba(255, 255, 255, 0.03);
+	stroke: var(--color-gold-light);
+	stroke-width: 1.5;
+}
+
+.sise-kapak {
+	fill: none;
+	stroke: var(--color-gold-light);
+	stroke-width: 1.5;
+}
+
+.sise-parlama {
+	fill: none;
+	stroke: rgba(255, 255, 255, 0.35);
+	stroke-width: 3;
+	stroke-linecap: round;
+}
+
+/* Katmanlar dipten yukarı sırayla dolar:
+   her katman kendi aralığında aşağıdan kayarak gelir */
+.sivi {
+	transform-box: fill-box;
+	transform-origin: bottom;
+	transition: transform 0.15s linear;
+}
+.sivi.s3 { transform: scaleY(clamp(0, var(--ilerleme, 0) * 3, 1)); }
+.sivi.s2 { transform: scaleY(clamp(0, var(--ilerleme, 0) * 3 - 1, 1)); }
+.sivi.s1 { transform: scaleY(clamp(0, var(--ilerleme, 0) * 3 - 2, 1)); }
+
+/* Malzeme etiketleri: kendi aşamasında belirip süzülür */
+.malzeme {
+	position: absolute;
+	padding: 0.55rem 1.1rem;
+	border-radius: 40px;
+	border: 1px solid rgba(201, 169, 110, 0.4);
+	background: color-mix(in srgb, var(--zemin) 60%, transparent);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	font-family: var(--font-body);
+	font-size: 0.7rem;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--color-gold-light);
+	opacity: 0;
+	scale: 0.8;
+	transition: opacity 0.6s, scale 0.6s;
+	animation: suzul 6s ease-in-out infinite;
+}
+
+.malzeme.m1 { bottom: 12%; left: 8%; }
+.malzeme.m2 { bottom: 20%; right: 6%; animation-delay: -2s; }
+.malzeme.m3 { top: 44%; left: 0; animation-delay: -1s; }
+.malzeme.m4 { top: 52%; right: 4%; animation-delay: -3s; }
+.malzeme.m5 { top: 10%; left: 4%; animation-delay: -4s; }
+.malzeme.m6 { top: 20%; right: 2%; animation-delay: -2.5s; }
+
+.piramit[data-asama="1"] :is(.m1, .m2),
+.piramit[data-asama="2"] :is(.m1, .m2, .m3, .m4),
+.piramit[data-asama="3"] .malzeme {
+	opacity: 1;
+	scale: 1;
+}
+
+.piramit-ilerleme {
+	position: absolute;
+	left: 50%;
+	bottom: 2.5rem;
+	width: 160px;
+	height: 1px;
+	margin-left: -80px;
+	background: var(--cizgi);
+}
+
+.piramit-ilerleme span {
+	display: block;
+	height: 100%;
+	width: calc(var(--ilerleme, 0) * 100%);
+	background: var(--color-gold);
+}
+
+@media (max-width: 960px) {
+	.hikaye-ic { grid-template-columns: 1fr; gap: 4rem; }
+	.hikaye-gorseller { max-width: 420px; margin-inline: auto; }
+	.piramit-ic { grid-template-columns: 1fr; gap: 1rem; }
+	.piramit-sag { height: 38vh; order: -1; }
+	.sise-kesit { height: 34vh; }
+	.notalar { margin-top: 1.2rem; }
+	.nota { padding: 0.9rem 0; }
+	.nota h3 { font-size: 1.4rem; }
+	.koleksiyon-h2 br { display: none; }
+}
+
 /* Hareket azaltma tercihi olanlara saygı */
 @media (prefers-reduced-motion: reduce) {
 	.acilis { display: none; }
