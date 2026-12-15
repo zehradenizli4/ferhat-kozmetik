@@ -9,20 +9,32 @@ https://templatemo.com/tm-611-maison-doree
 
 */
 
+/* ===== Ferhat Kozmetik renk paleti ===== */
 :root {
-	--color-cream: #FFFBF5;
-	--color-ivory: #F7F3ED;
-	--color-warm-white: #FEFCF9;
-	--color-gold: #B8860B;
-	--color-gold-light: #D4A853;
-	--color-gold-dark: #8B6914;
-	--color-charcoal: #1C1C1C;
-	--color-charcoal-soft: #3A3A3A;
-	--color-taupe: #A69080;
-	--color-taupe-light: #C4B5A5;
+	/* İnci tonları (açık zeminler) */
+	--color-cream: #F6F1E9;        /* inci fildişi - sayfa zemini */
+	--color-ivory: #EDE5D8;        /* koyu inci - ara bölümler */
+	--color-warm-white: #FBF8F3;   /* kart zeminleri */
+
+	/* Şampanya altını */
+	--color-gold: #A07E43;
+	--color-gold-light: #C9A96E;
+	--color-gold-dark: #7A5C2C;
+
+	/* Metin renkleri */
+	--color-charcoal: #1C1915;
+	--color-charcoal-soft: #3B352E;
+	--color-taupe: #9A8C7C;
+	--color-taupe-light: #C9BCAB;
+
+	/* Gece tonları ve vurgu renkleri */
+	--color-obsidian: #0B0A0C;     /* obsidyen siyah */
+	--color-obsidian-soft: #141216;
+	--color-rose: #C48B8B;         /* tozlu gül */
+	--color-bordeaux: #4A1520;     /* bordo kadife */
 
 	--font-display: 'Cormorant Garamond', Georgia, serif;
-	--font-body: 'DM Sans', -apple-system, sans-serif;
+	--font-body: 'Jost', -apple-system, sans-serif;
 
 	--space-xs: 0.5rem;
 	--space-sm: 1rem;
@@ -131,12 +143,12 @@ a {
 	left: 0;
 	right: 0;
 	bottom: 0;
-	background-color: rgba(255, 251, 245, 0.6);
+	background-color: color-mix(in srgb, var(--color-cream) 60%, transparent);
 	z-index: -1;
 }
 
 .site-header.scrolled {
-	background: rgba(255, 251, 245, 0.98);
+	background: color-mix(in srgb, var(--color-cream) 96%, transparent);
 	backdrop-filter: blur(10px);
 	padding: var(--space-sm) 0;
 	box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
@@ -569,7 +581,7 @@ a {
 .collection-overlay {
 	position: absolute;
 	inset: 0;
-	background: linear-gradient(to top, rgba(28, 28, 28, 0.7) 0%, transparent 60%);
+	background: linear-gradient(to top, rgba(11, 10, 12, 0.7) 0%, transparent 60%);
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-end;
@@ -602,10 +614,10 @@ a {
 .story {
 	padding: var(--space-2xl) 0;
 	background: linear-gradient(104deg,
-			#1C1C1C 0%,
-			#1C1C1C 50%,
-			#222222 50%,
-			#222222 100%);
+			var(--color-obsidian) 0%,
+			var(--color-obsidian) 50%,
+			var(--color-obsidian-soft) 50%,
+			var(--color-obsidian-soft) 100%);
 	color: var(--color-cream);
 	overflow: hidden;
 }
@@ -1013,12 +1025,12 @@ a {
         ======================================== */
 .site-footer {
 	background: linear-gradient(104deg,
-			#1C1C1C 0%,
-			#1C1C1C 28%,
-			#222222 28%,
-			#222222 72%,
-			#1C1C1C 72%,
-			#1C1C1C 100%);
+			var(--color-obsidian) 0%,
+			var(--color-obsidian) 28%,
+			var(--color-obsidian-soft) 28%,
+			var(--color-obsidian-soft) 72%,
+			var(--color-obsidian) 72%,
+			var(--color-obsidian) 100%);
 	color: var(--color-cream);
 	padding: var(--space-xl) 0 var(--space-md);
 	position: relative;
