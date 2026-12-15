@@ -2,6 +2,8 @@
    Ferhat Kozmetik — özel efektler
    1. Altın Damla açılış animasyonu
    2. Özel altın imleç
+   3. Altın toz parçacıkları
+   4. Kayan şerit
 */
 
 /* ---------- 1. Açılış animasyonu ---------- */
@@ -68,4 +70,89 @@
       requestAnimationFrame(ciz);
    }
    ciz();
+})();
+
+/* ---------- 3. Altın toz parçacıkları ----------
+   Hero'da yavaşça yükselen altın zerreler.
+   Fare yaklaşınca zerreler kaçar, şişe hafifçe fareye döner. */
+(function altinToz() {
+   const tuval = document.getElementById('altinToz');
+   if (!tuval) return;
+   const ctx = tuval.getContext('2d');
+   const alan = tuval.parentElement;
+   const sise = alan.querySelector('.hero-sise');
+   const oran = window.devicePixelRatio || 1;
+   const hareketAzalt = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   let gen, yuk;
+   const fare = { x: -9999, y: -9999 };
+
+   function boyutla() {
+      gen = tuval.width = tuval.offsetWidth * oran;
+      yuk = tuval.height = tuval.offsetHeight * oran;
+   }
+   boyutla();
+   window.addEventListener('resize', boyutla);
+
+   alan.addEventListener('mousemove', e => {
+      const kutu = tuval.getBoundingClientRect();
+      fare.x = (e.clientX - kutu.left) * oran;
+      fare.y = (e.clientY - kutu.top) * oran;
+      // Şişe fareye doğru hafifçe eğilir (3D his)
+      if (sise) {
+         const dx = (e.clientX - kutu.left) / kutu.width - 0.5;
+         const dy = (e.clientY - kutu.top) / kutu.height - 0.5;
+         sise.style.transform = `perspective(800px) rotateY(${dx * 14}deg) rotateX(${-dy * 10}deg)`;
+      }
+   });
+   alan.addEventListener('mouseleave', () => {
+      fare.x = fare.y = -9999;
+      if (sise) sise.style.transform = '';
+   });
+
+   const zerreler = Array.from({ length: 110 }, () => ({
+      x: Math.random() * gen,
+      y: Math.random() * yuk,
+      r: Math.random() * 1.8 + 0.4,          // büyüklük
+      hiz: Math.random() * 0.35 + 0.1,       // yükselme hızı
+      faz: Math.random() * Math.PI * 2,      // sallanma ve parıltı için
+      parlaklik: Math.random() * 0.6 + 0.3
+   }));
+
+   function ciz() {
+      ctx.clearRect(0, 0, gen, yuk);
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-gold').trim() || '#C9A96E';
+
+      zerreler.forEach(z => {
+         z.y -= z.hiz;
+         z.faz += 0.01;
+         z.x += Math.sin(z.faz) * 0.3;
+
+         // Fareden kaç
+         const dx = z.x - fare.x, dy = z.y - fare.y;
+         const uzaklik = Math.hypot(dx, dy);
+         if (uzaklik < 130 * oran && uzaklik > 0) {
+            z.x += (dx / uzaklik) * 1.6;
+            z.y += (dy / uzaklik) * 1.6;
+         }
+
+         // Yukarıdan çıkan zerre aşağıdan yeniden doğar
+         if (z.y < -5) { z.y = yuk + 5; z.x = Math.random() * gen; }
+
+         ctx.globalAlpha = z.parlaklik * (0.6 + 0.4 * Math.sin(z.faz * 3));
+         ctx.beginPath();
+         ctx.arc(z.x, z.y, z.r * oran, 0, Math.PI * 2);
+         ctx.fill();
+      });
+
+      if (!hareketAzalt) requestAnimationFrame(ciz);
+   }
+   ciz();
+})();
+
+/* ---------- 4. Kayan şerit ----------
+   İçerik iki kez yazılır; şerit yarı yola gelince başa sarar,
+   böylece kesintisiz akar. */
+(function kayanSerit() {
+   const serit = document.getElementById('kayanSerit');
+   if (serit) serit.innerHTML += serit.innerHTML;
 })();

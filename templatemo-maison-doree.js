@@ -93,7 +93,10 @@ function changeSlide() {
    slides[currentSlide].classList.add('active');
 }
 
-setInterval(changeSlide, 4000);
+// Ferhat Kozmetik: kendi hero'muzda slayt yok; slayt varsa çalıştır
+if (slides.length && heroTitle && heroPrice) {
+   setInterval(changeSlide, 4000);
+}
 
 // Form submission
 const form = document.getElementById('appointmentForm');
