@@ -11,6 +11,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="templatemo-maison-style.css">
+    <!-- Kayıtlı temayı sayfa çizilmeden önce uygula (yanıp sönmeyi önler) -->
+    <script>
+        try { document.documentElement.dataset.tema = localStorage.getItem('ferhat-tema') || 'gece'; }
+        catch (e) { document.documentElement.dataset.tema = 'gece'; }
+    </script>
     <!--
 
 TemplateMo 611 Maison Doree
@@ -31,6 +36,9 @@ https://templatemo.com/tm-611-maison-doree
                     <a href="#story">Our Story</a>
                     <a href="#craftsmanship">Craftsmanship</a>
                     <a href="#contact">Visit Us</a>
+                    <button class="tema-dugmesi" type="button" aria-label="Temayı değiştir">
+                        <span class="tema-gece">Gece</span><i class="tema-ikon"></i><span class="tema-inci">İnci</span>
+                    </button>
                     <a href="#contact" class="nav-cta">Book Appointment</a>
                 </nav>
                 
@@ -54,6 +62,9 @@ https://templatemo.com/tm-611-maison-doree
             <li><a href="#contact">Visit Us</a></li>
         </ul>
         <div class="mobile-nav-cta">
+            <button class="tema-dugmesi" type="button" aria-label="Temayı değiştir" style="margin-bottom: 1.5rem;">
+                <span class="tema-gece">Gece</span><i class="tema-ikon"></i><span class="tema-inci">İnci</span>
+            </button>
             <a href="#contact" class="btn-primary">Book Appointment</a>
         </div>
     </nav>
@@ -505,5 +516,6 @@ https://templatemo.com/tm-611-maison-doree
         </div>
     </footer>
     <script src="templatemo-maison-doree.js"></script>
+    <script src="ferhat-tema.js"></script>
 </body>
 </html>

@@ -42,6 +42,87 @@ https://templatemo.com/tm-611-maison-doree
 	--space-lg: 4rem;
 	--space-xl: 6rem;
 	--space-2xl: 10rem;
+
+	/* ===== Tema değişkenleri: renkler görevlerine göre =====
+	   Sayfa bu değişkenleri kullanır; tema değişince sadece bunlar değişir. */
+	--zemin: var(--color-cream);            /* sayfa ve bölüm zemini */
+	--zemin-ara: var(--color-ivory);        /* ara bölümler, kartlar */
+	--zemin-kart: var(--color-warm-white);  /* form, istatistik kutuları */
+	--metin: var(--color-charcoal);         /* ana yazı rengi */
+	--metin-soft: var(--color-charcoal-soft);
+	--dolgu: var(--color-charcoal);         /* dolu buton zemini */
+	--dolgu-metin: var(--color-cream);      /* dolu buton yazısı */
+	--acik: #F6F1E9;                        /* koyu bölümlerde her zaman açık kalan yazı */
+	--cizgi: var(--color-taupe-light);       /* ayırıcı çizgiler, form kenarları */
+	color-scheme: light;
+}
+
+/* ===== GECE TEMASI: obsidyen siyah + şampanya altını ===== */
+:root[data-tema="gece"] {
+	--zemin: #0B0A0C;
+	--zemin-ara: #141216;
+	--zemin-kart: #1C191E;
+	--metin: #EDE6DA;
+	--metin-soft: #BDB4A6;
+	--dolgu: #C9A96E;               /* butonlar altın olur */
+	--dolgu-metin: #0B0A0C;
+
+	--color-gold: #C9A96E;          /* altın koyu zeminde daha parlak */
+	--color-gold-light: #E8D3A2;
+	--color-gold-dark: #A07E43;
+	--color-taupe: #9A9186;
+	--cizgi: rgba(201, 169, 110, 0.22);  /* ince altın çizgiler */
+	--color-obsidian: #17141A;      /* koyu bölümler zeminden ayrılsın */
+	--color-obsidian-soft: #1E1A21;
+	color-scheme: dark;
+}
+
+/* ===== Tema düğmesi ===== */
+.tema-dugmesi {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.45rem 0.9rem;
+	border: 1px solid var(--color-gold);
+	border-radius: 40px;
+	background: none;
+	color: var(--metin);
+	font-family: var(--font-body);
+	font-size: 0.72rem;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: border-color 0.3s, color 0.3s;
+}
+
+.tema-dugmesi:hover {
+	color: var(--color-gold);
+}
+
+.tema-dugmesi span {
+	opacity: 0.45;
+	transition: opacity 0.3s, color 0.3s;
+}
+
+:root[data-tema="gece"] .tema-dugmesi .tema-gece,
+:root[data-tema="inci"] .tema-dugmesi .tema-inci {
+	opacity: 1;
+	color: var(--color-gold);
+}
+
+.tema-ikon {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	border: 1px solid currentColor;
+	background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+/* Temalar arası dairesel geçiş (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
 }
 
 *,
@@ -60,8 +141,8 @@ body {
 	font-family: var(--font-body);
 	font-size: 18px;
 	line-height: 1.6;
-	color: var(--color-charcoal);
-	background-color: var(--color-cream);
+	color: var(--metin);
+	background-color: var(--zemin);
 	-webkit-font-smoothing: antialiased;
 }
 
@@ -104,7 +185,7 @@ a {
 	font-family: var(--font-body);
 	font-size: 1.1rem;
 	line-height: 1.7;
-	color: var(--color-charcoal-soft);
+	color: var(--metin-soft);
 }
 
 /* Layout Utilities */
@@ -143,12 +224,12 @@ a {
 	left: 0;
 	right: 0;
 	bottom: 0;
-	background-color: color-mix(in srgb, var(--color-cream) 60%, transparent);
+	background-color: color-mix(in srgb, var(--zemin) 60%, transparent);
 	z-index: -1;
 }
 
 .site-header.scrolled {
-	background: color-mix(in srgb, var(--color-cream) 96%, transparent);
+	background: color-mix(in srgb, var(--zemin) 96%, transparent);
 	backdrop-filter: blur(10px);
 	padding: var(--space-sm) 0;
 	box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
@@ -202,13 +283,13 @@ a {
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	padding: 0.875rem 1.5rem;
-	border: 1px solid var(--color-charcoal);
+	border: 1px solid var(--metin);
 	transition: all 0.3s ease;
 }
 
 .nav-cta:hover {
-	background-color: var(--color-charcoal);
-	color: var(--color-cream);
+	background-color: var(--dolgu);
+	color: var(--dolgu-metin);
 }
 
 /* Mobile Menu Toggle */
@@ -226,7 +307,7 @@ a {
 	display: block;
 	width: 24px;
 	height: 1.5px;
-	background-color: var(--color-charcoal);
+	background-color: var(--metin);
 	transition: all 0.3s ease;
 }
 
@@ -239,7 +320,7 @@ a {
 	height: 100vh;
 	display: grid;
 	grid-template-columns: 1fr 1.2fr;
-	background-color: var(--color-cream);
+	background-color: var(--zemin);
 	overflow: hidden;
 }
 
@@ -302,8 +383,8 @@ a {
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	padding: 1.1rem 2.25rem;
-	background-color: var(--color-charcoal);
-	color: var(--color-cream);
+	background-color: var(--dolgu);
+	color: var(--dolgu-metin);
 	border: none;
 	cursor: pointer;
 	transition: all 0.3s ease;
@@ -317,7 +398,7 @@ a {
 	font-family: var(--font-body);
 	font-size: 1rem;
 	font-weight: 500;
-	color: var(--color-charcoal);
+	color: var(--metin);
 	position: relative;
 }
 
@@ -358,7 +439,7 @@ a {
 	position: absolute;
 	bottom: var(--space-lg);
 	left: var(--space-lg);
-	background-color: var(--color-warm-white);
+	background-color: var(--zemin-kart);
 	padding: var(--space-md);
 	max-width: 280px;
 	z-index: 10;
@@ -396,7 +477,7 @@ a {
         ======================================== */
 .featured-piece {
 	padding: var(--space-2xl) 0;
-	background-color: var(--color-ivory);
+	background-color: var(--zemin-ara);
 }
 
 .featured-grid {
@@ -431,7 +512,7 @@ a {
 	top: var(--space-md);
 	left: var(--space-md);
 	background-color: var(--color-gold);
-	color: var(--color-cream);
+	color: var(--zemin);
 	font-family: var(--font-body);
 	font-size: 0.7rem;
 	font-weight: 500;
@@ -463,8 +544,8 @@ a {
 	gap: var(--space-sm);
 	margin-bottom: var(--space-lg);
 	padding: var(--space-md) 0;
-	border-top: 1px solid var(--color-taupe-light);
-	border-bottom: 1px solid var(--color-taupe-light);
+	border-top: 1px solid var(--cizgi);
+	border-bottom: 1px solid var(--cizgi);
 }
 
 .detail-row {
@@ -494,7 +575,7 @@ a {
         ======================================== */
 .collections {
 	padding: var(--space-2xl) 0;
-	background-color: var(--color-cream);
+	background-color: var(--zemin);
 }
 
 .section-header {
@@ -598,7 +679,7 @@ a {
 	font-family: var(--font-display);
 	font-size: 1.75rem;
 	font-weight: 400;
-	color: var(--color-cream);
+	color: var(--acik);
 	margin-bottom: var(--space-xs);
 }
 
@@ -618,7 +699,7 @@ a {
 			var(--color-obsidian) 50%,
 			var(--color-obsidian-soft) 50%,
 			var(--color-obsidian-soft) 100%);
-	color: var(--color-cream);
+	color: var(--acik);
 	overflow: hidden;
 }
 
@@ -641,7 +722,7 @@ a {
 .story-title {
 	font-size: clamp(2.75rem, 4.5vw, 4.5rem);
 	margin-bottom: var(--space-md);
-	color: var(--color-cream);
+	color: var(--acik);
 }
 
 .story-text {
@@ -695,7 +776,7 @@ a {
         ======================================== */
 .craftsmanship {
 	padding: var(--space-2xl) 0;
-	background-color: var(--color-ivory);
+	background-color: var(--zemin-ara);
 	overflow: hidden;
 }
 
@@ -733,7 +814,7 @@ a {
 	right: var(--space-lg);
 	display: flex;
 	gap: var(--space-lg);
-	background-color: var(--color-warm-white);
+	background-color: var(--zemin-kart);
 	padding: var(--space-md) var(--space-lg);
 	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
 }
@@ -794,7 +875,7 @@ a {
         ======================================== */
 .testimonials {
 	padding: var(--space-2xl) 0;
-	background-color: var(--color-cream);
+	background-color: var(--zemin);
 }
 
 .testimonials-header {
@@ -818,7 +899,7 @@ a {
 }
 
 .testimonial-card {
-	background-color: var(--color-ivory);
+	background-color: var(--zemin-ara);
 	padding: var(--space-lg);
 	position: relative;
 	transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -857,7 +938,7 @@ a {
 	font-size: 1.15rem;
 	font-style: italic;
 	line-height: 1.6;
-	color: var(--color-charcoal);
+	color: var(--metin);
 	margin-bottom: var(--space-md);
 }
 
@@ -866,7 +947,7 @@ a {
 	align-items: center;
 	gap: var(--space-sm);
 	padding-top: var(--space-sm);
-	border-top: 1px solid var(--color-taupe-light);
+	border-top: 1px solid var(--cizgi);
 }
 
 .testimonial-avatar {
@@ -891,7 +972,7 @@ a {
 	font-family: var(--font-body);
 	font-size: 1rem;
 	font-weight: 500;
-	color: var(--color-charcoal);
+	color: var(--metin);
 }
 
 .testimonial-detail {
@@ -904,7 +985,7 @@ a {
         ======================================== */
 .contact {
 	padding: var(--space-2xl) 0;
-	background-color: var(--color-ivory);
+	background-color: var(--zemin-ara);
 }
 
 .contact-grid {
@@ -956,7 +1037,7 @@ a {
 }
 
 .contact-form-wrapper {
-	background-color: var(--color-warm-white);
+	background-color: var(--zemin-kart);
 	padding: var(--space-lg);
 }
 
@@ -985,7 +1066,7 @@ a {
 	padding: 0.875rem 1rem;
 	font-family: var(--font-body);
 	font-size: 1rem;
-	border: 1px solid var(--color-taupe-light);
+	border: 1px solid var(--cizgi);
 	background-color: transparent;
 	transition: border-color 0.3s ease;
 }
@@ -1009,8 +1090,8 @@ a {
 	font-weight: 500;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
-	background-color: var(--color-charcoal);
-	color: var(--color-cream);
+	background-color: var(--dolgu);
+	color: var(--dolgu-metin);
 	border: none;
 	cursor: pointer;
 	transition: background-color 0.3s ease;
@@ -1031,7 +1112,7 @@ a {
 			var(--color-obsidian-soft) 72%,
 			var(--color-obsidian) 72%,
 			var(--color-obsidian) 100%);
-	color: var(--color-cream);
+	color: var(--acik);
 	padding: var(--space-xl) 0 var(--space-md);
 	position: relative;
 }
@@ -1111,7 +1192,7 @@ a {
 }
 
 .footer-links a:hover {
-	color: var(--color-cream);
+	color: var(--acik);
 }
 
 /* Column 4: About Website */
@@ -1128,7 +1209,7 @@ a {
 }
 
 .footer-about a:hover {
-	color: var(--color-cream);
+	color: var(--acik);
 }
 
 /* Footer Bottom */
@@ -1149,7 +1230,7 @@ a {
 }
 
 .footer-copyright a:hover {
-	color: var(--color-cream);
+	color: var(--acik);
 }
 
 .footer-social {
@@ -1427,7 +1508,7 @@ a {
 	max-width: 400px;
 	height: 100vh;
 	height: 100dvh;
-	background-color: var(--color-warm-white);
+	background-color: var(--zemin-kart);
 	z-index: 2000;
 	padding: var(--space-xl) var(--space-md);
 	transition: right 0.4s ease;
@@ -1449,7 +1530,7 @@ a {
 	border: none;
 	font-size: 1.5rem;
 	cursor: pointer;
-	color: var(--color-charcoal);
+	color: var(--metin);
 }
 
 .mobile-nav-links {
@@ -1465,7 +1546,7 @@ a {
 	font-family: var(--font-display);
 	font-size: 2rem;
 	font-weight: 400;
-	color: var(--color-charcoal);
+	color: var(--metin);
 	transition: color 0.3s ease;
 }
 
