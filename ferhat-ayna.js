@@ -16,8 +16,8 @@
 import { FaceLandmarker, FilesetResolver }
    from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
 
-// Platin sarışın, eski Hollywood havasında model; facearea kırpması yüzü ortalar
-const PORTRE = 'https://images.unsplash.com/photo-1547547908-dddfb9113547?w=900&h=1200&fit=facearea&facepad=2.8&q=85';
+// Platin sarışın, kameraya bakan model; facearea kırpması yüzü ortalar
+const PORTRE = 'https://images.unsplash.com/photo-1589442507114-995c7dde3434?w=900&h=1200&fit=crop&crop=faces&q=85';
 
 /* Yüz haritasındaki nokta numaraları */
 const N = {
