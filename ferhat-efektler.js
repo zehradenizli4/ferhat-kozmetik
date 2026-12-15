@@ -264,3 +264,73 @@
    window.addEventListener('resize', guncelle);
    guncelle();
 })();
+/* ---------- 8. Gravür stüdyosu ----------
+   Yazılan metin şişedeki SVG yazısına aktarılır; yazı tipi,
+   kutu ve kurdele seçimleri sahnenin data- değerlerine yazılır. */
+(function gravur() {
+   const giris = document.getElementById('gravurGiris');
+   if (!giris) return;
+   const yazi = document.getElementById('gravurYazi');
+   const sayac = document.getElementById('gravurSayac');
+   const sahne = document.getElementById('gravurSahne');
+
+   // Uzun metin etiketten taşmasın: genişlik 104 birimi aşarsa sıkıştır
+   function sigdir() {
+      yazi.removeAttribute('textLength');
+      if (yazi.getComputedTextLength() > 104) {
+         yazi.setAttribute('textLength', 104);
+         yazi.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+      }
+   }
+
+   giris.addEventListener('input', () => {
+      yazi.textContent = giris.value.trim() || 'Adınız';
+      sigdir();
+      sayac.textContent = giris.value.length + ' / ' + giris.maxLength;
+      yazi.classList.remove('parla');
+      void yazi.getBBox(); // animasyonu yeniden başlatmak için
+      yazi.classList.add('parla');
+   });
+
+   document.querySelectorAll('.secenekler').forEach(grup => {
+      grup.addEventListener('click', olay => {
+         const secenek = olay.target.closest('.secenek');
+         if (!secenek) return;
+         grup.querySelectorAll('.secenek').forEach(s => s.classList.toggle('aktif', s === secenek));
+         sahne.dataset[grup.dataset.ayar] = secenek.dataset.deger;
+         sigdir();
+      });
+   });
+
+   document.fonts.ready.then(sigdir);
+})();
+
+/* ---------- 9. VIP kartları ----------
+   Fare konumu kartın ortasına göre -1..1 aralığına çevrilir;
+   kart bu yöne eğilir, parlama fareyi takip eder. */
+(function vipKartlari() {
+   document.querySelectorAll('.vip-kart').forEach(kart => {
+      const ic = kart.querySelector('.vip-ic');
+
+      kart.addEventListener('pointermove', olay => {
+         const kutu = kart.getBoundingClientRect();
+         const x = (olay.clientX - kutu.left) / kutu.width;
+         const y = (olay.clientY - kutu.top) / kutu.height;
+         ic.style.setProperty('--egY', ((x - 0.5) * 22).toFixed(1));
+         ic.style.setProperty('--egX', ((0.5 - y) * 16).toFixed(1));
+         kart.style.setProperty('--mx', (x * 100).toFixed(0) + '%');
+         kart.style.setProperty('--my', (y * 100).toFixed(0) + '%');
+      });
+
+      kart.addEventListener('pointerleave', () => {
+         ic.style.setProperty('--egY', 0);
+         ic.style.setProperty('--egX', 0);
+      });
+
+      const cevir = () => kart.classList.toggle('cevrildi');
+      kart.addEventListener('click', cevir);
+      kart.addEventListener('keydown', olay => {
+         if (olay.key === 'Enter' || olay.key === ' ') { olay.preventDefault(); cevir(); }
+      });
+   });
+})();

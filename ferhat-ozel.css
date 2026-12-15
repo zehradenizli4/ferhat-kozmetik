@@ -1554,6 +1554,354 @@ body.imlec-basili .imlec {
 	.hizmet + .hizmet { border-left: 0; border-top: 1px solid var(--cizgi); }
 }
 
+/* =========================================================
+   11. GRAVÜR STÜDYOSU
+   Kutu ve kurdele renkleri sahnenin data-kutu / data-kurdele
+   değerlerinden gelir; yazı tipi data-yazi ile değişir.
+   ========================================================= */
+.gravur {
+	padding: 7rem 0;
+	background: var(--zemin);
+}
+
+.gravur-ic {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 5rem;
+	align-items: center;
+}
+
+.gravur-ic > * { min-width: 0; }
+
+.gravur-sahne {
+	--kutu: #141210;
+	--kutu-golge: #070605;
+	--kurdele: #C9A96E;
+	position: relative;
+	height: 560px;
+	display: grid;
+	place-items: center;
+	border-radius: 28px;
+	border: 1px solid var(--cizgi);
+	background: radial-gradient(ellipse at 50% 30%, rgba(201, 169, 110, 0.14), transparent 60%), var(--zemin-kart);
+	overflow: hidden;
+}
+
+.gravur-sahne[data-kutu="ivoire"]   { --kutu: #EFE6D6; --kutu-golge: #CFC3AE; }
+.gravur-sahne[data-kutu="bordeaux"] { --kutu: #4A1520; --kutu-golge: #2A0A10; }
+.gravur-sahne[data-kurdele="argent"] { --kurdele: #C8C8CC; }
+.gravur-sahne[data-kurdele="rose"]   { --kurdele: #D9A3A0; }
+
+/* Açık hediye kutusu: şişenin arkasında durur */
+.kutu {
+	position: absolute;
+	bottom: 70px;
+	width: 300px;
+	height: 150px;
+}
+
+.kutu-govde {
+	position: absolute;
+	inset: 0;
+	border-radius: 4px;
+	background: linear-gradient(180deg, var(--kutu), var(--kutu-golge));
+	box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+	transition: background 0.6s;
+}
+
+.kutu-kapak {
+	position: absolute;
+	left: -12px;
+	right: -12px;
+	top: -230px;
+	height: 44px;
+	border-radius: 4px;
+	background: linear-gradient(180deg, var(--kutu), var(--kutu-golge));
+	transform: rotate(-8deg);
+	box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+	animation: suzul 7s ease-in-out infinite;
+	transition: background 0.6s;
+}
+
+.kurdele-dikey,
+.kurdele-yatay {
+	position: absolute;
+	background: linear-gradient(90deg, color-mix(in srgb, var(--kurdele) 70%, #000), var(--kurdele), color-mix(in srgb, var(--kurdele) 70%, #fff), var(--kurdele));
+	transition: background 0.6s;
+}
+
+.kurdele-dikey { left: 50%; top: 0; bottom: 0; width: 22px; margin-left: -11px; }
+.kurdele-yatay { left: 0; right: 0; top: 50%; height: 22px; margin-top: -11px; }
+
+.gravur-sise {
+	position: relative;
+	height: 400px;
+	margin-bottom: 40px;
+	filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6));
+	animation: suzul 8s ease-in-out infinite;
+}
+
+.sise-marka {
+	font-family: var(--font-body);
+	font-size: 9px;
+	letter-spacing: 4px;
+	fill: #E8D3A2;
+}
+
+.sise-alt {
+	font-family: var(--font-display);
+	font-style: italic;
+	font-size: 11px;
+	fill: rgba(232, 211, 162, 0.75);
+}
+
+.sise-gravur {
+	font-family: 'Pinyon Script', cursive;
+	font-size: 30px;
+	transition: opacity 0.25s;
+}
+
+.gravur-sahne[data-yazi="serif"] .sise-gravur { font-family: var(--font-display); font-style: italic; font-size: 28px; }
+.gravur-sahne[data-yazi="sade"]  .sise-gravur { font-family: var(--font-body); font-size: 15px; letter-spacing: 3px; text-transform: uppercase; }
+
+/* Yeni harf yazıldığında kısa bir parıltı */
+.sise-gravur.parla { animation: gravur-parla 0.6s ease; }
+
+@keyframes gravur-parla {
+	0%   { filter: drop-shadow(0 0 0 transparent); }
+	40%  { filter: drop-shadow(0 0 6px #FFF1C9); }
+	100% { filter: drop-shadow(0 0 0 transparent); }
+}
+
+.gravur-alan {
+	position: relative;
+	display: block;
+	max-width: 420px;
+	margin-bottom: 2rem;
+}
+
+.gravur-alan span,
+.gravur-secim > span {
+	display: block;
+	margin-bottom: 0.6rem;
+	font-family: var(--font-body);
+	font-size: 0.66rem;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+	color: var(--metin-soft);
+}
+
+.gravur-alan input {
+	width: 100%;
+	padding: 0.8rem 3.5rem 0.8rem 0;
+	border: 0;
+	border-bottom: 1px solid var(--color-gold);
+	background: transparent;
+	color: var(--metin);
+	font-family: var(--font-display);
+	font-size: 1.8rem;
+	outline: none;
+}
+
+.gravur-alan small {
+	position: absolute;
+	right: 0;
+	bottom: 1rem;
+	font-family: var(--font-body);
+	font-size: 0.7rem;
+	color: var(--metin-soft);
+}
+
+.gravur-secim {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	margin-bottom: 1.2rem;
+}
+
+.gravur-secim > span { width: 70px; margin: 0; }
+
+.secenekler { display: flex; gap: 0.7rem; }
+
+.secenek {
+	min-width: 56px;
+	height: 44px;
+	padding: 0 0.8rem;
+	border-radius: 40px;
+	border: 1px solid var(--cizgi);
+	background: transparent;
+	color: var(--metin);
+	font-size: 1.15rem;
+	cursor: pointer;
+	transition: border-color 0.3s, background 0.3s;
+}
+
+.secenek.renk {
+	min-width: 0;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border-radius: 50%;
+	background: var(--r);
+	box-shadow: 0 0 0 3px var(--zemin), 0 0 0 4px var(--cizgi);
+	border: 0;
+}
+
+.secenek.aktif { border-color: var(--color-gold); background: color-mix(in srgb, var(--color-gold) 12%, transparent); }
+.secenek.renk.aktif { background: var(--r); box-shadow: 0 0 0 3px var(--zemin), 0 0 0 5px var(--color-gold); }
+
+/* =========================================================
+   12. VIP ÜYELİK KARTLARI
+   Fare kartın üstünde gezdikçe kart o yöne eğilir ve metal
+   parlaması fareyi takip eder; tıklayınca kart arkasını döner.
+   ========================================================= */
+.vip {
+	padding: 7rem 0 6rem;
+	background: radial-gradient(ellipse at 50% 60%, #19130B 0%, var(--zemin) 65%);
+}
+
+:root[data-tema="inci"] .vip { background: var(--zemin-ara); }
+
+.vip-not {
+	margin-top: 1rem;
+	font-family: var(--font-body);
+	font-size: 0.85rem;
+	color: var(--metin-soft);
+}
+
+.vip-kartlar {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 2.5rem;
+	perspective: 1200px;
+}
+
+.vip-kart {
+	aspect-ratio: 1.586;
+	cursor: pointer;
+	outline: none;
+}
+
+.vip-ic {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	transform-style: preserve-3d;
+	transform: rotateY(calc(var(--egY, 0) * 1deg + var(--cevir, 0) * 180deg)) rotateX(calc(var(--egX, 0) * 1deg));
+	transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.vip-kart.cevrildi .vip-ic { --cevir: 1; }
+.vip-kart:focus-visible .vip-ic { box-shadow: 0 0 0 2px var(--color-gold); border-radius: 18px; }
+
+.vip-yuz {
+	position: absolute;
+	inset: 0;
+	padding: 1.6rem 1.8rem;
+	border-radius: 18px;
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.vip-yuz.arka { transform: rotateY(180deg); justify-content: center; gap: 0.8rem; }
+
+.noir .vip-yuz    { background: linear-gradient(135deg, #1E1B17, #070605 60%, #1A1611); color: #E8D3A2; border: 1px solid rgba(201, 169, 110, 0.4); }
+.or .vip-yuz      { background: linear-gradient(135deg, #8A6A2E, #E9CF8F 30%, #B8904F 55%, #F4E1AC 75%, #8A6A2E); color: #2A1E0C; }
+.platine .vip-yuz { background: linear-gradient(135deg, #8C8D92, #EDEDF0 30%, #A9AAB0 55%, #F7F7F9 75%, #85868B); color: #1E1F24; }
+
+/* Fareyi takip eden metal parlaması */
+.vip-parlama {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgba(255, 255, 255, 0.45), transparent 45%);
+	mix-blend-mode: overlay;
+}
+
+.vip-ust {
+	position: relative;
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+}
+
+.vip-ust b {
+	font-family: var(--font-display);
+	font-weight: 500;
+	font-size: 1.2rem;
+	letter-spacing: 0.4em;
+}
+
+.vip-ust i {
+	font-family: var(--font-display);
+	font-size: 1.7rem;
+}
+
+.vip-cip {
+	position: relative;
+	width: 46px;
+	height: 34px;
+	border-radius: 6px;
+	background:
+		linear-gradient(90deg, transparent 32%, rgba(0, 0, 0, 0.25) 33%, transparent 34%, transparent 65%, rgba(0, 0, 0, 0.25) 66%, transparent 67%),
+		linear-gradient(0deg, transparent 48%, rgba(0, 0, 0, 0.25) 49%, transparent 51%),
+		linear-gradient(135deg, #F6E2AE, #B8904F);
+}
+
+.platine .vip-cip { background:
+		linear-gradient(90deg, transparent 32%, rgba(0, 0, 0, 0.25) 33%, transparent 34%, transparent 65%, rgba(0, 0, 0, 0.25) 66%, transparent 67%),
+		linear-gradient(0deg, transparent 48%, rgba(0, 0, 0, 0.25) 49%, transparent 51%),
+		linear-gradient(135deg, #FFFFFF, #9A9BA0); }
+
+.vip-alt {
+	position: relative;
+	display: flex;
+	justify-content: space-between;
+	font-family: var(--font-body);
+	font-size: 0.7rem;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.vip-yuz.arka h3 {
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-style: italic;
+	font-size: 1.8rem;
+}
+
+.vip-yuz.arka ul {
+	list-style: none;
+	padding: 0;
+	font-family: var(--font-body);
+	font-size: 0.85rem;
+	line-height: 1.9;
+}
+
+.vip-yuz.arka li::before { content: "✦  "; font-size: 0.7em; }
+
+.vip-yuz.arka small {
+	font-family: var(--font-body);
+	font-size: 0.66rem;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	opacity: 0.75;
+}
+
+@media (max-width: 960px) {
+	.gravur-ic { grid-template-columns: 1fr; gap: 3rem; }
+	.gravur-sahne { height: 460px; }
+	.gravur-sise { height: 320px; }
+	.kutu { width: 240px; height: 120px; bottom: 56px; }
+	.kutu-kapak { top: -190px; }
+	.vip-kartlar { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
+}
+
 /* Hareket azaltma tercihi olanlara saygı */
 @media (prefers-reduced-motion: reduce) {
 	.acilis { display: none; }
