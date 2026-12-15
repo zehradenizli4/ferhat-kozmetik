@@ -1902,6 +1902,189 @@ body.imlec-basili .imlec {
 	.vip-kartlar { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
 }
 
+/* =========================================================
+   13. ÇOK SAYFALI YAPI
+   Alt sayfaların ilk bölümü sabit header'ın altında kalmasın;
+   aktif menü linki altın çizgiyle işaretlenir.
+   ========================================================= */
+.sayfa-ilk { padding-top: 11rem; }
+
+.nav-main a.aktif {
+	color: var(--color-gold);
+}
+
+.nav-main a.aktif::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -2px;
+	height: 1px;
+	background: var(--color-gold);
+}
+
+.mobile-nav-links a.aktif { color: var(--color-gold); }
+
+/* Koleksiyon sayfası araçları */
+.koleksiyon-araclar {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.filtre-dugme sup {
+	font-size: 0.6em;
+	letter-spacing: 0;
+	opacity: 0.7;
+	vertical-align: super;
+}
+
+.sirala select {
+	height: 46px;
+	padding: 0 2.6rem 0 1.3rem;
+	border-radius: 60px;
+	border: 1px solid var(--cizgi);
+	background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='%23C9A96E'/%3E%3C/svg%3E") no-repeat right 1.2rem center;
+	color: var(--metin);
+	font-family: var(--font-body);
+	font-size: 0.72rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	appearance: none;
+	cursor: pointer;
+}
+
+.sirala select option { background: var(--zemin-kart); color: var(--metin); }
+
+.urun-sayac {
+	margin-top: 0.8rem;
+	font-family: var(--font-body);
+	font-size: 0.75rem;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--metin-soft);
+}
+
+.urun-izgara.tam {
+	grid-template-columns: repeat(4, 1fr);
+	grid-auto-rows: 400px;
+	transition: opacity 0.25s;
+}
+
+.urun-izgara.degisiyor { opacity: 0; }
+
+/* Kartlar sırayla belirsin */
+.urun-izgara.tam .urun-kart {
+	animation: kart-belir 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.urun-izgara.tam .urun-kart:nth-child(4n+2) { animation-delay: 0.06s; }
+.urun-izgara.tam .urun-kart:nth-child(4n+3) { animation-delay: 0.12s; }
+.urun-izgara.tam .urun-kart:nth-child(4n+4) { animation-delay: 0.18s; }
+
+@keyframes kart-belir {
+	from { opacity: 0; transform: translateY(24px); }
+	to   { opacity: 1; transform: none; }
+}
+
+.urun-izgara.tam .urun-bilgi h3 { font-size: 1.6rem; }
+
+/* Ana sayfa: Maison'u keşfedin kartları */
+.kesfet {
+	padding: 4rem 0 7rem;
+	background: var(--zemin);
+}
+
+.kesfet-izgara {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1.4rem;
+}
+
+.kesfet-kart {
+	position: relative;
+	height: 520px;
+	overflow: hidden;
+	border-radius: 999px 999px 22px 22px;
+	border: 1px solid var(--cizgi);
+}
+
+.kesfet-kart img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	filter: brightness(0.7);
+	transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.8s;
+}
+
+.kesfet-kart:hover img { transform: scale(1.07); filter: brightness(0.85); }
+
+.kesfet-yazi {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 2rem;
+	background: linear-gradient(to top, rgba(8, 7, 6, 0.9), transparent);
+	color: #F3ECE0;
+	display: grid;
+	gap: 0.4rem;
+}
+
+.kesfet-yazi small {
+	font-family: var(--font-body);
+	font-size: 0.66rem;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+	color: #D8BC8A;
+}
+
+.kesfet-yazi b {
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: 2rem;
+}
+
+.kesfet-yazi i {
+	font-family: var(--font-body);
+	font-style: normal;
+	font-size: 0.85rem;
+	color: rgba(243, 236, 224, 0.7);
+}
+
+/* Atölye sayfası kapanışı */
+.sayfa-gecis {
+	padding: 7rem 0 8rem;
+	text-align: center;
+	background: var(--zemin);
+}
+
+.sayfa-gecis-linkler {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 2.4rem;
+	margin-top: 2.6rem;
+}
+
+@media (max-width: 1100px) {
+	.urun-izgara.tam { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 960px) {
+	.sayfa-ilk { padding-top: 8rem; }
+	.urun-izgara.tam { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 340px; }
+	.kesfet-izgara { grid-template-columns: 1fr; }
+	.kesfet-kart { height: 380px; }
+	.koleksiyon-araclar { width: 100%; }
+}
+
+@media (max-width: 600px) {
+	.urun-izgara.tam { grid-template-columns: 1fr; grid-auto-rows: 380px; }
+	.koleksiyon-filtre { overflow-x: auto; }
+}
+
 /* Hareket azaltma tercihi olanlara saygı */
 @media (prefers-reduced-motion: reduce) {
 	.acilis { display: none; }

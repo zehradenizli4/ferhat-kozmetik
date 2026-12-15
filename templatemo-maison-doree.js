@@ -111,8 +111,10 @@ if (form) {
 }
 
 // Intersection Observer for scroll animations
+// threshold 0: çok uzun bölümler (ör. 84 ürünlük koleksiyon) de
+// ekrana girer girmez belirsin; %10 şartı onları hiç açmıyordu.
 const observerOptions = {
-   threshold: 0.1,
+   threshold: 0,
    rootMargin: '0px 0px -50px 0px'
 };
 
@@ -121,12 +123,15 @@ const observer = new IntersectionObserver((entries) => {
       if (entry.isIntersecting) {
          entry.target.style.opacity = '1';
          entry.target.style.transform = 'translateY(0)';
+         observer.unobserve(entry.target);
       }
    });
 }, observerOptions);
 
 // Add fade-in animation to sections
-document.querySelectorAll('section:not(.hero)').forEach(section => {
+// Sayfanın ilk bölümü (hero ya da .sayfa-ilk) açılışta zaten ekrandadır;
+// onu gizleyip beklemek sayfayı bir an boş gösterir, bu yüzden hariç.
+document.querySelectorAll('section:not(.hero):not(.ruya-hero):not(.sayfa-ilk)').forEach(section => {
    section.style.opacity = '0';
    section.style.transform = 'translateY(30px)';
    section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';

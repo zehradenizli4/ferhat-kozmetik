@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ferhat Kozmetik — lüks parfüm ve makyaj, kişiye özel VIP hizmet.">
+    <title>Atölye — Ferhat Kozmetik</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="templatemo-maison-style.css">
+    <link rel="stylesheet" href="ferhat-ozel.css">
+    <!-- Kayıtlı temayı sayfa çizilmeden önce uygula (yanıp sönmeyi önler) -->
+    <script>
+        try { document.documentElement.dataset.tema = localStorage.getItem('ferhat-tema') || 'gece'; }
+        catch (e) { document.documentElement.dataset.tema = 'gece'; }
+    </script>
+    <!--
+
+TemplateMo 611 Maison Doree
+
+https://templatemo.com/tm-611-maison-doree
+
+-->
+</head>
+<body>
+    <!-- Özel altın imleç -->
+    <div class="imlec" id="imlec" aria-hidden="true"></div>
+    <div class="imlec-nokta" id="imlecNokta" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="site-header" id="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">Ferhat <span>Kozmetik</span></a>
+
+                <nav class="nav-main">
+                    <a href="koleksiyon.html">Koleksiyon</a>
+                    <a href="ayna.html">Ayna</a>
+                    <a href="hikayemiz.html">Hikâyemiz</a>
+                    <a href="atolye.html" class="aktif" aria-current="page">Atölye</a>
+                    <a href="ayricaliklar.html">Ayrıcalıklar</a>
+                    <button class="tema-dugmesi" type="button" aria-label="Temayı değiştir">
+                        <span class="tema-gece">Gece</span><i class="tema-ikon"></i><span class="tema-inci">İnci</span>
+                    </button>
+                    <a href="ayna.html" class="nav-cta">Aynada Dene</a>
+                </nav>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobil Menü -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <nav class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose" aria-label="Menüyü kapat">×</button>
+        <ul class="mobile-nav-links">
+            <li><a href="koleksiyon.html">Koleksiyon</a></li>
+            <li><a href="ayna.html">Ayna</a></li>
+            <li><a href="hikayemiz.html">Hikâyemiz</a></li>
+            <li><a href="atolye.html" class="aktif" aria-current="page">Atölye</a></li>
+            <li><a href="ayricaliklar.html">Ayrıcalıklar</a></li>
+        </ul>
+        <div class="mobile-nav-cta">
+            <button class="tema-dugmesi" type="button" aria-label="Temayı değiştir" style="margin-bottom: 1.5rem;">
+                <span class="tema-gece">Gece</span><i class="tema-ikon"></i><span class="tema-inci">İnci</span>
+            </button>
+            <a href="ayna.html" class="btn-primary">Aynada Dene</a>
+        </div>
+    </nav>
+
+    <!-- Atölye: kaydırdıkça dolan koku piramidi -->
+    <section class="piramit" id="craftsmanship">
+        <div class="piramit-sabit">
+            <div class="container piramit-ic">
+                <div class="piramit-sol">
+                    <p class="ruya-etiket" lang="fr">L'Atelier · L'Or de Nuit</p>
+                    <h2 class="koleksiyon-h2">Bir kokunun<br><em>anatomisi</em></h2>
+
+                    <ol class="notalar">
+                        <li class="nota" data-asama="1">
+                            <span class="nota-no">01</span>
+                            <div>
+                                <h3>Dip Notalar</h3>
+                                <p>Önce temel kurulur · Oud, amber, vanilya</p>
+                            </div>
+                        </li>
+                        <li class="nota" data-asama="2">
+                            <span class="nota-no">02</span>
+                            <div>
+                                <h3>Kalp Notaları</h3>
+                                <p>Sonra kalp atar · Damask gülü, yasemin, iris</p>
+                            </div>
+                        </li>
+                        <li class="nota" data-asama="3">
+                            <span class="nota-no">03</span>
+                            <div>
+                                <h3>Üst Notalar</h3>
+                                <p>En son ışıltı eklenir · Safran, bergamot, pembe biber</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="piramit-sag" aria-hidden="true">
+                    <svg class="sise-kesit" viewBox="0 0 300 420">
+                        <defs>
+                            <clipPath id="siseIci">
+                                <path d="M118 120 h64 v20 q60 18 60 90 v130 q0 30 -30 30 h-124 q-30 0 -30 -30 v-130 q0 -72 60 -90 z"/>
+                            </clipPath>
+                            <linearGradient id="kat1" x1="0" x2="1"><stop offset="0" stop-color="#F3D9A4"/><stop offset="1" stop-color="#E8C27A"/></linearGradient>
+                            <linearGradient id="kat2" x1="0" x2="1"><stop offset="0" stop-color="#C98B6A"/><stop offset="1" stop-color="#A8604A"/></linearGradient>
+                            <linearGradient id="kat3" x1="0" x2="1"><stop offset="0" stop-color="#6B3A1E"/><stop offset="1" stop-color="#3E1F10"/></linearGradient>
+                        </defs>
+                        <!-- Sıvı katmanları: dipten yukarı dolar -->
+                        <g clip-path="url(#siseIci)">
+                            <rect class="sivi s3" x="0" y="290" width="300" height="100" fill="url(#kat3)"/>
+                            <rect class="sivi s2" x="0" y="215" width="300" height="75" fill="url(#kat2)"/>
+                            <rect class="sivi s1" x="0" y="150" width="300" height="65" fill="url(#kat1)"/>
+                        </g>
+                        <!-- Şişe çizgisi -->
+                        <path class="sise-cizgi" d="M118 120 h64 v20 q60 18 60 90 v130 q0 30 -30 30 h-124 q-30 0 -30 -30 v-130 q0 -72 60 -90 z"/>
+                        <rect class="sise-kapak" x="110" y="40" width="80" height="80" rx="6"/>
+                        <path class="sise-parlama" d="M80 210 q0 -40 30 -58" />
+                    </svg>
+                    <span class="malzeme m1">Oud</span>
+                    <span class="malzeme m2">Amber</span>
+                    <span class="malzeme m3">Damask Gülü</span>
+                    <span class="malzeme m4">Yasemin</span>
+                    <span class="malzeme m5">Safran</span>
+                    <span class="malzeme m6">Bergamot</span>
+                </div>
+            </div>
+            <div class="piramit-ilerleme"><span></span></div>
+        </div>
+    </section>
+
+    <!-- Atölye kapanışı -->
+    <section class="sayfa-gecis">
+        <div class="container">
+            <p class="ruya-etiket" lang="fr">L'Or de Nuit</p>
+            <h2 class="koleksiyon-h2">Bu kokuyu <em>adınızla</em> taşıyın.</h2>
+            <div class="sayfa-gecis-linkler">
+                <a href="ayricaliklar.html#gravur" class="btn-cam">Gravürle Sipariş Et</a>
+                <a href="koleksiyon.html#parfum" class="link-kesfet">Tüm Parfümler</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Sütun 1: Marka ve iletişim -->
+                <div class="footer-brand">
+                    <p class="footer-logo">Ferhat <span>Kozmetik</span></p>
+                    <p class="footer-tagline">
+                        Laboratuvardan şişeye: lüks parfüm ve makyajın en kişisel hali.
+                    </p>
+                    <div class="footer-contact-info">
+                        <p>Nişantaşı, Şişli</p>
+                        <p>İstanbul</p>
+                        <p><a href="tel:+902120000000">+90 (212) 000 00 00</a></p>
+                        <p><a href="mailto:vip@ferhatkozmetik.com">vip@ferhatkozmetik.com</a></p>
+                    </div>
+                </div>
+
+                <!-- Sütun 2: Koleksiyonlar -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Koleksiyonlar</h4>
+                    <ul class="footer-links">
+                        <li><a href="koleksiyon.html">Tüm Koleksiyonlar</a></li>
+                        <li><a href="koleksiyon.html#parfum">Parfüm</a></li>
+                        <li><a href="koleksiyon.html#dudak">Ruj &amp; Dudak</a></li>
+                        <li><a href="koleksiyon.html#goz">Göz Makyajı</a></li>
+                        <li><a href="koleksiyon.html#ten">Ten &amp; Pudra</a></li>
+                    </ul>
+                </div>
+
+                <!-- Sütun 3: Maison -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Maison</h4>
+                    <ul class="footer-links">
+                        <li><a href="ayna.html">Ayna</a></li>
+                        <li><a href="hikayemiz.html">Hikâyemiz</a></li>
+                        <li><a href="atolye.html">Atölye</a></li>
+                        <li><a href="ayricaliklar.html">Ayrıcalıklar</a></li>
+                        <li><a href="ayricaliklar.html#gravur">Kişiye Özel Gravür</a></li>
+                        <li><a href="ayricaliklar.html#vip">VIP Üyelik</a></li>
+                    </ul>
+                </div>
+
+                <!-- Sütun 4: Bu site hakkında -->
+                <div class="footer-column footer-about">
+                    <h4 class="footer-column-title">Bu Site Hakkında</h4>
+                    <p>
+                        Bu site, İleri CSS dersi için hazırlanmış bir öğrenci projesidir.
+                    </p>
+                    <p>
+                        Şablon: <a href="https://templatemo.com/tm-611-maison-doree" target="_blank">TemplateMo — Maison Doree</a>
+                    </p>
+                    <p>
+                        Görseller: <a href="https://unsplash.com" target="_blank">Unsplash</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer Alt -->
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 Ferhat Kozmetik. Tasarım: <a href="https://templatemo.com" target="_blank" rel="nofollow">TemplateMo</a></p>
+                <div class="footer-social">
+                    <a href="#">Instagram</a>
+                    <a href="#">Pinterest</a>
+                    <a href="#">Facebook</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="templatemo-maison-doree.js"></script>
+    <script src="ferhat-tema.js"></script>
+    <script src="ferhat-efektler.js"></script>
+</body>
+</html>

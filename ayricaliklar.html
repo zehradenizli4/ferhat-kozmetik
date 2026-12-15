@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ferhat Kozmetik — lüks parfüm ve makyaj, kişiye özel VIP hizmet.">
+    <title>Ayrıcalıklar — Ferhat Kozmetik</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="templatemo-maison-style.css">
+    <link rel="stylesheet" href="ferhat-ozel.css">
+    <!-- Kayıtlı temayı sayfa çizilmeden önce uygula (yanıp sönmeyi önler) -->
+    <script>
+        try { document.documentElement.dataset.tema = localStorage.getItem('ferhat-tema') || 'gece'; }
+        catch (e) { document.documentElement.dataset.tema = 'gece'; }
+    </script>
+    <!--
+
+TemplateMo 611 Maison Doree
+
+https://templatemo.com/tm-611-maison-doree
+
+-->
+</head>
+<body>
+    <!-- Özel altın imleç -->
+    <div class="imlec" id="imlec" aria-hidden="true"></div>
+    <div class="imlec-nokta" id="imlecNokta" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="site-header" id="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">Ferhat <span>Kozmetik</span></a>
+
+                <nav class="nav-main">
+                    <a href="koleksiyon.html">Koleksiyon</a>
+                    <a href="ayna.html">Ayna</a>
+                    <a href="hikayemiz.html">Hikâyemiz</a>
+                    <a href="atolye.html">Atölye</a>
+                    <a href="ayricaliklar.html" class="aktif" aria-current="page">Ayrıcalıklar</a>
+                    <button class="tema-dugmesi" type="button" aria-label="Temayı değiştir">
+                        <span class="tema-gece">Gece</span><i class="tema-ikon"></i><span class="tema-inci">İnci</span>
+                    </button>
+                    <a href="ayna.html" class="nav-cta">Aynada Dene</a>
+                </nav>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobil Menü -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <nav class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose" aria-label="Menüyü kapat">×</button>
+        <ul class="mobile-nav-links">
+            <li><a href="koleksiyon.html">Koleksiyon</a></li>
+            <li><a href="ayna.html">Ayna</a></li>
+            <li><a href="hikayemiz.html">Hikâyemiz</a></li>
+            <li><a href="atolye.html">Atölye</a></li>
+            <li><a href="ayricaliklar.html" class="aktif" aria-current="page">Ayrıcalıklar</a></li>
+        </ul>
+        <div class="mobile-nav-cta">
+            <button class="tema-dugmesi" type="button" aria-label="Temayı değiştir" style="margin-bottom: 1.5rem;">
+                <span class="tema-gece">Gece</span><i class="tema-ikon"></i><span class="tema-inci">İnci</span>
+            </button>
+            <a href="ayna.html" class="btn-primary">Aynada Dene</a>
+        </div>
+    </nav>
+
+    <!-- Ayrıcalıklar: Maison hizmetleri -->
+    <section class="hizmetler sayfa-ilk" id="hizmetler">
+        <div class="container">
+            <div class="hizmet-baslik">
+                <p class="ruya-etiket" lang="fr">Les Services de la Maison</p>
+                <h2 class="koleksiyon-h2">Maison'un <em>ayrıcalıkları</em></h2>
+            </div>
+
+            <div class="hizmet-izgara">
+                <article class="hizmet">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="18" width="32" height="22" rx="1"/><path d="M6 12h36v6H6zM24 12v28M24 12c-4-7-12-6-10 0M24 12c4-7 12-6 10 0"/></svg>
+                    <h3>İmza Hediye Kutusu</h3>
+                    <p>Her sipariş siyah kadife kutuda, altın mühür ve ipek kurdeleyle hazırlanır.</p>
+                </article>
+                <article class="hizmet">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6h12v8H18zM15 14h18v6c6 3 8 8 8 13v9H7v-9c0-5 2-10 8-13z"/><path d="M16 32h16M20 36h8"/></svg>
+                    <h3>Kişiye Özel Gravür</h3>
+                    <p>Parfüm şişenize ya da ruj kılıfınıza adınız veya bir tarih ustalıkla kazınır.</p>
+                </article>
+                <article class="hizmet">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 10h6v28h-6zM28 10h6v28h-6zM14 16h6M28 16h6"/><circle cx="17" cy="7" r="2"/><circle cx="31" cy="7" r="2"/></svg>
+                    <h3>Numune Hediyesi</h3>
+                    <p>Her siparişe, yeni kokuları keşfetmeniz için iki numune eşlik eder.</p>
+                </article>
+                <article class="hizmet">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 14h26v20H4zM30 20h8l6 7v7H30z"/><circle cx="12" cy="36" r="4"/><circle cx="36" cy="36" r="4"/></svg>
+                    <h3>Ücretsiz Teslimat</h3>
+                    <p>Türkiye'nin her yerine ücretsiz, İstanbul içinde aynı gün özel kurye ile.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gravür stüdyosu: adınız şişeye canlı kazınır -->
+    <section class="gravur" id="gravur">
+        <div class="container gravur-ic">
+            <div class="gravur-sahne" id="gravurSahne" data-kutu="noir" data-kurdele="or">
+                <div class="kutu" aria-hidden="true">
+                    <span class="kutu-kapak"></span>
+                    <span class="kutu-govde"></span>
+                    <span class="kurdele-dikey"></span>
+                    <span class="kurdele-yatay"></span>
+                </div>
+                <svg class="gravur-sise" viewBox="0 0 240 360" role="img" aria-label="Gravürlü parfüm şişesi önizlemesi">
+                    <defs>
+                        <linearGradient id="gCamG" x1="0" x2="1">
+                            <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+                            <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.05"/>
+                            <stop offset="1" stop-color="#ffffff" stop-opacity="0.18"/>
+                        </linearGradient>
+                        <linearGradient id="gSiviG" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#E8C27A"/>
+                            <stop offset="1" stop-color="#8A5A22"/>
+                        </linearGradient>
+                        <linearGradient id="gKapakG" x1="0" x2="1">
+                            <stop offset="0" stop-color="#8E6A2E"/>
+                            <stop offset="0.35" stop-color="#F6E2AE"/>
+                            <stop offset="0.6" stop-color="#B8904F"/>
+                            <stop offset="1" stop-color="#6E5020"/>
+                        </linearGradient>
+                        <linearGradient id="gYaziG" x1="0" x2="1">
+                            <stop offset="0" stop-color="#B8904F"/>
+                            <stop offset="0.5" stop-color="#FFF1C9"/>
+                            <stop offset="1" stop-color="#B8904F"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="88" y="10" width="64" height="62" rx="4" fill="url(#gKapakG)"/>
+                    <rect x="100" y="72" width="40" height="16" fill="#C9A96E"/>
+                    <rect x="30" y="88" width="180" height="262" rx="22" fill="#1a1510" fill-opacity="0.35" stroke="#E8D3A2" stroke-opacity="0.55"/>
+                    <rect x="40" y="150" width="160" height="190" rx="14" fill="url(#gSiviG)" opacity="0.9"/>
+                    <rect x="30" y="88" width="180" height="262" rx="22" fill="url(#gCamG)"/>
+                    <!-- Etiket ve gravür yazısı -->
+                    <rect x="62" y="186" width="116" height="104" rx="3" fill="#0E0C0A" fill-opacity="0.82" stroke="#E8D3A2" stroke-opacity="0.6"/>
+                    <text x="120" y="210" text-anchor="middle" class="sise-marka">FERHAT</text>
+                    <text x="120" y="252" text-anchor="middle" class="sise-gravur" id="gravurYazi" fill="url(#gYaziG)">Selin</text>
+                    <text x="120" y="276" text-anchor="middle" class="sise-alt" lang="fr">L'Or de Nuit</text>
+                    <path d="M46 110 q-6 60 0 120" stroke="#fff" stroke-opacity="0.35" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <div class="gravur-panel">
+                <p class="ruya-etiket" lang="fr">L'Atelier de Gravure</p>
+                <h2 class="koleksiyon-h2">Adınız,<br><em>altınla</em> kazınsın.</h2>
+                <p class="ayna-aciklama">
+                    Şişenize bir isim, bir baş harf ya da unutulmaz bir tarih
+                    yazın; ustalarımız onu elde kazısın. Gravür ve imza
+                    kutusu tüm siparişlerde ücretsizdir.
+                </p>
+
+                <label class="gravur-alan">
+                    <span>Gravür metni</span>
+                    <input type="text" id="gravurGiris" maxlength="14" value="Selin" autocomplete="off">
+                    <small id="gravurSayac">5 / 14</small>
+                </label>
+
+                <div class="gravur-secim">
+                    <span>Yazı</span>
+                    <div class="secenekler" data-ayar="yazi">
+                        <button type="button" class="secenek aktif" data-deger="el" style="font-family:'Pinyon Script',cursive">Aa</button>
+                        <button type="button" class="secenek" data-deger="serif" style="font-family:'Cormorant Garamond',serif;font-style:italic">Aa</button>
+                        <button type="button" class="secenek" data-deger="sade" style="font-family:'Jost',sans-serif;letter-spacing:.15em">AA</button>
+                    </div>
+                </div>
+                <div class="gravur-secim">
+                    <span>Kutu</span>
+                    <div class="secenekler" data-ayar="kutu">
+                        <button type="button" class="secenek renk aktif" data-deger="noir" style="--r:#141210" aria-label="Siyah kadife"></button>
+                        <button type="button" class="secenek renk" data-deger="ivoire" style="--r:#EFE6D6" aria-label="Fildişi"></button>
+                        <button type="button" class="secenek renk" data-deger="bordeaux" style="--r:#4A1520" aria-label="Bordo"></button>
+                    </div>
+                </div>
+                <div class="gravur-secim">
+                    <span>Kurdele</span>
+                    <div class="secenekler" data-ayar="kurdele">
+                        <button type="button" class="secenek renk aktif" data-deger="or" style="--r:#C9A96E" aria-label="Altın"></button>
+                        <button type="button" class="secenek renk" data-deger="argent" style="--r:#C8C8CC" aria-label="Gümüş"></button>
+                        <button type="button" class="secenek renk" data-deger="rose" style="--r:#D9A3A0" aria-label="Pudra pembesi"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIP üyelik kartları -->
+    <section class="vip" id="vip">
+        <div class="container">
+            <div class="hizmet-baslik">
+                <p class="ruya-etiket" lang="fr">Le Cercle Privé</p>
+                <h2 class="koleksiyon-h2">Üç seviye, <em>tek ayrıcalık</em></h2>
+                <p class="vip-not">Kartın üstünde gezinin; arkasını görmek için tıklayın.</p>
+            </div>
+
+            <div class="vip-kartlar">
+                <div class="vip-kart noir" tabindex="0" role="button" aria-label="Noir kartı çevir">
+                    <div class="vip-ic">
+                        <div class="vip-yuz on">
+                            <span class="vip-parlama"></span>
+                            <div class="vip-ust"><b>FERHAT</b><i lang="fr">Noir</i></div>
+                            <span class="vip-cip"></span>
+                            <div class="vip-alt"><span>0001 2026 0717</span><span>Giriş seviyesi</span></div>
+                        </div>
+                        <div class="vip-yuz arka">
+                            <h3 lang="fr">Noir</h3>
+                            <ul>
+                                <li>Her siparişte ücretsiz gravür</li>
+                                <li>Doğum gününüze özel numune seti</li>
+                                <li>Yeni lansmanlara 48 saat erken erişim</li>
+                            </ul>
+                            <small>İlk siparişle başlar</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vip-kart or" tabindex="0" role="button" aria-label="Or kartı çevir">
+                    <div class="vip-ic">
+                        <div class="vip-yuz on">
+                            <span class="vip-parlama"></span>
+                            <div class="vip-ust"><b>FERHAT</b><i lang="fr">Or</i></div>
+                            <span class="vip-cip"></span>
+                            <div class="vip-alt"><span>0002 2026 1203</span><span>Yıllık 25.000 ₺</span></div>
+                        </div>
+                        <div class="vip-yuz arka">
+                            <h3 lang="fr">Or</h3>
+                            <ul>
+                                <li>Noir'ın tüm ayrıcalıkları</li>
+                                <li>Atölyede kişisel koku danışmanlığı</li>
+                                <li>Numaralı serilerde ayrılmış şişe</li>
+                            </ul>
+                            <small>Yıllık 25.000 ₺ alışverişle</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vip-kart platine" tabindex="0" role="button" aria-label="Platine kartı çevir">
+                    <div class="vip-ic">
+                        <div class="vip-yuz on">
+                            <span class="vip-parlama"></span>
+                            <div class="vip-ust"><b>FERHAT</b><i lang="fr">Platine</i></div>
+                            <span class="vip-cip"></span>
+                            <div class="vip-alt"><span>0003 2026 0001</span><span>Yalnızca davetle</span></div>
+                        </div>
+                        <div class="vip-yuz arka">
+                            <h3 lang="fr">Platine</h3>
+                            <ul>
+                                <li>Ferhat ile size özel parfüm formülü</li>
+                                <li>Yeni kokuları ilk deneyenlerden olma</li>
+                                <li>Paris ve İstanbul lansman davetleri</li>
+                            </ul>
+                            <small>Yalnızca davetle</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bülten -->
+    <section class="bulten">
+        <div class="container bulten-ic">
+            <div>
+                <p class="ruya-etiket" lang="fr">Le Cercle Ferhat</p>
+                <h2 class="bulten-baslik">Yeni kokular önce<br><em>size</em> fısıldansın.</h2>
+            </div>
+            <form class="bulten-form" id="bultenForm">
+                <label for="bultenEposta" class="gorunmez">E-posta adresiniz</label>
+                <div class="bulten-satir">
+                    <input type="email" id="bultenEposta" placeholder="E-posta adresiniz" required autocomplete="email">
+                    <button type="submit">Katıl</button>
+                </div>
+                <p class="bulten-not" id="bultenNot" aria-live="polite">Lansmanlar, özel davetler ve numaralı serilerden ilk siz haberdar olun.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Sütun 1: Marka ve iletişim -->
+                <div class="footer-brand">
+                    <p class="footer-logo">Ferhat <span>Kozmetik</span></p>
+                    <p class="footer-tagline">
+                        Laboratuvardan şişeye: lüks parfüm ve makyajın en kişisel hali.
+                    </p>
+                    <div class="footer-contact-info">
+                        <p>Nişantaşı, Şişli</p>
+                        <p>İstanbul</p>
+                        <p><a href="tel:+902120000000">+90 (212) 000 00 00</a></p>
+                        <p><a href="mailto:vip@ferhatkozmetik.com">vip@ferhatkozmetik.com</a></p>
+                    </div>
+                </div>
+
+                <!-- Sütun 2: Koleksiyonlar -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Koleksiyonlar</h4>
+                    <ul class="footer-links">
+                        <li><a href="koleksiyon.html">Tüm Koleksiyonlar</a></li>
+                        <li><a href="koleksiyon.html#parfum">Parfüm</a></li>
+                        <li><a href="koleksiyon.html#dudak">Ruj &amp; Dudak</a></li>
+                        <li><a href="koleksiyon.html#goz">Göz Makyajı</a></li>
+                        <li><a href="koleksiyon.html#ten">Ten &amp; Pudra</a></li>
+                    </ul>
+                </div>
+
+                <!-- Sütun 3: Maison -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Maison</h4>
+                    <ul class="footer-links">
+                        <li><a href="ayna.html">Ayna</a></li>
+                        <li><a href="hikayemiz.html">Hikâyemiz</a></li>
+                        <li><a href="atolye.html">Atölye</a></li>
+                        <li><a href="ayricaliklar.html">Ayrıcalıklar</a></li>
+                        <li><a href="ayricaliklar.html#gravur">Kişiye Özel Gravür</a></li>
+                        <li><a href="ayricaliklar.html#vip">VIP Üyelik</a></li>
+                    </ul>
+                </div>
+
+                <!-- Sütun 4: Bu site hakkında -->
+                <div class="footer-column footer-about">
+                    <h4 class="footer-column-title">Bu Site Hakkında</h4>
+                    <p>
+                        Bu site, İleri CSS dersi için hazırlanmış bir öğrenci projesidir.
+                    </p>
+                    <p>
+                        Şablon: <a href="https://templatemo.com/tm-611-maison-doree" target="_blank">TemplateMo — Maison Doree</a>
+                    </p>
+                    <p>
+                        Görseller: <a href="https://unsplash.com" target="_blank">Unsplash</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer Alt -->
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 Ferhat Kozmetik. Tasarım: <a href="https://templatemo.com" target="_blank" rel="nofollow">TemplateMo</a></p>
+                <div class="footer-social">
+                    <a href="#">Instagram</a>
+                    <a href="#">Pinterest</a>
+                    <a href="#">Facebook</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="templatemo-maison-doree.js"></script>
+    <script src="ferhat-tema.js"></script>
+    <script src="ferhat-efektler.js"></script>
+</body>
+</html>

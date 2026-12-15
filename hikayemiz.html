@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ferhat Kozmetik — lüks parfüm ve makyaj, kişiye özel VIP hizmet.">
+    <title>Hikâyemiz — Ferhat Kozmetik</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="templatemo-maison-style.css">
+    <link rel="stylesheet" href="ferhat-ozel.css">
+    <!-- Kayıtlı temayı sayfa çizilmeden önce uygula (yanıp sönmeyi önler) -->
+    <script>
+        try { document.documentElement.dataset.tema = localStorage.getItem('ferhat-tema') || 'gece'; }
+        catch (e) { document.documentElement.dataset.tema = 'gece'; }
+    </script>
+    <!--
+
+TemplateMo 611 Maison Doree
+
+https://templatemo.com/tm-611-maison-doree
+
+-->
+</head>
+<body>
+    <!-- Özel altın imleç -->
+    <div class="imlec" id="imlec" aria-hidden="true"></div>
+    <div class="imlec-nokta" id="imlecNokta" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="site-header" id="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">Ferhat <span>Kozmetik</span></a>
+
+                <nav class="nav-main">
+                    <a href="koleksiyon.html">Koleksiyon</a>
+                    <a href="ayna.html">Ayna</a>
+                    <a href="hikayemiz.html" class="aktif" aria-current="page">Hikâyemiz</a>
+                    <a href="atolye.html">Atölye</a>
+                    <a href="ayricaliklar.html">Ayrıcalıklar</a>
+                    <button class="tema-dugmesi" type="button" aria-label="Temayı değiştir">
+                        <span class="tema-gece">Gece</span><i class="tema-ikon"></i><span class="tema-inci">İnci</span>
+                    </button>
+                    <a href="ayna.html" class="nav-cta">Aynada Dene</a>
+                </nav>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobil Menü -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <nav class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose" aria-label="Menüyü kapat">×</button>
+        <ul class="mobile-nav-links">
+            <li><a href="koleksiyon.html">Koleksiyon</a></li>
+            <li><a href="ayna.html">Ayna</a></li>
+            <li><a href="hikayemiz.html" class="aktif" aria-current="page">Hikâyemiz</a></li>
+            <li><a href="atolye.html">Atölye</a></li>
+            <li><a href="ayricaliklar.html">Ayrıcalıklar</a></li>
+        </ul>
+        <div class="mobile-nav-cta">
+            <button class="tema-dugmesi" type="button" aria-label="Temayı değiştir" style="margin-bottom: 1.5rem;">
+                <span class="tema-gece">Gece</span><i class="tema-ikon"></i><span class="tema-inci">İnci</span>
+            </button>
+            <a href="ayna.html" class="btn-primary">Aynada Dene</a>
+        </div>
+    </nav>
+
+    <!-- Hikâye: kaydırdıkça kelime kelime aydınlanan manifesto -->
+    <section class="hikaye sayfa-ilk" id="story">
+        <div class="container hikaye-ic">
+            <div class="hikaye-gorseller">
+                <div class="hikaye-foto ana">
+                    <img src="https://images.unsplash.com/photo-1709661878949-204870c2e169?w=900&q=80&auto=format&fit=crop" alt="Laboratuvarda pipetle esans damlatılan şişe" loading="lazy">
+                </div>
+                <div class="hikaye-foto kucuk">
+                    <img src="https://images.unsplash.com/photo-1709660274775-75c47120ec0c?w=500&q=80&auto=format&fit=crop" alt="Sıra sıra dizilmiş amber renkli esans şişeleri" loading="lazy">
+                </div>
+                <span class="hikaye-muhur" aria-hidden="true">
+                    <svg viewBox="0 0 120 120">
+                        <defs><path id="muhurYol" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+                        <text><textPath href="#muhurYol" textLength="272" lengthAdjust="spacing">MAISON FERHAT · DEPUIS 2001 · ISTANBUL ·</textPath></text>
+                    </svg>
+                    <b>F</b>
+                </span>
+            </div>
+
+            <div class="hikaye-metin">
+                <p class="ruya-etiket">Hikâyemiz</p>
+                <p class="manifesto" id="manifesto">
+                    Ferhat bir kimyagerdi. Moleküllerin dilini öğrendi, sonra
+                    onlarla şiir yazmaya başladı. Her damla aylarca bekler,
+                    her ton yüzlerce kez denenir. Bizde lüks bir etiket değil;
+                    sabırla damıtılmış bir bilim ve sanattır.
+                </p>
+                <div class="imza">
+                    <span class="imza-ad">Ferhat</span>
+                    <span class="imza-unvan">Kurucu &amp; Baş Kimyager</span>
+                </div>
+
+                <div class="sayaclar">
+                    <div><b data-sayac="25">0</b><span>Yıllık Ustalık</span></div>
+                    <div><b data-sayac="140">0</b><span>Özel Formül</span></div>
+                    <div><b data-sayac="12000" data-ek="+">0</b><span>Seçkin Misafir</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Sütun 1: Marka ve iletişim -->
+                <div class="footer-brand">
+                    <p class="footer-logo">Ferhat <span>Kozmetik</span></p>
+                    <p class="footer-tagline">
+                        Laboratuvardan şişeye: lüks parfüm ve makyajın en kişisel hali.
+                    </p>
+                    <div class="footer-contact-info">
+                        <p>Nişantaşı, Şişli</p>
+                        <p>İstanbul</p>
+                        <p><a href="tel:+902120000000">+90 (212) 000 00 00</a></p>
+                        <p><a href="mailto:vip@ferhatkozmetik.com">vip@ferhatkozmetik.com</a></p>
+                    </div>
+                </div>
+
+                <!-- Sütun 2: Koleksiyonlar -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Koleksiyonlar</h4>
+                    <ul class="footer-links">
+                        <li><a href="koleksiyon.html">Tüm Koleksiyonlar</a></li>
+                        <li><a href="koleksiyon.html#parfum">Parfüm</a></li>
+                        <li><a href="koleksiyon.html#dudak">Ruj &amp; Dudak</a></li>
+                        <li><a href="koleksiyon.html#goz">Göz Makyajı</a></li>
+                        <li><a href="koleksiyon.html#ten">Ten &amp; Pudra</a></li>
+                    </ul>
+                </div>
+
+                <!-- Sütun 3: Maison -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Maison</h4>
+                    <ul class="footer-links">
+                        <li><a href="ayna.html">Ayna</a></li>
+                        <li><a href="hikayemiz.html">Hikâyemiz</a></li>
+                        <li><a href="atolye.html">Atölye</a></li>
+                        <li><a href="ayricaliklar.html">Ayrıcalıklar</a></li>
+                        <li><a href="ayricaliklar.html#gravur">Kişiye Özel Gravür</a></li>
+                        <li><a href="ayricaliklar.html#vip">VIP Üyelik</a></li>
+                    </ul>
+                </div>
+
+                <!-- Sütun 4: Bu site hakkında -->
+                <div class="footer-column footer-about">
+                    <h4 class="footer-column-title">Bu Site Hakkında</h4>
+                    <p>
+                        Bu site, İleri CSS dersi için hazırlanmış bir öğrenci projesidir.
+                    </p>
+                    <p>
+                        Şablon: <a href="https://templatemo.com/tm-611-maison-doree" target="_blank">TemplateMo — Maison Doree</a>
+                    </p>
+                    <p>
+                        Görseller: <a href="https://unsplash.com" target="_blank">Unsplash</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer Alt -->
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 Ferhat Kozmetik. Tasarım: <a href="https://templatemo.com" target="_blank" rel="nofollow">TemplateMo</a></p>
+                <div class="footer-social">
+                    <a href="#">Instagram</a>
+                    <a href="#">Pinterest</a>
+                    <a href="#">Facebook</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="templatemo-maison-doree.js"></script>
+    <script src="ferhat-tema.js"></script>
+    <script src="ferhat-efektler.js"></script>
+</body>
+</html>

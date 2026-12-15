@@ -157,40 +157,79 @@
    if (serit) serit.innerHTML += serit.innerHTML;
 })();
 
-/* ---------- 5. Koleksiyon kartları ----------
-   Fare kartta gezerken ışığın yeri CSS değişkenine yazılır.
-   Filtre düğmeleri kartları türüne göre süzer: önce sönerek
-   kaybolurlar, animasyon bitince yerlerinden çıkarılırlar. */
+/* ---------- 5. Koleksiyon ----------
+   Kartlar urunler.js'teki listeden üretilir.
+   - Ana sayfada (data-gorunum="vitrin") seçili birkaç ürün gösterilir.
+   - Koleksiyon sayfasında tüm ürünler; kategori filtresi, sıralama
+     ve adres çubuğundaki #parfum gibi bir işaretle açılış desteklenir.
+   Fare kartta gezerken altın ışığın yeri CSS değişkenine yazılır. */
 (function koleksiyon() {
-   const kartlar = document.querySelectorAll('.urun-kart');
-   const dugmeler = document.querySelectorAll('.filtre-dugme');
+   const izgara = document.getElementById('urunIzgara');
+   if (!izgara || typeof URUNLER === 'undefined') return;
 
-   kartlar.forEach(kart => {
-      kart.addEventListener('pointermove', olay => {
-         const kutu = kart.getBoundingClientRect();
-         kart.style.setProperty('--mx', (olay.clientX - kutu.left) + 'px');
-         kart.style.setProperty('--my', (olay.clientY - kutu.top) + 'px');
-      });
+   // Altın ışık: tek dinleyici tüm kartlara yeter
+   izgara.addEventListener('pointermove', olay => {
+      const kart = olay.target.closest('.urun-kart');
+      if (!kart) return;
+      const kutu = kart.getBoundingClientRect();
+      kart.style.setProperty('--mx', (olay.clientX - kutu.left) + 'px');
+      kart.style.setProperty('--my', (olay.clientY - kutu.top) + 'px');
    });
 
-   dugmeler.forEach(dugme => {
-      dugme.addEventListener('click', () => {
-         dugmeler.forEach(d => d.classList.toggle('aktif', d === dugme));
-         const secim = dugme.dataset.filtre;
+   if (izgara.dataset.gorunum === 'vitrin') {
+      const vitrin = ["L'Or de Nuit", 'Rouge Velours', 'Palette Céleste', 'Teint Soie', 'Ambre Soie'];
+      izgara.innerHTML = vitrin
+         .map((ad, i) => urunKarti(URUNLER.find(u => u.ad === ad), i === 0))
+         .join('');
+      return;
+   }
 
-         kartlar.forEach(kart => {
-            const goster = secim === 'hepsi' || kart.dataset.tur === secim;
-            if (goster) {
-               kart.classList.remove('yok');
-               requestAnimationFrame(() => kart.classList.remove('gizli'));
-            } else {
-               kart.classList.add('gizli');
-               setTimeout(() => {
-                  if (kart.classList.contains('gizli')) kart.classList.add('yok');
-               }, 450);
-            }
-         });
-      });
+   const dugmeler = document.querySelectorAll('.koleksiyon-filtre .filtre-dugme');
+   const siralama = document.getElementById('urunSirala');
+   const sayac = document.getElementById('urunSayac');
+   let secim = 'hepsi';
+
+   // Filtre düğmelerine ürün sayılarını yaz
+   dugmeler.forEach(d => {
+      const adet = d.dataset.filtre === 'hepsi'
+         ? URUNLER.length
+         : URUNLER.filter(u => u.kat === d.dataset.filtre).length;
+      d.insertAdjacentHTML('beforeend', ` <sup>${adet}</sup>`);
+   });
+
+   function ciz() {
+      let liste = URUNLER.filter(u => secim === 'hepsi' || u.kat === secim);
+      if (siralama.value === 'artan') liste = [...liste].sort((a, b) => a.fiyat - b.fiyat);
+      if (siralama.value === 'azalan') liste = [...liste].sort((a, b) => b.fiyat - a.fiyat);
+      if (siralama.value === 'yeni') liste = [...liste].sort((a, b) => (b.rozet === 'Yeni') - (a.rozet === 'Yeni'));
+
+      // Kısa bir sönüp yanma geçişiyle yeni kartları yerleştir
+      izgara.classList.add('degisiyor');
+      setTimeout(() => {
+         izgara.innerHTML = liste.map(u => urunKarti(u)).join('');
+         sayac.textContent = liste.length + ' ürün';
+         izgara.classList.remove('degisiyor');
+      }, 250);
+   }
+
+   function sec(filtre) {
+      secim = filtre;
+      dugmeler.forEach(d => d.classList.toggle('aktif', d.dataset.filtre === filtre));
+      ciz();
+   }
+
+   dugmeler.forEach(d => d.addEventListener('click', () => {
+      history.replaceState(null, '', d.dataset.filtre === 'hepsi' ? location.pathname : '#' + d.dataset.filtre);
+      sec(d.dataset.filtre);
+   }));
+   siralama.addEventListener('change', ciz);
+
+   // koleksiyon.html#dudak gibi bir adresle gelindiyse o kategoriyle aç
+   const isaret = location.hash.slice(1);
+   sec(KATEGORI_ADLARI[isaret] ? isaret : 'hepsi');
+   window.addEventListener('hashchange', () => {
+      const yeni = location.hash.slice(1);
+      if (KATEGORI_ADLARI[yeni]) sec(yeni);
    });
 })();
 /* ---------- 6. Hikâye ----------
