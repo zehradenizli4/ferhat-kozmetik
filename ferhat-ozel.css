@@ -1,0 +1,167 @@
+/*
+   Ferhat Kozmetik — kendi tasarım katmanımız
+   Şablonun üstüne eklenen bütün özel bölüm ve efektler bu dosyadadır.
+*/
+
+/* =========================================================
+   1. ALTIN DAMLA AÇILIŞ ANİMASYONU
+   Bir altın damla düşer, yüzeye değince halka halka yayılır,
+   ardından logo belirir ve perde açılır.
+   ========================================================= */
+.acilis {
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--zemin);
+	transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+
+.acilis.bitti {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+/* Damla: kare bir kutunun üç köşesi yuvarlatılıp 45° döndürülür */
+.acilis-damla {
+	position: absolute;
+	width: 22px;
+	height: 22px;
+	border-radius: 0 50% 50% 50%;
+	background: linear-gradient(135deg, #FFF1C9, var(--color-gold-light) 45%, var(--color-gold-dark));
+	box-shadow: 0 0 25px rgba(201, 169, 110, 0.6);
+	transform: rotate(45deg);
+	animation: damla-dus 0.9s cubic-bezier(0.55, 0, 0.9, 0.4) forwards;
+}
+
+@keyframes damla-dus {
+	0%   { transform: translateY(-45vh) rotate(45deg) scale(0.6); opacity: 0; }
+	15%  { opacity: 1; }
+	85%  { transform: translateY(0) rotate(45deg) scale(1); opacity: 1; }
+	100% { transform: translateY(0) rotate(45deg) scale(0); opacity: 0; }
+}
+
+/* Damla yüzeye değince yayılan altın halkalar */
+.acilis-halka {
+	position: absolute;
+	width: 20px;
+	height: 20px;
+	border: 1px solid var(--color-gold-light);
+	border-radius: 50%;
+	opacity: 0;
+	animation: halka-yayil 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+	animation-delay: 0.8s;
+}
+
+.acilis-halka.h2 { animation-delay: 1s; }
+.acilis-halka.h3 { animation-delay: 1.2s; }
+
+@keyframes halka-yayil {
+	0%   { transform: scale(0.5); opacity: 0.9; }
+	100% { transform: scale(26); opacity: 0; }
+}
+
+/* Logo: harfler arası boşluk açılarak belirir */
+.acilis-logo {
+	position: relative;
+	text-align: center;
+	font-family: var(--font-display);
+	font-weight: 300;
+	font-size: clamp(2.2rem, 5vw, 3.6rem);
+	letter-spacing: 0.1em;
+	color: var(--metin);
+	opacity: 0;
+	animation: logo-belir 1.4s ease forwards;
+	animation-delay: 1.05s;
+}
+
+.acilis-logo small {
+	display: block;
+	margin-top: 0.9rem;
+	font-family: var(--font-body);
+	font-size: 0.7rem;
+	letter-spacing: 0.55em;
+	color: var(--color-gold);
+	text-transform: uppercase;
+}
+
+@keyframes logo-belir {
+	from { opacity: 0; letter-spacing: 0.02em; filter: blur(6px); }
+	to   { opacity: 1; letter-spacing: 0.32em; filter: blur(0); }
+}
+
+/* =========================================================
+   2. ÖZEL ALTIN İMLEÇ
+   Küçük nokta fareyi anında, halka ise yumuşakça takip eder.
+   Link ve butonların üstünde halka büyür.
+   Dokunmatik ekranlarda devreye girmez.
+   ========================================================= */
+.imlec,
+.imlec-nokta {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 10000;
+	pointer-events: none;
+	border-radius: 50%;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.imlec {
+	width: 38px;
+	height: 38px;
+	margin: -19px 0 0 -19px;
+	border: 1px solid var(--color-gold);
+	transition: opacity 0.3s ease, width 0.35s ease, height 0.35s ease,
+		margin 0.35s ease, background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.imlec-nokta {
+	width: 6px;
+	height: 6px;
+	margin: -3px 0 0 -3px;
+	background: var(--color-gold);
+}
+
+body.imlec-aktif .imlec,
+body.imlec-aktif .imlec-nokta {
+	opacity: 1;
+}
+
+/* Link / buton üstünde */
+body.imlec-uzerinde .imlec {
+	width: 70px;
+	height: 70px;
+	margin: -35px 0 0 -35px;
+	background-color: rgba(201, 169, 110, 0.14);
+	border-color: transparent;
+}
+
+body.imlec-uzerinde .imlec-nokta {
+	opacity: 0;
+}
+
+/* Fare basılıyken halka küçülür */
+body.imlec-basili .imlec {
+	width: 28px;
+	height: 28px;
+	margin: -14px 0 0 -14px;
+}
+
+/* Sistem imlecini yalnızca fare kullanan cihazlarda gizle */
+@media (hover: hover) and (pointer: fine) {
+	body.imlec-aktif,
+	body.imlec-aktif a,
+	body.imlec-aktif button {
+		cursor: none;
+	}
+}
+
+/* Hareket azaltma tercihi olanlara saygı */
+@media (prefers-reduced-motion: reduce) {
+	.acilis { display: none; }
+}
