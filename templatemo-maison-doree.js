@@ -99,7 +99,7 @@ setInterval(changeSlide, 4000);
 const form = document.getElementById('appointmentForm');
 form.addEventListener('submit', function (e) {
    e.preventDefault();
-   alert('Thank you for your inquiry! We will contact you within 24 hours to confirm your appointment.');
+   alert('Talebiniz alındı! Randevunuzu onaylamak için 24 saat içinde sizinle iletişime geçeceğiz.');
    form.reset();
 });
 
