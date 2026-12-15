@@ -113,12 +113,10 @@ function urunKarti(urun, buyuk = false) {
    const alt = urun.tonlar
       ? `<div class="tonlar" aria-label="Renk tonları">${urun.tonlar.map(t => `<i style="--ton:${t}"></i>`).join('')}</div>`
       : `<p class="urun-nota">${urun.detay}</p>`;
-   // Makyaj ürünleri aynada denenebilir, parfümler gravürle alınır
-   const link = urun.kat === 'dudak' || urun.kat === 'goz'
-      ? '<a href="ayna.html" class="urun-link">Aynada Dene</a>'
-      : urun.kat === 'parfum'
-         ? '<a href="ayricaliklar.html#gravur" class="urun-link">Gravürle Al</a>'
-         : '<a href="ayricaliklar.html" class="urun-link">Keşfet</a>';
+   // Tüm makyaj ürünleri aynada o ürün seçili açılır, parfümler gravürle alınır
+   const link = urun.kat === 'parfum'
+      ? '<a href="ayricaliklar.html#gravur" class="urun-link">Gravürle Al</a>'
+      : `<a href="ayna.html?urun=${encodeURIComponent(urun.ad)}" class="urun-link">Aynada Dene</a>`;
 
    return `
       <article class="urun-kart${buyuk ? ' buyuk' : ''}" data-tur="${urun.kat}" data-fiyat="${urun.fiyat}">

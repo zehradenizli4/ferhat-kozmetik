@@ -2,73 +2,173 @@
    FERHAT KOZMETİK — AYNA (SANAL DENEME)
 
    Google'ın MediaPipe Face Landmarker modeli yüzde 478 nokta
-   bulur. Bu noktalardan dudak ve göz kapağı bölgelerini birer
-   çokgen olarak çizip seçilen rengi "multiply" karışımıyla
-   portrenin üstüne boyuyoruz; böylece ten dokusu ve ışık
-   görünmeye devam ediyor, renk doğal duruyor.
+   bulur. Bu noktalardan dudak, göz kapağı, kirpik çizgisi,
+   yanaklar ve yüz ovali gibi bölgeleri çizip seçilen rengi
+   portrenin üstüne karıştırarak boyuyoruz.
+
+   Ürünler urunler.js'teki listeden gelir: dudak, göz ve ten
+   kategorisindeki her ürün burada denenebilir. Ürünün tipine
+   göre ("Maskara", "Allık" ...) hangi bölgeye uygulanacağı
+   etkiTuru() ile belirlenir. Her bölgede aynı anda bir ürün
+   durur; böylece ruj + far + allık birlikte denenebilir.
    ========================================================= */
 
 import { FaceLandmarker, FilesetResolver }
    from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
 
-const PORTRE = 'https://images.unsplash.com/photo-1611594547712-9e5d7da58684?w=900&q=85&auto=format&fit=crop';
+// Sarışın model portresi; facearea kırpması yüzü ortalar
+const PORTRE = 'https://images.unsplash.com/photo-1615338437154-3b752f3e1a6f?w=900&h=1200&fit=facearea&facepad=3.2&q=85';
 
 /* Yüz haritasındaki nokta numaraları */
-const DUDAK_DIS = [61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291, 375, 321, 405, 314, 17, 84, 181, 91, 146];
-const DUDAK_IC  = [78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 308, 324, 318, 402, 317, 14, 87, 178, 88, 95];
-// Göz kapağı: kirpik çizgisi + kaşa doğru üst kıvrım (ters sırada)
-const SAG_KAPAK = [33, 246, 161, 160, 159, 158, 157, 173, 133, 189, 221, 222, 223, 224, 225, 113];
-const SOL_KAPAK = [263, 466, 388, 387, 386, 385, 384, 398, 362, 413, 441, 442, 443, 444, 445, 342];
+const N = {
+   dudakDis: [61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291, 375, 321, 405, 314, 17, 84, 181, 91, 146],
+   dudakIc:  [78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 308, 324, 318, 402, 317, 14, 87, 178, 88, 95],
+   // Göz kapağı: kirpik çizgisi + kaşa doğru kıvrım
+   sagKapak: [33, 246, 161, 160, 159, 158, 157, 173, 133, 189, 221, 222, 223, 224, 225, 113],
+   solKapak: [263, 466, 388, 387, 386, 385, 384, 398, 362, 413, 441, 442, 443, 444, 445, 342],
+   // Üst kirpik çizgisi (dış köşeden iç köşeye)
+   sagKirpik: [33, 246, 161, 160, 159, 158, 157, 173, 133],
+   solKirpik: [263, 466, 388, 387, 386, 385, 384, 398, 362],
+   sagGoz: [33, 246, 161, 160, 159, 158, 157, 173, 133, 155, 154, 153, 145, 144, 163, 7],
+   solGoz: [263, 466, 388, 387, 386, 385, 384, 398, 362, 382, 381, 380, 374, 373, 390, 249],
+   sagKas: [70, 63, 105, 66, 107, 55, 65, 52, 53, 46],
+   solKas: [300, 293, 334, 296, 336, 285, 295, 282, 283, 276],
+   yuzOvali: [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378, 400, 377,
+              152, 148, 176, 149, 150, 136, 172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109]
+};
+
+/* Ürün tipinden uygulanacak bölgeyi bul */
+function etkiTuru(urun) {
+   if (urun.kat === 'dudak') return 'dudak';
+   if (urun.kat === 'goz') {
+      if (/Maskara/i.test(urun.tur)) return 'maskara';
+      if (/Eyeliner|Kalem/i.test(urun.tur)) return 'eyeliner';
+      return 'far';
+   }
+   if (/Allık/i.test(urun.tur)) return 'allik';
+   if (/Bronz|Kontür/i.test(urun.tur)) return 'bronz';
+   if (/Işıltı|Mozaik/i.test(urun.tur)) return 'aydinlatici';
+   return 'fondoten';
+}
+
+const BOLGE_ADI = {
+   dudak: 'Dudak', far: 'Far', maskara: 'Maskara', eyeliner: 'Eyeliner',
+   fondoten: 'Ten', allik: 'Allık', bronz: 'Bronzer', aydinlatici: 'Aydınlatıcı'
+};
+
+// Çizim sırası: ten katmanları önce, dudak en son
+const SIRA = ['fondoten', 'bronz', 'allik', 'aydinlatici', 'far', 'eyeliner', 'maskara', 'dudak'];
 
 const tuval = document.getElementById('aynaTuval');
-if (tuval) baslat();
+if (tuval && typeof URUNLER !== 'undefined') baslat();
 
 async function baslat() {
    const ctx = tuval.getContext('2d');
    const durum = document.getElementById('aynaDurum');
    const durumYazi = durum.querySelector('p');
-   const tonlarKutu = document.getElementById('aynaTonlar');
-   const seciliYazi = document.getElementById('aynaSecili');
+   const urunKutu = document.getElementById('aynaUrunler');
+   const tonKutu = document.getElementById('aynaTonlar');
+   const seciliAd = document.getElementById('aynaSecili');
+   const seciliTur = document.getElementById('aynaSeciliTur');
+   const uygulananKutu = document.getElementById('aynaUygulananlar');
    const yogunluk = document.getElementById('aynaYogunluk');
    const kameraDugme = document.getElementById('aynaKamera');
    const karsilastir = document.getElementById('aynaKarsilastir');
 
-   // Her bölge için seçili renk (null = boyama yok)
-   const secim = { dudak: null, goz: null };
-   let noktalar = null;      // son bulunan yüz noktaları
-   let kaynak = null;        // portre resmi ya da kamera videosu
+   const denenebilir = URUNLER.filter(u => u.kat === 'dudak' || u.kat === 'goz' || u.kat === 'ten');
+
+   const uygulanan = {};      // bölge -> { urun, renk }
+   let seciliUrun = null;
+   let noktalar = null;
+   let kaynak = null;
    let kameraAcik = false;
-   let onceGoster = false;   // "önce" düğmesine basılıyken boyama yok
+   let onceGoster = false;
    let akis = null;
 
-   /* --- Bölge sekmeleri ve ton düğmeleri --- */
-   document.querySelectorAll('.ayna-sekmeler .filtre-dugme').forEach(sekme => {
-      sekme.addEventListener('click', () => {
-         document.querySelectorAll('.ayna-sekmeler .filtre-dugme')
-            .forEach(s => s.classList.toggle('aktif', s === sekme));
-         tonlarKutu.dataset.bolge = sekme.dataset.bolge;
-      });
+   /* --- Ürün listesi --- */
+   function listele(kat) {
+      document.querySelectorAll('.ayna-sekmeler .filtre-dugme')
+         .forEach(s => s.classList.toggle('aktif', s.dataset.kat === kat));
+      urunKutu.innerHTML = denenebilir.filter(u => u.kat === kat).map(u => `
+         <button type="button" class="ayna-urun${seciliUrun === u ? ' secili' : ''}" role="option" data-ad="${u.ad}">
+            <img src="https://images.unsplash.com/photo-${u.foto}?w=140&h=140&q=70&auto=format&fit=crop" alt="" loading="lazy">
+            <span><b lang="fr">${u.ad}</b><small>${u.tur}</small></span>
+            <i class="ayna-urun-ton" style="--ton:${u.tonlar[0]}"></i>
+         </button>`).join('');
+   }
+
+   urunKutu.addEventListener('click', olay => {
+      const dugme = olay.target.closest('.ayna-urun');
+      if (!dugme) return;
+      urunSec(denenebilir.find(u => u.ad === dugme.dataset.ad));
    });
 
-   tonlarKutu.querySelectorAll('.ton-sec').forEach(ton => {
-      ton.setAttribute('aria-label', ton.dataset.ad);
-      ton.addEventListener('click', () => {
-         const bolge = ton.dataset.bolge;
-         const ayni = secim[bolge] === ton.dataset.renk;
-         // Aynı tona tekrar basmak o bölgeyi temizler
-         secim[bolge] = ayni ? null : ton.dataset.renk;
-         tonlarKutu.querySelectorAll(`.ton-sec[data-bolge="${bolge}"]`)
-            .forEach(t => t.classList.toggle('secili', !ayni && t === ton));
-         seciliYazi.textContent = ayni ? 'Bir ton seçin' : ton.dataset.ad;
-         ciz();
-      });
+   function urunSec(urun, otomatikUygula = true) {
+      seciliUrun = urun;
+      urunKutu.querySelectorAll('.ayna-urun')
+         .forEach(d => d.classList.toggle('secili', d.dataset.ad === urun.ad));
+      seciliAd.textContent = urun.ad;
+      seciliTur.textContent = `${urun.tur} · ${BOLGE_ADI[etkiTuru(urun)]} · ${urun.fiyat.toLocaleString('tr-TR')} ₺`;
+
+      const bolge = etkiTuru(urun);
+      const aktifRenk = uygulanan[bolge] && uygulanan[bolge].urun === urun ? uygulanan[bolge].renk : null;
+      tonKutu.innerHTML = urun.tonlar.map((t, i) =>
+         `<button type="button" class="ton-sec${t === aktifRenk ? ' secili' : ''}" style="--ton:${t}" data-renk="${t}" aria-label="Ton ${i + 1}"></button>`
+      ).join('');
+
+      // Ürüne tıklanınca ilk tonu hemen uygula
+      if (otomatikUygula && !aktifRenk) tonUygula(urun.tonlar[0]);
+   }
+
+   tonKutu.addEventListener('click', olay => {
+      const ton = olay.target.closest('.ton-sec');
+      if (!ton || !seciliUrun) return;
+      const bolge = etkiTuru(seciliUrun);
+      // Aynı tona tekrar basmak o bölgeyi temizler
+      if (uygulanan[bolge] && uygulanan[bolge].urun === seciliUrun && uygulanan[bolge].renk === ton.dataset.renk) {
+         delete uygulanan[bolge];
+         tonKutu.querySelectorAll('.ton-sec').forEach(t => t.classList.remove('secili'));
+         guncelle();
+      } else {
+         tonUygula(ton.dataset.renk);
+      }
    });
+
+   function tonUygula(renk) {
+      uygulanan[etkiTuru(seciliUrun)] = { urun: seciliUrun, renk };
+      tonKutu.querySelectorAll('.ton-sec').forEach(t => t.classList.toggle('secili', t.dataset.renk === renk));
+      guncelle();
+   }
+
+   /* --- Uygulanan ürün çipleri --- */
+   function guncelle() {
+      const bolgeler = SIRA.filter(b => uygulanan[b]);
+      uygulananKutu.innerHTML = bolgeler.length
+         ? bolgeler.map(b => `
+            <span class="uygulanan">
+               <i style="--ton:${uygulanan[b].renk}"></i>
+               <small>${BOLGE_ADI[b]}</small> <b lang="fr">${uygulanan[b].urun.ad}</b>
+               <button type="button" data-bolge="${b}" aria-label="${uygulanan[b].urun.ad} kaldır">×</button>
+            </span>`).join('')
+         : '<span class="uygulanan-bos">Henüz ürün uygulanmadı</span>';
+      ciz();
+   }
+
+   uygulananKutu.addEventListener('click', olay => {
+      const sil = olay.target.closest('button[data-bolge]');
+      if (!sil) return;
+      delete uygulanan[sil.dataset.bolge];
+      if (seciliUrun) urunSec(seciliUrun, false);
+      guncelle();
+   });
+
+   document.querySelectorAll('.ayna-sekmeler .filtre-dugme')
+      .forEach(s => s.addEventListener('click', () => listele(s.dataset.kat)));
 
    document.getElementById('aynaTemizle').addEventListener('click', () => {
-      secim.dudak = secim.goz = null;
-      tonlarKutu.querySelectorAll('.ton-sec').forEach(t => t.classList.remove('secili'));
-      seciliYazi.textContent = 'Bir ton seçin';
-      ciz();
+      Object.keys(uygulanan).forEach(b => delete uygulanan[b]);
+      tonKutu.querySelectorAll('.ton-sec').forEach(t => t.classList.remove('secili'));
+      guncelle();
    });
 
    yogunluk.addEventListener('input', ciz);
@@ -78,7 +178,12 @@ async function baslat() {
    karsilastir.addEventListener('pointerup', once(false));
    karsilastir.addEventListener('pointerleave', once(false));
 
-   /* --- Portreyi yükle (yüz tanıma beklenmeden hemen görünsün) --- */
+   // Koleksiyondan "Aynada Dene" ile gelindiyse o ürünle aç (ayna.html?urun=...)
+   const istenen = denenebilir.find(u => u.ad === new URLSearchParams(location.search).get('urun'));
+   listele(istenen ? istenen.kat : 'dudak');
+   guncelle();
+
+   /* --- Portreyi yükle --- */
    const portre = await resimYukle(PORTRE);
    kaynak = portre;
    tuval.width = portre.naturalWidth;
@@ -100,6 +205,7 @@ async function baslat() {
       });
       noktalar = yuzBulucu.detect(portre).faceLandmarks[0] || null;
       durum.classList.add('gizli');
+      if (istenen) urunSec(istenen);
       ciz();
    } catch (hata) {
       console.warn('Ayna: yüz tanıma yüklenemedi', hata);
@@ -114,7 +220,7 @@ async function baslat() {
       try {
          akis = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
       } catch (hata) {
-         seciliYazi.textContent = 'Kamera izni verilmedi';
+         seciliTur.textContent = 'Kamera izni verilmedi';
          return;
       }
       const video = document.createElement('video');
@@ -132,8 +238,7 @@ async function baslat() {
 
       const dongu = () => {
          if (!kameraAcik) return;
-         const sonuc = yuzBulucu.detectForVideo(video, performance.now());
-         noktalar = sonuc.faceLandmarks[0] || null;
+         noktalar = yuzBulucu.detectForVideo(video, performance.now()).faceLandmarks[0] || null;
          ciz();
          requestAnimationFrame(dongu);
       };
@@ -152,7 +257,9 @@ async function baslat() {
       ciz();
    }
 
-   /* --- Çizim --- */
+   /* =====================================================
+      ÇİZİM
+      ===================================================== */
    function ciz() {
       if (!kaynak) return;
       const gen = tuval.width, yuk = tuval.height;
@@ -166,53 +273,193 @@ async function baslat() {
       if (!noktalar || onceGoster) return;
 
       const guc = yogunluk.value / 100;
-      const nokta = i => ({
+      const p = i => ({
          x: (ayna ? 1 - noktalar[i].x : noktalar[i].x) * gen,
          y: noktalar[i].y * yuk
       });
-      const yuzGenislik = Math.abs(nokta(454).x - nokta(234).x);
+      const liste = dizi => dizi.map(p);
+      const yuz = Math.hypot(p(454).x - p(234).x, p(454).y - p(234).y); // yüz genişliği
 
-      if (secim.goz) {
-         boya(secim.goz, Math.min(1, guc * 1.25), yuzGenislik * 0.012, yol => {
-            cokgen(yol, SAG_KAPAK.map(nokta));
-            cokgen(yol, SOL_KAPAK.map(nokta));
-         });
-      }
+      SIRA.forEach(bolge => {
+         const u = uygulanan[bolge];
+         if (!u) return;
+         const renk = u.renk;
 
-      if (secim.dudak) {
-         boya(secim.dudak, guc, yuzGenislik * 0.008, yol => {
-            cokgen(yol, DUDAK_DIS.map(nokta));
-            cokgen(yol, DUDAK_IC.map(nokta)); // iç çokgen "evenodd" ile boşluk olur
-         });
-      }
+         if (bolge === 'fondoten') {
+            // Yüz ovali; gözler, kaşlar ve dudaklar boşluk olarak kalır
+            katman(renk, yuz * 0.035, [['soft-light', guc * 0.7], ['source-over', guc * 0.16]], yol => {
+               cokgen(yol, liste(N.yuzOvali));
+               cokgen(yol, liste(N.sagGoz)); cokgen(yol, liste(N.solGoz));
+               cokgen(yol, liste(N.sagKas)); cokgen(yol, liste(N.solKas));
+               cokgen(yol, liste(N.dudakDis));
+            });
+         }
+
+         if (bolge === 'bronz') {
+            // Elmacık kemiğinin altı ve şakaklar
+            leke(renk, [[p(123), yuz * 0.17], [p(352), yuz * 0.17], [p(54), yuz * 0.11], [p(284), yuz * 0.11]],
+               [['multiply', guc * 0.45], ['soft-light', guc * 0.4]]);
+         }
+
+         if (bolge === 'allik') {
+            // Yanak elmaları
+            leke(renk, [[p(50), yuz * 0.13], [p(280), yuz * 0.13]],
+               [['multiply', guc * 0.5], ['soft-light', guc * 0.5]]);
+         }
+
+         if (bolge === 'aydinlatici') {
+            // Elmacık kemiği tepesi ve burun kemeri: ışık ekleyen "screen"
+            const isik = renkKaristir(renk, '#ffffff', 0.55);
+            leke(isik, [[p(117), yuz * 0.075], [p(346), yuz * 0.075], [p(6), yuz * 0.035]],
+               [['screen', guc * 0.6]]);
+         }
+
+         if (bolge === 'far') {
+            katman(renk, yuz * 0.012, [['multiply', Math.min(1, guc * 1.1)], ['soft-light', guc * 0.5]], yol => {
+               cokgen(yol, liste(N.sagKapak));
+               cokgen(yol, liste(N.solKapak));
+            });
+         }
+
+         if (bolge === 'eyeliner') {
+            [[N.sagKirpik, 133], [N.solKirpik, 362]].forEach(([dizi]) => {
+               const noktalarKirpik = liste(dizi);
+               const dis = noktalarKirpik[0], ic = noktalarKirpik[noktalarKirpik.length - 1];
+               // Dış köşeden yukarı doğru kısa bir kanat
+               const kanat = {
+                  x: dis.x + (dis.x - ic.x) * 0.22,
+                  y: dis.y - yuz * 0.025
+               };
+               cizgi(renk, [kanat, ...noktalarKirpik], yuz * 0.009, guc * 0.95, yuz * 0.001);
+            });
+         }
+
+         if (bolge === 'maskara') {
+            [N.sagKirpik, N.solKirpik].forEach(dizi => {
+               const kirpik = liste(dizi);
+               cizgi(renk, kirpik, yuz * 0.012, guc * 0.85, yuz * 0.003);
+               // Kirpik telleri: göz merkezinden dışarı doğru kısa çizgiler
+               const merkez = ortalama(kirpik);
+               merkez.y += yuz * 0.03;
+               ctx.save();
+               ctx.globalAlpha = guc * 0.8;
+               ctx.strokeStyle = renk;
+               ctx.lineWidth = Math.max(1, yuz * 0.003);
+               ctx.lineCap = 'round';
+               for (let i = 0; i < kirpik.length - 1; i++) {
+                  for (let t = 0; t < 1; t += 0.34) {
+                     const x = kirpik[i].x + (kirpik[i + 1].x - kirpik[i].x) * t;
+                     const y = kirpik[i].y + (kirpik[i + 1].y - kirpik[i].y) * t;
+                     const dx = x - merkez.x, dy = y - merkez.y, d = Math.hypot(dx, dy) || 1;
+                     const boy = yuz * 0.028;
+                     ctx.beginPath();
+                     ctx.moveTo(x, y);
+                     ctx.quadraticCurveTo(x + dx / d * boy * 0.6, y + dy / d * boy * 0.6 - boy * 0.2, x + dx / d * boy, y + dy / d * boy - boy * 0.1);
+                     ctx.stroke();
+                  }
+               }
+               ctx.restore();
+            });
+         }
+
+         if (bolge === 'dudak') {
+            const parlak = /Parlatıcı|Balm|Parlak/i.test(u.urun.tur);
+            katman(renk, yuz * 0.006, [['multiply', guc * (parlak ? 0.6 : 0.85)], ['soft-light', guc * 0.5]], yol => {
+               cokgen(yol, liste(N.dudakDis));
+               cokgen(yol, liste(N.dudakIc));
+            });
+            if (parlak) {
+               // Alt dudağın ortasına ince bir ışık
+               leke('#ffffff', [[ortalama([p(14), p(17)]), yuz * 0.04]], [['screen', guc * 0.35]]);
+            }
+         }
+      });
    }
 
-   // Bir bölgeyi yumuşak kenarlı bir katmanda boyayıp portreyle karıştırır
-   function boya(renk, guc, bulaniklik, sekil) {
-      const katman = new OffscreenCanvas(tuval.width, tuval.height);
-      const k = katman.getContext('2d');
+   /* Bir şekli yumuşak kenarlı bir katmanda boyayıp verilen
+      karışım modlarıyla portreye işler */
+   function katman(renk, bulaniklik, gecisler, sekil) {
+      const k = yeniKatman();
       const yol = new Path2D();
       sekil(yol);
-      k.filter = `blur(${Math.max(1, bulaniklik)}px)`;
-      k.fillStyle = renk;
-      k.fill(yol, 'evenodd');
+      k.ctx.filter = `blur(${Math.max(1, bulaniklik)}px)`;
+      k.ctx.fillStyle = renk;
+      k.ctx.fill(yol, 'evenodd');
+      isle(k.tuval, gecisler);
+   }
 
+   /* Yumuşak, daire biçimli renk lekeleri (allık, bronzer, ışık) */
+   function leke(renk, merkezler, gecisler) {
+      const k = yeniKatman();
+      merkezler.forEach(([m, r]) => {
+         const g = k.ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, r);
+         g.addColorStop(0, renk);
+         g.addColorStop(1, renkSeffaf(renk));
+         k.ctx.fillStyle = g;
+         k.ctx.beginPath();
+         k.ctx.arc(m.x, m.y, r, 0, Math.PI * 2);
+         k.ctx.fill();
+      });
+      isle(k.tuval, gecisler);
+   }
+
+   function cizgi(renk, noktalarListe, kalinlik, alfa, bulaniklik) {
       ctx.save();
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.globalAlpha = guc * 0.85;
-      ctx.drawImage(katman, 0, 0);
-      // Hafif bir "soft-light" geçişi rengi canlandırır, parlaklığı korur
-      ctx.globalCompositeOperation = 'soft-light';
-      ctx.globalAlpha = guc * 0.5;
-      ctx.drawImage(katman, 0, 0);
+      ctx.globalAlpha = alfa;
+      ctx.filter = `blur(${bulaniklik}px)`;
+      ctx.strokeStyle = renk;
+      ctx.lineWidth = kalinlik;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(noktalarListe[0].x, noktalarListe[0].y);
+      noktalarListe.slice(1).forEach(n => ctx.lineTo(n.x, n.y));
+      ctx.stroke();
+      ctx.restore();
+   }
+
+   function yeniKatman() {
+      const t = new OffscreenCanvas(tuval.width, tuval.height);
+      return { tuval: t, ctx: t.getContext('2d') };
+   }
+
+   function isle(katmanTuval, gecisler) {
+      ctx.save();
+      gecisler.forEach(([mod, alfa]) => {
+         ctx.globalCompositeOperation = mod;
+         ctx.globalAlpha = Math.min(1, alfa);
+         ctx.drawImage(katmanTuval, 0, 0);
+      });
       ctx.restore();
    }
 
    function cokgen(yol, liste) {
       yol.moveTo(liste[0].x, liste[0].y);
-      liste.slice(1).forEach(p => yol.lineTo(p.x, p.y));
+      liste.slice(1).forEach(n => yol.lineTo(n.x, n.y));
       yol.closePath();
    }
+}
+
+/* --- Yardımcılar --- */
+function ortalama(liste) {
+   const t = liste.reduce((a, n) => ({ x: a.x + n.x, y: a.y + n.y }), { x: 0, y: 0 });
+   return { x: t.x / liste.length, y: t.y / liste.length };
+}
+
+function hexRgb(hex) {
+   const n = parseInt(hex.slice(1), 16);
+   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function renkSeffaf(hex) {
+   const [r, g, b] = hexRgb(hex);
+   return `rgba(${r}, ${g}, ${b}, 0)`;
+}
+
+function renkKaristir(a, b, oran) {
+   const x = hexRgb(a), y = hexRgb(b);
+   const m = x.map((v, i) => Math.round(v + (y[i] - v) * oran));
+   return '#' + m.map(v => v.toString(16).padStart(2, '0')).join('');
 }
 
 function resimYukle(adres) {

@@ -992,9 +992,150 @@ body.imlec-basili .imlec {
 	margin: 2rem 0 1rem;
 }
 
-/* Yalnızca seçili bölgenin tonları görünür */
-.ayna-tonlar[data-bolge="dudak"] .ton-sec[data-bolge="goz"],
-.ayna-tonlar[data-bolge="goz"] .ton-sec[data-bolge="dudak"] { display: none; }
+.ayna-sol { display: grid; gap: 1.4rem; justify-items: center; align-content: start; }
+
+/* Aynadaki ürün listesi: kategoriye göre kaydırılabilir kutu */
+.ayna-urunler {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 0.6rem;
+	max-height: 300px;
+	margin-top: 1.4rem;
+	padding-right: 0.4rem;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-gold) transparent;
+}
+
+.ayna-urun {
+	display: grid;
+	grid-template-columns: 46px 1fr auto;
+	align-items: center;
+	gap: 0.8rem;
+	padding: 0.45rem 0.8rem 0.45rem 0.45rem;
+	border-radius: 14px;
+	border: 1px solid var(--cizgi);
+	background: var(--zemin-kart);
+	color: var(--metin);
+	text-align: left;
+	cursor: pointer;
+	transition: border-color 0.3s, transform 0.3s, background 0.3s;
+}
+
+.ayna-urun:hover { border-color: var(--color-gold); transform: translateY(-2px); }
+
+.ayna-urun.secili {
+	border-color: var(--color-gold);
+	background: linear-gradient(135deg, rgba(201, 169, 110, 0.18), transparent 70%), var(--zemin-kart);
+}
+
+.ayna-urun img {
+	width: 46px;
+	height: 46px;
+	border-radius: 10px;
+	object-fit: cover;
+}
+
+.ayna-urun span { display: grid; min-width: 0; }
+
+.ayna-urun b {
+	font-family: var(--font-display);
+	font-weight: 500;
+	font-size: 1.08rem;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.ayna-urun small {
+	font-family: var(--font-body);
+	font-size: 0.62rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--metin-soft);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.ayna-urun-ton {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--ton);
+	box-shadow: 0 0 0 2px var(--zemin-kart), 0 0 0 3px var(--cizgi);
+}
+
+.ayna-secim { margin-top: 1.8rem; }
+
+.ayna-secili-tur {
+	min-height: 1.2em;
+	margin-top: 0.2rem;
+	font-family: var(--font-body);
+	font-size: 0.7rem;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--color-gold);
+}
+
+/* Yüzde uygulanmış ürünler */
+.uygulananlar {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem;
+	max-width: 520px;
+}
+
+.uygulanan {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.35rem 0.4rem 0.35rem 0.6rem;
+	border-radius: 60px;
+	border: 1px solid var(--cizgi);
+	font-family: var(--font-body);
+	font-size: 0.78rem;
+	color: var(--metin);
+	animation: kart-belir 0.4s both;
+}
+
+.uygulanan i {
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--ton);
+}
+
+.uygulanan small {
+	font-size: 0.6rem;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--metin-soft);
+}
+
+.uygulanan b { font-family: var(--font-display); font-weight: 500; font-size: 1rem; }
+
+.uygulanan button {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	border: 0;
+	background: var(--cizgi);
+	color: var(--metin);
+	cursor: pointer;
+	line-height: 1;
+}
+
+.uygulanan button:hover { background: var(--color-gold); color: #0A0908; }
+
+.uygulanan-bos {
+	font-family: var(--font-body);
+	font-size: 0.72rem;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--metin-soft);
+}
 
 .ton-sec {
 	width: 44px;
@@ -1056,6 +1197,10 @@ body.imlec-basili .imlec {
 @media (max-width: 960px) {
 	.ayna-ic { grid-template-columns: 1fr; gap: 3rem; }
 	.ayna-cerceve { width: min(360px, 100%); }
+}
+
+@media (max-width: 600px) {
+	.ayna-urunler { grid-template-columns: 1fr; }
 }
 
 /* =========================================================

@@ -76,48 +76,48 @@ https://templatemo.com/tm-611-maison-doree
         </div>
     </nav>
 
-    <!-- Ayna: gerçek portre üzerinde sanal deneme -->
+    <!-- Ayna: gerçek portre üzerinde tüm makyaj ürünlerini deneme -->
     <section class="ayna sayfa-ilk" id="ayna">
         <div class="container ayna-ic">
-            <div class="ayna-cerceve">
-                <div class="ayna-cam">
-                    <canvas id="aynaTuval" aria-label="Seçilen tonun uygulandığı portre"></canvas>
-                    <div class="ayna-durum" id="aynaDurum">
-                        <span class="ayna-yukleniyor"></span>
-                        <p>Ayna hazırlanıyor…</p>
+            <div class="ayna-sol">
+                <div class="ayna-cerceve">
+                    <div class="ayna-cam">
+                        <canvas id="aynaTuval" aria-label="Seçilen ürünlerin uygulandığı portre"></canvas>
+                        <div class="ayna-durum" id="aynaDurum">
+                            <span class="ayna-yukleniyor"></span>
+                            <p>Ayna hazırlanıyor…</p>
+                        </div>
+                        <button class="ayna-karsilastir" id="aynaKarsilastir" type="button">Basılı tut: önce</button>
                     </div>
-                    <button class="ayna-karsilastir" id="aynaKarsilastir" type="button">Basılı tut: önce</button>
                 </div>
+
+                <!-- Yüzde şu an uygulanmış ürünler -->
+                <div class="uygulananlar" id="aynaUygulananlar" aria-live="polite"></div>
             </div>
 
             <div class="ayna-panel">
                 <p class="ruya-etiket" lang="fr">Le Miroir</p>
-                <h2 class="koleksiyon-h2">Aynada<br><em>Dene</em></h2>
+                <h1 class="koleksiyon-h2">Aynada <em>Dene</em></h1>
                 <p class="ayna-aciklama">
-                    Bir ton seçin; yapay zekâ yüzü tanır ve rengi dudaklara
-                    ya da göz kapaklarına doğal biçimde uygular.
-                    İsterseniz kameranızla kendi yüzünüzde deneyin.
+                    Koleksiyondaki tüm dudak, göz ve ten ürünleri burada.
+                    Bir ürün seçin, tonunu belirleyin; yapay zekâ yüzü tanır
+                    ve ürünü doğru bölgeye uygular. Birden fazla ürünü
+                    birlikte deneyebilirsiniz.
                 </p>
 
                 <div class="ayna-sekmeler" role="tablist">
-                    <button class="filtre-dugme aktif" data-bolge="dudak" type="button">Dudak</button>
-                    <button class="filtre-dugme" data-bolge="goz" type="button">Göz</button>
+                    <button class="filtre-dugme aktif" data-kat="dudak" type="button">Dudak</button>
+                    <button class="filtre-dugme" data-kat="goz" type="button">Göz</button>
+                    <button class="filtre-dugme" data-kat="ten" type="button">Ten</button>
                 </div>
 
-                <div class="ayna-tonlar" id="aynaTonlar" data-bolge="dudak">
-                    <button class="ton-sec" data-bolge="dudak" data-renk="#9E1B2B" data-ad="Rouge Absolu · 01 Carmin" style="--ton:#9E1B2B" type="button"></button>
-                    <button class="ton-sec" data-bolge="dudak" data-renk="#B5655A" data-ad="Rouge Velours · 04 Terracotta" style="--ton:#B5655A" type="button"></button>
-                    <button class="ton-sec" data-bolge="dudak" data-renk="#C98B7E" data-ad="Rouge Velours · 02 Nude Soie" style="--ton:#C98B7E" type="button"></button>
-                    <button class="ton-sec" data-bolge="dudak" data-renk="#5A1E24" data-ad="Rouge Velours · 09 Bordeaux" style="--ton:#5A1E24" type="button"></button>
-                    <button class="ton-sec" data-bolge="dudak" data-renk="#C2306A" data-ad="Rouge Absolu · 06 Fuchsia" style="--ton:#C2306A" type="button"></button>
-                    <button class="ton-sec" data-bolge="goz" data-renk="#A9785C" data-ad="Palette Céleste · Bronze" style="--ton:#A9785C" type="button"></button>
-                    <button class="ton-sec" data-bolge="goz" data-renk="#C9A96E" data-ad="Palette Céleste · Or" style="--ton:#C9A96E" type="button"></button>
-                    <button class="ton-sec" data-bolge="goz" data-renk="#6B4A6E" data-ad="Ombre Fumée · Améthyste" style="--ton:#6B4A6E" type="button"></button>
-                    <button class="ton-sec" data-bolge="goz" data-renk="#3A2A26" data-ad="Ombre Fumée · Smoky" style="--ton:#3A2A26" type="button"></button>
-                    <button class="ton-sec" data-bolge="goz" data-renk="#7E8C6A" data-ad="Ombre Fumée · Olive" style="--ton:#7E8C6A" type="button"></button>
-                </div>
+                <div class="ayna-urunler" id="aynaUrunler" role="listbox" aria-label="Denenebilecek ürünler"></div>
 
-                <p class="ayna-secili" id="aynaSecili" lang="fr">Bir ton seçin</p>
+                <div class="ayna-secim">
+                    <p class="ayna-secili" id="aynaSecili" lang="fr">Bir ürün seçin</p>
+                    <p class="ayna-secili-tur" id="aynaSeciliTur"></p>
+                    <div class="ayna-tonlar" id="aynaTonlar"></div>
+                </div>
 
                 <label class="ayna-yogunluk">
                     <span>Yoğunluk</span>
@@ -126,7 +126,7 @@ https://templatemo.com/tm-611-maison-doree
 
                 <div class="ayna-butonlar">
                     <button class="btn-cam" id="aynaKamera" type="button">Kameramla Dene</button>
-                    <button class="link-kesfet" id="aynaTemizle" type="button">Temizle</button>
+                    <button class="link-kesfet" id="aynaTemizle" type="button">Tümünü Temizle</button>
                 </div>
             </div>
         </div>
@@ -201,6 +201,7 @@ https://templatemo.com/tm-611-maison-doree
             </div>
         </div>
     </footer>
+    <script src="urunler.js"></script>
     <script src="templatemo-maison-doree.js"></script>
     <script src="ferhat-tema.js"></script>
     <script src="ferhat-efektler.js"></script>
