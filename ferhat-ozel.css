@@ -162,115 +162,8 @@ body.imlec-basili .imlec {
 }
 
 /* =========================================================
-   3. HERO: GECENİN ALTINI
-   Solda metin, sağda altın tozlar içinde süzülen parfüm şişesi.
+   3. ORTAK PARÇALAR
    ========================================================= */
-.ana-hero {
-	position: relative;
-	overflow: hidden;
-	background: var(--zemin);
-	padding-top: 90px; /* sabit header'ın altında kalsın */
-}
-
-.ana-hero-ic {
-	display: grid;
-	grid-template-columns: 1.05fr 1fr;
-	align-items: center;
-	min-height: calc(100vh - 90px);
-	max-height: 920px;
-}
-
-.ana-hero-metin {
-	position: relative;
-	z-index: 2;
-	padding: var(--space-lg) 0;
-}
-
-.ana-etiket {
-	display: flex;
-	align-items: center;
-	gap: 14px;
-	font-family: var(--font-body);
-	font-size: 0.72rem;
-	letter-spacing: 0.32em;
-	text-transform: uppercase;
-	color: var(--color-gold);
-}
-
-.ana-etiket::before {
-	content: "";
-	width: 36px;
-	height: 1px;
-	background: var(--color-gold);
-}
-
-.ana-hero-baslik {
-	font-family: var(--font-display);
-	font-weight: 300;
-	font-size: clamp(4rem, 9vw, 8.2rem);
-	line-height: 0.9;
-	margin: 2rem 0 1.6rem;
-	color: var(--metin);
-}
-
-.ana-hero-baslik em {
-	display: block;
-	padding-left: clamp(2rem, 7vw, 7rem);
-	font-style: italic;
-	color: var(--color-gold);
-}
-
-.ana-hero-alt {
-	font-family: var(--font-display);
-	font-style: italic;
-	font-size: 1.5rem;
-	color: var(--color-taupe);
-	margin-bottom: 1.2rem;
-}
-
-.ana-hero-aciklama {
-	max-width: 430px;
-	font-family: var(--font-body);
-	font-size: 1rem;
-	line-height: 1.85;
-	color: var(--metin-soft);
-}
-
-.ana-hero-linkler {
-	display: flex;
-	align-items: center;
-	gap: 2.8rem;
-	margin-top: 2.6rem;
-}
-
-/* Altın çerçeveli buton: üzerine gelince altın, aşağıdan yukarı dolar */
-.btn-altin {
-	position: relative;
-	display: inline-block;
-	overflow: hidden;
-	z-index: 0;
-	padding: 1.05rem 2.1rem;
-	border: 1px solid var(--color-gold);
-	color: var(--color-gold);
-	font-family: var(--font-body);
-	font-size: 0.72rem;
-	letter-spacing: 0.28em;
-	text-transform: uppercase;
-	transition: color 0.4s ease;
-}
-
-.btn-altin::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	background: var(--color-gold);
-	transform: translateY(101%);
-	transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
-}
-
-.btn-altin:hover { color: var(--zemin); }
-.btn-altin:hover::before { transform: none; }
 
 /* İnce altı çizili "Keşfet" linki */
 .link-kesfet {
@@ -289,109 +182,9 @@ body.imlec-basili .imlec {
 	letter-spacing: 0.3em;
 }
 
-.ana-notalar {
-	display: flex;
-	gap: 2.6rem;
-	max-width: 520px;
-	margin-top: 4rem;
-	padding-top: 1.7rem;
-	border-top: 1px solid var(--cizgi);
-}
-
-.ana-notalar div {
-	font-family: var(--font-body);
-	font-size: 0.62rem;
-	letter-spacing: 0.28em;
-	text-transform: uppercase;
-	color: var(--color-taupe);
-}
-
-.ana-notalar b {
-	display: block;
-	margin-top: 0.5rem;
-	font-family: var(--font-display);
-	font-size: 1.2rem;
-	font-weight: 400;
-	letter-spacing: 0.02em;
-	text-transform: none;
-	color: var(--metin);
-}
-
-/* Sağ taraf: şişe, ışık halesi, halkalar ve altın tozlar */
-.ana-hero-gorsel {
-	position: relative;
-	height: min(760px, calc(100vh - 90px));
-	display: flex;
-	align-items: center;
-	justify-content: center;
-}
-
-.ana-hero-gorsel canvas {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-}
-
-.hero-hale {
-	position: absolute;
-	width: 560px;
-	height: 560px;
-	border-radius: 50%;
-	background: radial-gradient(circle, rgba(201, 169, 110, 0.3) 0%, transparent 62%);
-	animation: hale-nefes 6s ease-in-out infinite;
-}
-
-.hero-halka {
-	position: absolute;
-	width: 470px;
-	height: 470px;
-	border: 1px solid var(--cizgi);
-	border-radius: 50%;
-	animation: halka-don 40s linear infinite;
-}
-
-.hero-halka.hk2 {
-	width: 600px;
-	height: 600px;
-	opacity: 0.5;
-	border-style: dashed;
-	animation-direction: reverse;
-	animation-duration: 70s;
-}
-
-.hero-sise {
-	position: relative;
-	width: 280px;
-	filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.35));
-	animation: sise-suzul 7s ease-in-out infinite;
-	transition: transform 0.2s ease-out;
-}
-
-.hero-yansima {
-	position: absolute;
-	bottom: 4%;
-	width: 280px;
-	transform: scaleY(-1);
-	opacity: 0.1;
-	-webkit-mask-image: linear-gradient(to top, #000, transparent 40%);
-	mask-image: linear-gradient(to top, #000, transparent 40%);
-}
-
-@keyframes sise-suzul {
-	0%, 100% { translate: 0 -8px; }
-	50%      { translate: 0 10px; }
-}
-
-@keyframes hale-nefes {
-	0%, 100% { transform: scale(1);    opacity: 0.85; }
-	50%      { transform: scale(1.08); opacity: 1; }
-}
-
 @keyframes halka-don {
 	to { transform: rotate(360deg); }
 }
-
 /* Sayfa açılınca metinler sırayla aşağıdan yükselir */
 .giris {
 	animation: giris-yuksel 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -449,34 +242,356 @@ body.imlec-basili .imlec {
 	to { transform: translateX(-50%); }
 }
 
-/* Hero: tablet ve telefon */
+/* =========================================================
+   5. ÜTOPİK RÜYA HERO
+   İnci zemin üstünde yavaşça dolaşan renkli ışık bulutları,
+   kemer biçimli pencerede gerçek ürün fotoğrafı,
+   etrafında süzülen buzlu cam kartlar ve inciler.
+   ========================================================= */
+.ruya-hero {
+	position: relative;
+	min-height: 100vh;
+	padding-top: 110px;
+	overflow: hidden;
+	background: var(--zemin);
+	isolation: isolate;
+}
+
+/* Işık bulutları: büyük, çok bulanık renkli daireler */
+.ruya-bulutlar {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	filter: blur(70px);
+}
+
+.bulut {
+	position: absolute;
+	border-radius: 50%;
+	opacity: 0.7;
+	animation: bulut-dolas 22s ease-in-out infinite alternate;
+}
+
+.bulut.b1 { width: 46vw; height: 46vw; top: -12%; left: -8%;  background: var(--pudra); }
+.bulut.b2 { width: 40vw; height: 40vw; top: 10%;  right: -10%; background: var(--lila); animation-duration: 27s; }
+.bulut.b3 { width: 34vw; height: 34vw; bottom: -18%; left: 30%; background: var(--sampanya); animation-duration: 31s; }
+.bulut.b4 { width: 24vw; height: 24vw; top: 42%; left: 8%;  background: var(--gok); animation-duration: 25s; }
+
+@keyframes bulut-dolas {
+	0%   { transform: translate(0, 0) scale(1); }
+	50%  { transform: translate(6vw, 4vh) scale(1.12); }
+	100% { transform: translate(-4vw, -3vh) scale(0.95); }
+}
+
+.ruya-hero canvas {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.ruya-hero-ic {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 3rem;
+	align-items: center;
+	min-height: calc(100vh - 110px);
+}
+
+.ruya-etiket {
+	font-family: var(--font-body);
+	font-size: 0.72rem;
+	letter-spacing: 0.38em;
+	text-transform: uppercase;
+	color: var(--color-gold);
+}
+
+.ruya-baslik {
+	font-family: var(--font-display);
+	font-weight: 300;
+	font-size: clamp(3.6rem, 7.4vw, 7rem);
+	line-height: 0.98;
+	margin: 1.8rem 0 1.8rem;
+	color: var(--metin);
+}
+
+.ruya-baslik em {
+	font-style: italic;
+	background: linear-gradient(100deg, var(--color-gold-dark), var(--color-gold-light) 45%, var(--color-gold) 70%, var(--color-gold-dark));
+	background-size: 200% auto;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	animation: yazi-parilti 6s linear infinite;
+}
+
+@keyframes yazi-parilti {
+	to { background-position: 200% center; }
+}
+
+.ruya-aciklama {
+	max-width: 440px;
+	font-family: var(--font-body);
+	font-size: 1.02rem;
+	line-height: 1.9;
+	color: var(--metin-soft);
+}
+
+.ruya-linkler {
+	display: flex;
+	align-items: center;
+	gap: 2.4rem;
+	margin-top: 2.6rem;
+}
+
+/* Buzlu cam buton */
+.btn-cam {
+	display: inline-block;
+	padding: 1.1rem 2.3rem;
+	border-radius: 60px;
+	border: 1px solid rgba(255, 255, 255, 0.7);
+	background: rgba(255, 255, 255, 0.45);
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+	border-color: var(--color-gold);
+	box-shadow: 0 10px 40px -12px rgba(120, 90, 40, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	color: var(--metin);
+	font-family: var(--font-body);
+	font-size: 0.72rem;
+	letter-spacing: 0.26em;
+	text-transform: uppercase;
+	transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.btn-cam:hover {
+	transform: translateY(-3px);
+	background: rgba(255, 255, 255, 0.7);
+	box-shadow: 0 18px 50px -12px rgba(120, 90, 40, 0.5), inset 0 1px 0 #fff;
+}
+
+/* Sahne: kemer pencere + cam kartlar + inciler */
+.ruya-sahne {
+	position: relative;
+	height: min(640px, 78vh);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.ruya-halka {
+	position: absolute;
+	width: 92%;
+	aspect-ratio: 1;
+	max-height: 100%;
+	border-radius: 50%;
+	border: 1px solid rgba(168, 131, 79, 0.35);
+	animation: halka-don 60s linear infinite;
+}
+
+.ruya-halka::before {
+	content: "";
+	position: absolute;
+	top: 8%;
+	left: 50%;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var(--color-gold);
+	box-shadow: 0 0 14px var(--color-gold-light);
+}
+
+.ruya-kemer {
+	position: relative;
+	width: min(360px, 70%);
+	aspect-ratio: 3 / 4.3;
+	border-radius: 999px 999px 28px 28px;
+	overflow: hidden;
+	padding: 10px;
+	padding: 6px;
+	/* Altın varak çerçeve */
+	background: linear-gradient(150deg, #F6E7C1, #B8904F 30%, #FFF1C9 52%, #9C7536 78%, #E9D29A);
+	box-shadow: 0 50px 90px -35px rgba(60, 40, 15, 0.55), 0 0 60px -10px rgba(214, 186, 130, 0.5);
+	animation: suzul 9s ease-in-out infinite;
+}
+
+.ruya-kemer img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 999px 999px 22px 22px;
+	transition: filter 1.2s ease;
+}
+
+.ruya-kemer:hover img {
+	filter: brightness(1.08) saturate(1.1);
+}
+
+.cam-kart {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+	padding: 0.7rem 1.3rem 0.7rem 0.7rem;
+	border-radius: 20px;
+	border: 1px solid rgba(168, 131, 79, 0.45);
+	background: rgba(255, 253, 249, 0.62);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	box-shadow: 0 20px 45px -18px rgba(120, 80, 70, 0.4);
+	color: var(--metin);
+	transition: transform 0.4s ease;
+}
+
+.cam-kart img {
+	width: 58px;
+	height: 58px;
+	border-radius: 14px;
+	object-fit: cover;
+}
+
+.cam-kart span {
+	font-family: var(--font-body);
+	font-size: 0.72rem;
+	letter-spacing: 0.06em;
+	color: var(--metin-soft);
+	line-height: 1.5;
+}
+
+.cam-kart b {
+	display: block;
+	font-family: var(--font-display);
+	font-size: 1.15rem;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	color: var(--metin);
+}
+
+.cam-kart:hover { transform: translateY(-6px) scale(1.03); }
+
+.cam-kart.ck1 { top: 14%; left: 0;  animation: suzul 7s ease-in-out infinite; }
+.cam-kart.ck2 { bottom: 12%; right: 0; animation: suzul 8s ease-in-out infinite reverse; }
+
+/* İnciler: ışığı yansıtan küçük küreler */
+.inci {
+	position: absolute;
+	border-radius: 50%;
+	background: radial-gradient(circle at 32% 30%, #fff 0%, #FBF1EC 25%, #E8D3CD 60%, #C9AFA8 100%);
+	box-shadow: 0 10px 20px -8px rgba(120, 80, 70, 0.45);
+	animation: suzul 6s ease-in-out infinite;
+}
+
+.inci.i1 { width: 34px; height: 34px; top: 6%;  right: 18%; }
+.inci.i2 { width: 18px; height: 18px; top: 48%; left: 8%;  animation-duration: 8s; }
+.inci.i3 { width: 26px; height: 26px; bottom: 4%; left: 30%; animation-duration: 7s; animation-delay: -2s; }
+.inci.i4 { width: 14px; height: 14px; top: 30%; right: 4%;  animation-duration: 5s; animation-delay: -1s; }
+
+@keyframes suzul {
+	0%, 100% { translate: 0 -10px; }
+	50%      { translate: 0 12px; }
+}
+
+/* Aşağı kaydır göstergesi */
+.ruya-asagi {
+	position: absolute;
+	bottom: 28px;
+	left: 50%;
+	width: 26px;
+	height: 42px;
+	margin-left: -13px;
+	border: 1px solid var(--color-gold);
+	border-radius: 20px;
+}
+
+.ruya-asagi span {
+	position: absolute;
+	top: 8px;
+	left: 50%;
+	width: 4px;
+	height: 8px;
+	margin-left: -2px;
+	border-radius: 2px;
+	background: var(--color-gold);
+	animation: asagi-kay 1.8s ease-in-out infinite;
+}
+
+@keyframes asagi-kay {
+	0%   { transform: translateY(0); opacity: 1; }
+	100% { transform: translateY(14px); opacity: 0; }
+}
+
+/* Gece temasında rüya: bulutlar koyulaşır, cam kartlar dumanlı olur */
+/* Siyah lüks: dumanlı altın ışıklar, kömür karası zemin */
+:root[data-tema="gece"] .ruya-hero {
+	background: radial-gradient(ellipse at 72% 45%, #1A1510 0%, #0A0908 55%, #050404 100%);
+}
+:root[data-tema="gece"] .ruya-bulutlar {
+	--pudra: #4A3518;
+	--lila: #1C1714;
+	--sampanya: #5C4421;
+	--gok: #2A2017;
+	opacity: 0.55;
+}
+:root[data-tema="gece"] .ruya-baslik { color: #F3ECE0; }
+:root[data-tema="gece"] .ruya-halka { border-color: rgba(201, 169, 110, 0.22); }
+:root[data-tema="gece"] .ruya-kemer {
+	box-shadow: 0 50px 100px -30px rgba(0, 0, 0, 0.9), 0 0 90px -10px rgba(201, 169, 110, 0.35);
+}
+:root[data-tema="gece"] .inci {
+	background: radial-gradient(circle at 32% 30%, #FFF8E8 0%, #E8D3A2 30%, #A07E43 75%, #5C4421 100%);
+	box-shadow: 0 0 18px rgba(232, 211, 162, 0.35);
+}
+:root[data-tema="gece"] .cam-kart,
+:root[data-tema="gece"] .btn-cam {
+	background: rgba(18, 15, 12, 0.55);
+	border-color: rgba(201, 169, 110, 0.35);
+	color: #F3ECE0;
+}
+
+
+/* Header rüya ile uyumlu: en üstteyken şeffaf, kaydırınca buzlu cam */
+.site-header:not(.scrolled)::before {
+	background: transparent;
+}
+
+.site-header.scrolled {
+	background: color-mix(in srgb, var(--zemin) 70%, transparent);
+	backdrop-filter: blur(18px);
+	-webkit-backdrop-filter: blur(18px);
+	box-shadow: 0 1px 0 var(--cizgi);
+}
+
+.nav-cta {
+	border-radius: 60px;
+	border-color: var(--color-gold);
+	color: var(--color-gold-dark);
+}
+
+.nav-cta:hover {
+	background: var(--color-gold);
+	border-color: var(--color-gold);
+	color: #fff;
+}
+
+:root[data-tema="gece"] .nav-cta { color: var(--color-gold); }
+
 @media (max-width: 960px) {
-	.ana-hero-ic {
+	.ruya-hero-ic {
 		grid-template-columns: 1fr;
-		max-height: none;
+		gap: 1rem;
+		padding-bottom: 5rem;
 	}
-
-	.ana-hero-ic > * {
-		min-width: 0; /* büyük halkalar sütunu genişletmesin */
-	}
-
-	.ana-hero-gorsel {
-		order: -1;
-		height: 400px;
-		overflow: hidden;
-	}
-
-	.hero-sise,
-	.hero-yansima { width: 190px; }
-	.hero-hale { width: 380px; height: 380px; }
-	.hero-halka { width: 320px; height: 320px; }
-	.hero-halka.hk2 { width: 410px; height: 410px; }
-	.ana-hero-metin { padding-top: 0; }
-	.ana-notalar { gap: 1.6rem; }
+	.ruya-hero-ic > * { min-width: 0; }
+	.ruya-sahne { order: -1; height: 460px; }
+	.cam-kart { transform: scale(0.85); }
+	.cam-kart.ck1 { left: -2%; }
+	.cam-kart.ck2 { right: -2%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.hero-sise, .hero-hale, .hero-halka, .kayan-serit-ic, .giris { animation: none; }
+	.bulut, .ruya-kemer, .cam-kart, .inci, .ruya-halka, .ruya-baslik em, .ruya-asagi span,
+	.giris, .kayan-serit-ic { animation: none; }
 }
 
 /* Hareket azaltma tercihi olanlara saygı */

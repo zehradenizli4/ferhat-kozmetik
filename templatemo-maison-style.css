@@ -12,26 +12,32 @@ https://templatemo.com/tm-611-maison-doree
 /* ===== Ferhat Kozmetik renk paleti ===== */
 :root {
 	/* İnci tonları (açık zeminler) */
-	--color-cream: #F6F1E9;        /* inci fildişi - sayfa zemini */
-	--color-ivory: #EDE5D8;        /* koyu inci - ara bölümler */
-	--color-warm-white: #FBF8F3;   /* kart zeminleri */
+	--color-cream: #FAF7F2;        /* inci beyazı - sayfa zemini */
+	--color-ivory: #F2ECE3;        /* şampanya inci - ara bölümler */
+	--color-warm-white: #FFFDFB;   /* kart zeminleri */
 
 	/* Şampanya altını */
-	--color-gold: #A07E43;
-	--color-gold-light: #C9A96E;
-	--color-gold-dark: #7A5C2C;
+	--color-gold: #A8834F;          /* şampanya altını */
+	--color-gold-light: #D8BC8A;
+	--color-gold-dark: #7A5A2E;
 
 	/* Metin renkleri */
-	--color-charcoal: #1C1915;
-	--color-charcoal-soft: #3B352E;
-	--color-taupe: #9A8C7C;
-	--color-taupe-light: #C9BCAB;
+	--color-charcoal: #221C17;      /* koyu espresso - yazılar */
+	--color-charcoal-soft: #5E5247;
+	--color-taupe: #9C8D7C;
+	--color-taupe-light: #DDD2C3;
 
 	/* Gece tonları ve vurgu renkleri */
 	--color-obsidian: #0B0A0C;     /* obsidyen siyah */
 	--color-obsidian-soft: #141216;
 	--color-rose: #C48B8B;         /* tozlu gül */
 	--color-bordeaux: #4A1520;     /* bordo kadife */
+
+	/* Rüya tonları: ışık bulutları için (şampanya ve inci) */
+	--pudra: #EEDCC8;
+	--lila: #E9E2D8;
+	--sampanya: #E6CC9E;
+	--gok: #F4EEE6;
 
 	--font-display: 'Cormorant Garamond', Georgia, serif;
 	--font-body: 'Jost', -apple-system, sans-serif;
@@ -52,16 +58,16 @@ https://templatemo.com/tm-611-maison-doree
 	--metin-soft: var(--color-charcoal-soft);
 	--dolgu: var(--color-charcoal);         /* dolu buton zemini */
 	--dolgu-metin: var(--color-cream);      /* dolu buton yazısı */
-	--acik: #F6F1E9;                        /* koyu bölümlerde her zaman açık kalan yazı */
+	--acik: #FBF6F1;                        /* koyu bölümlerde her zaman açık kalan yazı */
 	--cizgi: var(--color-taupe-light);       /* ayırıcı çizgiler, form kenarları */
 	color-scheme: light;
 }
 
 /* ===== GECE TEMASI: obsidyen siyah + şampanya altını ===== */
 :root[data-tema="gece"] {
-	--zemin: #0B0A0C;
-	--zemin-ara: #141216;
-	--zemin-kart: #1C191E;
+	--zemin: #0A0908;
+	--zemin-ara: #12100D;
+	--zemin-kart: #1A1713;
 	--metin: #EDE6DA;
 	--metin-soft: #BDB4A6;
 	--dolgu: #C9A96E;               /* butonlar altın olur */
