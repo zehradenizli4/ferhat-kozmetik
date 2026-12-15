@@ -98,13 +98,17 @@ if (slides.length && heroTitle && heroPrice) {
    setInterval(changeSlide, 4000);
 }
 
-// Form submission
-const form = document.getElementById('appointmentForm');
-form.addEventListener('submit', function (e) {
-   e.preventDefault();
-   alert('Talebiniz alındı! Randevunuzu onaylamak için 24 saat içinde sizinle iletişime geçeceğiz.');
-   form.reset();
-});
+// Bülten formu: sunucu olmadığı için yalnızca teşekkür mesajı gösterilir
+const form = document.getElementById('bultenForm');
+if (form) {
+   form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      form.classList.add('tamam');
+      document.getElementById('bultenNot').textContent =
+         'Teşekkürler. Le Cercle Ferhat\'a hoş geldiniz; ilk davetiniz yakında e-postanızda.';
+      form.reset();
+   });
+}
 
 // Intersection Observer for scroll animations
 const observerOptions = {
