@@ -156,3 +156,40 @@
    const serit = document.getElementById('kayanSerit');
    if (serit) serit.innerHTML += serit.innerHTML;
 })();
+
+/* ---------- 5. Koleksiyon kartları ----------
+   Fare kartta gezerken ışığın yeri CSS değişkenine yazılır.
+   Filtre düğmeleri kartları türüne göre süzer: önce sönerek
+   kaybolurlar, animasyon bitince yerlerinden çıkarılırlar. */
+(function koleksiyon() {
+   const kartlar = document.querySelectorAll('.urun-kart');
+   const dugmeler = document.querySelectorAll('.filtre-dugme');
+
+   kartlar.forEach(kart => {
+      kart.addEventListener('pointermove', olay => {
+         const kutu = kart.getBoundingClientRect();
+         kart.style.setProperty('--mx', (olay.clientX - kutu.left) + 'px');
+         kart.style.setProperty('--my', (olay.clientY - kutu.top) + 'px');
+      });
+   });
+
+   dugmeler.forEach(dugme => {
+      dugme.addEventListener('click', () => {
+         dugmeler.forEach(d => d.classList.toggle('aktif', d === dugme));
+         const secim = dugme.dataset.filtre;
+
+         kartlar.forEach(kart => {
+            const goster = secim === 'hepsi' || kart.dataset.tur === secim;
+            if (goster) {
+               kart.classList.remove('yok');
+               requestAnimationFrame(() => kart.classList.remove('gizli'));
+            } else {
+               kart.classList.add('gizli');
+               setTimeout(() => {
+                  if (kart.classList.contains('gizli')) kart.classList.add('yok');
+               }, 450);
+            }
+         });
+      });
+   });
+})();

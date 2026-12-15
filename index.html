@@ -143,117 +143,121 @@ https://templatemo.com/tm-611-maison-doree
         </div>
     </div>
 
-    <!-- Öne Çıkan Ürün -->
-    <section class="featured-piece">
+    <!-- Koleksiyon: gerçek ürün fotoğraflı kartlar -->
+    <section class="koleksiyon" id="collections">
         <div class="container">
-            <div class="featured-grid">
-                <div class="featured-image-wrapper">
-                    <div class="featured-image">
-                        <img src="images/maison-hero-02.jpg"
-                             alt="L'Or de Nuit parfüm şişesi">
-                    </div>
-                    <div class="featured-badge">Numaralı · 1/1000</div>
+            <div class="koleksiyon-baslik">
+                <div>
+                    <p class="ruya-etiket" lang="fr">Les Créations</p>
+                    <h2 class="koleksiyon-h2">Koleksiyon</h2>
                 </div>
-                <div class="featured-content">
-                    <p class="text-label featured-label">Öne Çıkan Koku</p>
-                    <h2 class="heading-display featured-title" lang="fr">
-                        L'Or de Nuit
-                    </h2>
-                    <p class="text-body featured-description">
-                        Gecenin altını. Safranın sıcaklığı, Damask gülünün
-                        zarafeti ve nadir oud'un derinliği; Ferhat'ın
-                        laboratuvarında 400 gün olgunlaştırıldı. Yalnızca
-                        1.000 numaralı şişe üretildi.
-                    </p>
-                    <div class="featured-details">
-                        <div class="detail-row">
-                            <span class="detail-label">Tür</span>
-                            <span class="detail-value">Eau de Parfum Intense</span>
-                        </div>
-                        <div class="detail-row">
-                            <span class="detail-label">Hacim</span>
-                            <span class="detail-value">100 ml</span>
-                        </div>
-                        <div class="detail-row">
-                            <span class="detail-label">Notalar</span>
-                            <span class="detail-value">Safran · Damask Gülü · Oud</span>
-                        </div>
-                    </div>
-                    <p class="featured-price">14.500 ₺</p>
-                    <a href="#contact" class="btn-primary">Bu Koku İçin Bilgi Al</a>
+                <div class="filtre" role="tablist" aria-label="Ürün türü">
+                    <button class="filtre-dugme aktif" data-filtre="hepsi">Tümü</button>
+                    <button class="filtre-dugme" data-filtre="parfum">Parfüm</button>
+                    <button class="filtre-dugme" data-filtre="ruj">Dudak</button>
+                    <button class="filtre-dugme" data-filtre="goz">Göz</button>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Koleksiyonlar -->
-    <section class="collections" id="collections">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-header-left">
-                    <h2 class="heading-display section-title">Koleksiyonlarımız</h2>
-                    <p class="text-body section-subtitle">
-                        Her anınız için imza kokular ve kusursuz renkler
-                    </p>
-                </div>
-                <a href="#" class="btn-text">Tüm Koleksiyonlar</a>
-            </div>
+            <div class="urun-izgara">
+                <article class="urun-kart buyuk" data-tur="parfum">
+                    <div class="urun-foto">
+                        <img src="https://images.unsplash.com/photo-1643797517590-c44cb552ddcc?w=900&q=80&auto=format&fit=crop" alt="Siyah güller arasında kristal parfüm şişesi" loading="lazy">
+                    </div>
+                    <span class="urun-rozet">Numaralı · 1/1000</span>
+                    <div class="urun-bilgi">
+                        <p class="urun-tur">Eau de Parfum Intense · 100 ml</p>
+                        <h3 lang="fr">L'Or de Nuit</h3>
+                        <p class="urun-nota">Safran · Damask Gülü · Oud</p>
+                        <div class="urun-alt">
+                            <span class="urun-fiyat">14.500 ₺</span>
+                            <a href="#contact" class="urun-link">Keşfet</a>
+                        </div>
+                    </div>
+                </article>
 
-            <div class="collections-grid">
-                <div class="collection-item">
-                    <div class="collection-image">
-                        <img src="images/maison-hero-03.jpg"
-                             alt="Parfüm koleksiyonu">
+                <article class="urun-kart" data-tur="ruj">
+                    <div class="urun-foto">
+                        <img src="https://images.unsplash.com/photo-1617422275558-e5f616302690?w=600&q=80&auto=format&fit=crop" alt="Altın kılıflı üç ruj" loading="lazy">
                     </div>
-                    <div class="collection-overlay">
-                        <h3 class="collection-name">Parfüm</h3>
-                        <p class="collection-count">24 koku</p>
+                    <div class="urun-bilgi">
+                        <p class="urun-tur">Saten Ruj</p>
+                        <h3 lang="fr">Rouge Velours</h3>
+                        <div class="tonlar" aria-label="Renk tonları">
+                            <i style="--ton:#8C3B3B"></i><i style="--ton:#B5655A"></i><i style="--ton:#C98B7E"></i><i style="--ton:#5A1E24"></i>
+                        </div>
+                        <div class="urun-alt">
+                            <span class="urun-fiyat">2.950 ₺</span>
+                            <a href="#ayna" class="urun-link">Aynada Dene</a>
+                        </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="collection-item">
-                    <div class="collection-image">
-                        <img src="images/maison-doree-01.jpg"
-                             alt="Ruj ve dudak ürünleri">
+                <article class="urun-kart" data-tur="goz">
+                    <div class="urun-foto">
+                        <img src="https://images.unsplash.com/photo-1768983224486-b4dcd179b4a5?w=600&q=80&auto=format&fit=crop" alt="Nötr tonlarda far paleti" loading="lazy">
                     </div>
-                    <div class="collection-overlay">
-                        <h3 class="collection-name">Ruj &amp; Dudak</h3>
-                        <p class="collection-count">36 ton</p>
+                    <div class="urun-bilgi">
+                        <p class="urun-tur">12'li Far Paleti</p>
+                        <h3 lang="fr">Palette Céleste</h3>
+                        <div class="tonlar" aria-label="Renk tonları">
+                            <i style="--ton:#D9B9A0"></i><i style="--ton:#A9785C"></i><i style="--ton:#6E4636"></i><i style="--ton:#C9A96E"></i>
+                        </div>
+                        <div class="urun-alt">
+                            <span class="urun-fiyat">4.200 ₺</span>
+                            <a href="#ayna" class="urun-link">Aynada Dene</a>
+                        </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="collection-item">
-                    <div class="collection-image">
-                        <img src="images/maison-doree-02.jpg"
-                             alt="Göz makyajı ürünleri">
+                <article class="urun-kart" data-tur="parfum">
+                    <div class="urun-foto">
+                        <img src="https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7?w=600&q=80&auto=format&fit=crop" alt="Saten üzerinde altın parfüm" loading="lazy">
                     </div>
-                    <div class="collection-overlay">
-                        <h3 class="collection-name">Göz Makyajı</h3>
-                        <p class="collection-count">18 ürün</p>
+                    <div class="urun-bilgi">
+                        <p class="urun-tur">Eau de Parfum · 75 ml</p>
+                        <h3 lang="fr">Ambre Soie</h3>
+                        <p class="urun-nota">Amber · Vanilya · Beyaz Misk</p>
+                        <div class="urun-alt">
+                            <span class="urun-fiyat">11.800 ₺</span>
+                            <a href="#contact" class="urun-link">Keşfet</a>
+                        </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="collection-item">
-                    <div class="collection-image">
-                        <img src="images/maison-doree-03.jpg"
-                             alt="Ten ve pudra ürünleri">
+                <article class="urun-kart" data-tur="ruj">
+                    <div class="urun-foto">
+                        <img src="https://images.unsplash.com/photo-1671288239289-f01976a87c43?w=600&q=80&auto=format&fit=crop" alt="Siyah zeminde kırmızı ruj" loading="lazy">
                     </div>
-                    <div class="collection-overlay">
-                        <h3 class="collection-name">Ten &amp; Pudra</h3>
-                        <p class="collection-count">12 ürün</p>
+                    <div class="urun-bilgi">
+                        <p class="urun-tur">Mat Ruj</p>
+                        <h3 lang="fr">Rouge Absolu</h3>
+                        <div class="tonlar" aria-label="Renk tonları">
+                            <i style="--ton:#A3141E"></i><i style="--ton:#7A0F1A"></i><i style="--ton:#C2303A"></i>
+                        </div>
+                        <div class="urun-alt">
+                            <span class="urun-fiyat">3.200 ₺</span>
+                            <a href="#ayna" class="urun-link">Aynada Dene</a>
+                        </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="collection-item">
-                    <div class="collection-image">
-                        <img src="images/maison-doree-04.jpg"
-                             alt="Erkek parfüm koleksiyonu">
+                <article class="urun-kart" data-tur="goz">
+                    <div class="urun-foto">
+                        <img src="https://images.unsplash.com/photo-1548954638-082b560e0a66?w=600&q=80&auto=format&fit=crop" alt="Mor tonlarda ışıltılı far" loading="lazy">
                     </div>
-                    <div class="collection-overlay">
-                        <h3 class="collection-name">Erkek Koleksiyonu</h3>
-                        <p class="collection-count">15 koku</p>
+                    <div class="urun-bilgi">
+                        <p class="urun-tur">Işıltılı Far</p>
+                        <h3 lang="fr">Ombre Fumée</h3>
+                        <div class="tonlar" aria-label="Renk tonları">
+                            <i style="--ton:#6B4A6E"></i><i style="--ton:#9A7396"></i><i style="--ton:#3E2A3F"></i>
+                        </div>
+                        <div class="urun-alt">
+                            <span class="urun-fiyat">3.900 ₺</span>
+                            <a href="#ayna" class="urun-link">Aynada Dene</a>
+                        </div>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
