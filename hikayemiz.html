@@ -25,7 +25,7 @@ https://templatemo.com/tm-611-maison-doree
 
 -->
 </head>
-<body>
+<body class="koyu-hero">
     <!-- Özel altın imleç -->
     <div class="imlec" id="imlec" aria-hidden="true"></div>
     <div class="imlec-nokta" id="imlecNokta" aria-hidden="true"></div>
@@ -76,43 +76,153 @@ https://templatemo.com/tm-611-maison-doree
         </div>
     </nav>
 
-    <!-- Hikâye: kaydırdıkça kelime kelime aydınlanan manifesto -->
-    <section class="hikaye sayfa-ilk" id="story">
-        <div class="container hikaye-ic">
-            <div class="hikaye-gorseller">
-                <div class="hikaye-foto ana">
-                    <img src="https://images.unsplash.com/photo-1709661878949-204870c2e169?w=900&q=80&auto=format&fit=crop" alt="Laboratuvarda pipetle esans damlatılan şişe" loading="lazy">
-                </div>
-                <div class="hikaye-foto kucuk">
-                    <img src="https://images.unsplash.com/photo-1709660274775-75c47120ec0c?w=500&q=80&auto=format&fit=crop" alt="Sıra sıra dizilmiş amber renkli esans şişeleri" loading="lazy">
-                </div>
-                <span class="hikaye-muhur" aria-hidden="true">
-                    <svg viewBox="0 0 120 120">
-                        <defs><path id="muhurYol" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
-                        <text><textPath href="#muhurYol" textLength="272" lengthAdjust="spacing">MAISON FERHAT · DEPUIS 2001 · ISTANBUL ·</textPath></text>
-                    </svg>
-                    <b>F</b>
-                </span>
+    <!-- Hikâye 1: Bir parfümün yolculuğu. Kaydırdıkça sahneler
+         değişir, köşedeki şişe adım adım dolar. -->
+    <section class="yolculuk" id="story" data-sahne="0">
+        <div class="yolculuk-sabit">
+            <div class="yolculuk-gorseller" aria-hidden="true">
+                <img class="aktif" src="https://images.unsplash.com/photo-1598634222670-87c5f558119c?w=1800&q=80&auto=format&fit=crop" alt="">
+                <img src="https://images.unsplash.com/photo-1762328832872-ae056d75ed75?w=1800&q=80&auto=format&fit=crop" alt="" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1445140463371-d8036feedc2f?w=1800&q=80&auto=format&fit=crop" alt="" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1709661878954-17dbe48004a0?w=1800&q=80&auto=format&fit=crop" alt="" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1561906814-23da9a8bfee0?w=1800&q=80&auto=format&fit=crop" alt="" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1641477176034-1a3e10c343a8?w=1800&q=80&auto=format&fit=crop" alt="" loading="lazy">
+            </div>
+            <div class="yolculuk-perde" aria-hidden="true"></div>
+
+            <div class="yolculuk-metinler">
+                <article class="sahne aktif">
+                    <p class="ruya-etiket" lang="fr">La Route du Parfum</p>
+                    <h1 class="sahne-baslik">Bir damlanın<br><em>yolculuğu</em></h1>
+                    <p class="sahne-metin">
+                        Şişeyi açtığınızda duyduğunuz koku, bir sabah bir tarlada
+                        başladı. Tarladan şişeye 412 gün süren bu yolu birlikte yürüyelim.
+                    </p>
+                    <span class="sahne-ipucu">Kaydırın</span>
+                </article>
+
+                <article class="sahne">
+                    <span class="sahne-no">01</span>
+                    <p class="sahne-etiket">Hasat · Isparta, Mayıs</p>
+                    <h2 class="sahne-baslik">Güneş doğmadan<br><em>toplanır</em></h2>
+                    <p class="sahne-metin">
+                        Gül, kokusunu sabahın ilk saatlerinde verir. Yapraklar şafakta
+                        tek tek elle toplanır; bir kilo gül yağı için dört ton çiçek gerekir.
+                    </p>
+                    <p class="sahne-veri"><b>4 ton</b> çiçek · <b>1 kg</b> esans</p>
+                </article>
+
+                <article class="sahne">
+                    <span class="sahne-no">02</span>
+                    <p class="sahne-etiket">Damıtma · Bakır İmbik</p>
+                    <h2 class="sahne-baslik">Buharla<br><em>özü alınır</em></h2>
+                    <p class="sahne-metin">
+                        Çiçekler aynı gün bakır imbiklere girer. Buhar, kokuyu taşıyan
+                        yağları yavaşça ayırır; acele edilen esans sertleşir.
+                    </p>
+                    <p class="sahne-veri"><b>18 saat</b> kesintisiz damıtma</p>
+                </article>
+
+                <article class="sahne">
+                    <span class="sahne-no">03</span>
+                    <p class="sahne-etiket">Formül · Nişantaşı Laboratuvarı</p>
+                    <h2 class="sahne-baslik">Kimyagerin<br><em>imzası</em></h2>
+                    <p class="sahne-metin">
+                        Ferhat her formülü damla damla kurar. Bir parfüm,
+                        doğru dengeyi bulana kadar yüzlerce kez yeniden yazılır.
+                    </p>
+                    <p class="sahne-veri"><b>140+</b> deneme · tek bir formül</p>
+                </article>
+
+                <article class="sahne">
+                    <span class="sahne-no">04</span>
+                    <p class="sahne-etiket">Olgunlaşma · Mahzen</p>
+                    <h2 class="sahne-baslik">Karanlıkta<br><em>sabırla bekler</em></h2>
+                    <p class="sahne-metin">
+                        Karışım serin ve karanlık mahzende dinlenir. Notalar birbirine
+                        bu bekleyişte kaynaşır; zaman da formülün bir parçasıdır.
+                    </p>
+                    <p class="sahne-veri"><b>9 ay</b> dinlenme</p>
+                </article>
+
+                <article class="sahne">
+                    <span class="sahne-no">05</span>
+                    <p class="sahne-etiket">Şişeleme · Mühür</p>
+                    <h2 class="sahne-baslik">Elde doldurulur,<br><em>mühürlenir</em></h2>
+                    <p class="sahne-metin">
+                        Her şişe tek tek doldurulur, numaralanır ve Maison'un
+                        balmumu mührüyle kapatılır. Artık sizinle buluşmaya hazırdır.
+                    </p>
+                    <a class="link-kesfet" href="koleksiyon.html#parfum">Parfümleri Keşfet</a>
+                </article>
             </div>
 
-            <div class="hikaye-metin">
-                <p class="ruya-etiket">Hikâyemiz</p>
-                <p class="manifesto" id="manifesto">
-                    Ferhat bir kimyagerdi. Moleküllerin dilini öğrendi, sonra
-                    onlarla şiir yazmaya başladı. Her damla aylarca bekler,
-                    her ton yüzlerce kez denenir. Bizde lüks bir etiket değil;
-                    sabırla damıtılmış bir bilim ve sanattır.
+            <!-- Köşedeki şişe: kaydırdıkça dolar -->
+            <div class="yolculuk-sise" aria-hidden="true">
+                <svg viewBox="0 0 80 120">
+                    <defs>
+                        <clipPath id="siseIci"><path d="M18 46 Q18 40 24 40 H56 Q62 40 62 46 V108 Q62 114 56 114 H24 Q18 114 18 108 Z"/></clipPath>
+                    </defs>
+                    <rect class="sise-dolum" x="18" y="40" width="44" height="74" clip-path="url(#siseIci)"/>
+                    <path class="sise-cizgi" d="M18 46 Q18 40 24 40 H56 Q62 40 62 46 V108 Q62 114 56 114 H24 Q18 114 18 108 Z"/>
+                    <rect class="sise-cizgi" x="32" y="28" width="16" height="12"/>
+                    <rect class="sise-kapak" x="28" y="8" width="24" height="20" rx="2"/>
+                </svg>
+                <span class="sise-gun"><b id="yolculukGun">0</b> / 412 gün</span>
+            </div>
+
+            <!-- Adım çizgisi -->
+            <ol class="yolculuk-adimlar" aria-hidden="true">
+                <li class="aktif">Başlangıç</li>
+                <li>Hasat</li>
+                <li>Damıtma</li>
+                <li>Formül</li>
+                <li>Olgunlaşma</li>
+                <li>Mühür</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Hikâye 2: Hammadde atlası. Her nokta bir hammaddenin
+         geldiği yer; tıklanınca ayrıntısı ve onu taşıyan parfümler açılır. -->
+    <section class="atlas" id="atlas">
+        <div class="container">
+            <div class="atlas-baslik">
+                <p class="ruya-etiket" lang="fr">L'Atlas des Matières</p>
+                <h2 class="koleksiyon-h2">Hammadde <em>Atlası</em></h2>
+                <p class="atlas-aciklama">
+                    Her parfüm bir coğrafyadır. Esanslarımızı yetiştiği topraktan,
+                    en iyi olduğu mevsimde alıyoruz. Bir noktaya dokunun.
                 </p>
-                <div class="imza">
-                    <span class="imza-ad">Ferhat</span>
-                    <span class="imza-unvan">Kurucu &amp; Baş Kimyager</span>
+            </div>
+
+            <div class="atlas-ic">
+                <div class="atlas-harita" id="atlasHarita">
+                    <svg class="atlas-izgara" id="atlasIzgara" viewBox="0 0 1200 640" preserveAspectRatio="none" aria-hidden="true"></svg>
+                    <span class="atlas-pusula" aria-hidden="true">N</span>
                 </div>
 
-                <div class="sayaclar">
-                    <div><b data-sayac="25">0</b><span>Yıllık Ustalık</span></div>
-                    <div><b data-sayac="140">0</b><span>Özel Formül</span></div>
-                    <div><b data-sayac="12000" data-ek="+">0</b><span>Seçkin Misafir</span></div>
-                </div>
+                <article class="atlas-kart" id="atlasKart" aria-live="polite"></article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hikâye 3: Kurucunun sözü ve sayılar -->
+    <section class="kapanis">
+        <div class="container kapanis-ic">
+            <p class="manifesto" id="manifesto">
+                Ferhat bir kimyagerdi. Moleküllerin dilini öğrendi, sonra
+                onlarla şiir yazmaya başladı. Bizde lüks bir etiket değil;
+                sabırla damıtılmış bir bilim ve sanattır.
+            </p>
+            <div class="imza">
+                <span class="imza-ad">Ferhat</span>
+                <span class="imza-unvan">Kurucu &amp; Baş Kimyager</span>
+            </div>
+            <div class="sayaclar">
+                <div><b data-sayac="25">0</b><span>Yıllık Ustalık</span></div>
+                <div><b data-sayac="9">0</b><span>Hammadde Coğrafyası</span></div>
+                <div><b data-sayac="412">0</b><span>Günlük Yolculuk</span></div>
             </div>
         </div>
     </section>

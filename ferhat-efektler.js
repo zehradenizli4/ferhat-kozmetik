@@ -369,6 +369,169 @@
    sayaclar.forEach(s => gozcu.observe(s));
 })();
 
+/* ---------------------------------------------------------
+   HİKÂYE: BİR PARFÜMÜN YOLCULUĞU
+   Bölümün ne kadarının kaydırıldığına (0–1) bakarak aktif
+   sahneyi seçer, köşedeki şişeyi doldurur ve gün sayacını
+   ilerletir.
+   --------------------------------------------------------- */
+(function yolculuk() {
+   const bolum = document.querySelector('.yolculuk');
+   if (!bolum) return;
+
+   const gorseller = bolum.querySelectorAll('.yolculuk-gorseller img');
+   const sahneler = bolum.querySelectorAll('.sahne');
+   const adimlar = bolum.querySelectorAll('.yolculuk-adimlar li');
+   const sise = bolum.querySelector('.yolculuk-sise');
+   const gun = document.getElementById('yolculukGun');
+   const TOPLAM_GUN = 412;
+   let aktif = -1;
+
+   function guncelle() {
+      const kutu = bolum.getBoundingClientRect();
+      const yol = kutu.height - window.innerHeight;
+      const oran = Math.min(1, Math.max(0, -kutu.top / yol));
+      const sira = Math.min(sahneler.length - 1, Math.floor(oran * sahneler.length));
+
+      sise.style.setProperty('--dolum', oran.toFixed(3));
+      gun.textContent = Math.round(oran * TOPLAM_GUN);
+
+      if (sira === aktif) return;
+      aktif = sira;
+      bolum.dataset.sahne = sira;
+      [gorseller, sahneler].forEach(liste =>
+         liste.forEach((el, i) => el.classList.toggle('aktif', i === sira)));
+      adimlar.forEach((li, i) => {
+         li.classList.toggle('aktif', i === sira);
+         li.classList.toggle('gecti', i < sira);
+      });
+   }
+
+   window.addEventListener('scroll', guncelle, { passive: true });
+   window.addEventListener('resize', guncelle);
+   guncelle();
+})();
+
+/* ---------------------------------------------------------
+   HİKÂYE: HAMMADDE ATLASI
+   Hammaddeler gerçek boylam/enlemleriyle tutulur ve
+   eşdikdörtgen bir ağa yerleştirilir (boylam → x, enlem → y).
+   --------------------------------------------------------- */
+(function hammaddeAtlasi() {
+   const harita = document.getElementById('atlasHarita');
+   if (!harita) return;
+   const izgara = document.getElementById('atlasIzgara');
+   const kart = document.getElementById('atlasKart');
+
+   // Haritanın kapsadığı alan
+   const BAT = -25, DOG = 105, KUZ = 58, GUN = -28;
+   const x = boylam => (boylam - BAT) / (DOG - BAT);
+   const y = enlem => (KUZ - enlem) / (KUZ - GUN);
+
+   const HAMMADDELER = [
+      { ad: 'Damask Gülü', latin: 'Rosa damascena', yer: 'Isparta, Türkiye', boy: 30.5, en: 37.8, yon: 'alt',
+        hasat: 'Mayıs – Haziran', foto: '1531874824027-2a0d33bd6338',
+        metin: 'Isparta gülü şafakta elle toplanır ve aynı gün damıtılır. Bal ve baharat dokunuşlu, derin bir gül.',
+        parfumler: ["L'Or de Nuit", 'Rose Céleste', 'Velours Rouge', 'Rubis'] },
+      { ad: 'Safran', latin: 'Crocus sativus', yer: 'Safranbolu, Türkiye', boy: 32.7, en: 41.25, yon: 'ust',
+        hasat: 'Ekim – Kasım', foto: '1760982685713-09d7212b84d1',
+        metin: 'Her çiçekten yalnızca üç tel çıkar. Deri ve bal kokulu, altın parıltılı bir sıcaklık verir.',
+        parfumler: ["L'Or de Nuit", 'Or Liquide'] },
+      { ad: 'Yasemin', latin: 'Jasminum grandiflorum', yer: 'Grasse, Fransa', boy: 6.9, en: 43.7, yon: 'sol',
+        hasat: 'Ağustos – Ekim', foto: '1781707533179-9c296c975a04',
+        metin: 'Parfümcülüğün başkentinden. Gece açan beyaz çiçekler, kokuları en yoğunken sabaha karşı toplanır.',
+        parfumler: ['Nuit Blanche'] },
+      { ad: 'İris', latin: 'Iris pallida', yer: 'Floransa, İtalya', boy: 11.25, en: 43.8, yon: 'ust',
+        hasat: 'Temmuz', foto: '1776372294959-e78a71c2af84',
+        metin: 'Kökleri üç yıl toprakta, üç yıl kurumada bekler. Pudralı ve kadifemsi; dünyanın en değerli hammaddelerinden.',
+        parfumler: ["Jardin d'Hiver", 'Iris Poudré'] },
+      { ad: 'Bergamot', latin: 'Citrus bergamia', yer: 'Calabria, İtalya', boy: 16.3, en: 39.0, yon: 'sag',
+        hasat: 'Kasım – Mart', foto: '1528632735386-3bb3ead106f3',
+        metin: 'Kabuğu soğuk sıkımla işlenir. Parfümün ilk saniyelerindeki ışıltılı, ferah açılışı verir.',
+        parfumler: ["Soie d'Or"] },
+      { ad: 'Labdanum Amberi', latin: 'Cistus ladanifer', yer: 'Endülüs, İspanya', boy: -4.7, en: 37.4, yon: 'sol',
+        hasat: 'Haziran – Ağustos', foto: '1782192496614-d2e98e5f96e0',
+        metin: 'Yaz sıcağında dallarda biriken reçine. Amber akorlarının sıcak, reçinemsi kalbidir.',
+        parfumler: ['Ambre Noir', 'Ambre Soie', 'Encens Royal', 'Belle Rose'] },
+      { ad: 'Vanilya', latin: 'Vanilla planifolia', yer: 'Madagaskar', boy: 47.5, en: -18.9, yon: 'sag',
+        hasat: 'Haziran – Ağustos', foto: '1682482198446-4cbf92f85a4b',
+        metin: 'Çiçekleri tek tek elle tozlaştırılır, kapsüller aylarca güneşte kurutulur. Kremsi ve tatlı bir dip notası.',
+        parfumler: ['Feu Sacré', 'Ambre Soie'] },
+      { ad: 'Sandal Ağacı', latin: 'Santalum album', yer: 'Mysore, Hindistan', boy: 76.6, en: 12.3, yon: 'sag',
+        hasat: 'Yıl boyu', foto: '1702001145743-094b0b7ead51',
+        metin: 'Ağacın özü otuz yılda olgunlaşır. Sütlü, yumuşak ve uzun süre tende kalan bir odunsu nota.',
+        parfumler: ['Nuit Blanche', 'Rubis'] },
+      { ad: 'Ud', latin: 'Aquilaria malaccensis', yer: 'Assam, Hindistan', boy: 92.9, en: 26.2, yon: 'ust',
+        hasat: 'Yıl boyu', foto: '1736506159893-22cca29b8018',
+        metin: 'Ağacın yarasını iyileştirirken ürettiği koyu reçine. “Sıvı altın” denen, dumanlı ve derin bir koku.',
+        parfumler: ["L'Or de Nuit", 'Feu Sacré', 'Or Liquide', 'Minuit'] }
+   ];
+
+   /* Enlem/boylam ağı */
+   const ns = 'http://www.w3.org/2000/svg';
+   const cizgi = (x1, y1, x2, y2, sinif) => {
+      const l = document.createElementNS(ns, 'line');
+      Object.entries({ x1, y1, x2, y2 }).forEach(([k, v]) => l.setAttribute(k, v));
+      if (sinif) l.setAttribute('class', sinif);
+      izgara.appendChild(l);
+   };
+   const yazi = (metin, px, py, hiza) => {
+      const t = document.createElementNS(ns, 'text');
+      t.setAttribute('x', px); t.setAttribute('y', py);
+      if (hiza) t.setAttribute('text-anchor', hiza);
+      t.textContent = metin;
+      izgara.appendChild(t);
+   };
+   for (let b = -15; b <= 105; b += 15) {
+      cizgi(x(b) * 1200, 0, x(b) * 1200, 640);
+      yazi(Math.abs(b) + '°' + (b < 0 ? 'B' : b > 0 ? 'D' : ''), x(b) * 1200 + 5, 628);
+   }
+   for (let e = -15; e <= 45; e += 15) {
+      cizgi(0, y(e) * 640, 1200, y(e) * 640, e === 0 ? 'ekvator' : '');
+      yazi(e === 0 ? 'EKVATOR' : Math.abs(e) + '°' + (e > 0 ? 'K' : 'G'), 10, y(e) * 640 - 6);
+   }
+
+   /* Noktalar */
+   HAMMADDELER.forEach((h, i) => {
+      const nokta = document.createElement('button');
+      nokta.type = 'button';
+      nokta.className = 'atlas-nokta';
+      nokta.dataset.yon = h.yon;
+      nokta.style.left = (x(h.boy) * 100) + '%';
+      nokta.style.top = (y(h.en) * 100) + '%';
+      nokta.style.setProperty('--gecikme', (i * 0.3) + 's');
+      nokta.setAttribute('aria-label', `${h.ad}, ${h.yer}`);
+      nokta.innerHTML = `<i></i><span>${h.ad}<small>${h.yer.split(',')[0]}</small></span>`;
+      nokta.addEventListener('click', () => sec(i));
+      harita.appendChild(nokta);
+   });
+
+   function sec(i) {
+      const h = HAMMADDELER[i];
+      harita.querySelectorAll('.atlas-nokta').forEach((n, j) => n.classList.toggle('secili', j === i));
+      kart.innerHTML = `
+         <img src="https://images.unsplash.com/photo-${h.foto}?w=720&h=450&fit=crop&q=75&auto=format" alt="${h.ad}">
+         <div class="atlas-kart-ic">
+            <p class="atlas-kart-yer">${h.yer}</p>
+            <h3>${h.ad}</h3>
+            <p class="atlas-kart-latin">${h.latin}</p>
+            <p class="atlas-kart-metin">${h.metin}</p>
+            <p class="atlas-kart-hasat"><span>Hasat</span><b>${h.hasat}</b></p>
+            <p class="atlas-kart-parfum">Bu notayı taşıyan parfümler</p>
+            <div class="atlas-kart-parfumler">
+               ${h.parfumler.map(p => `<a href="koleksiyon.html#parfum" lang="fr">${p}</a>`).join('')}
+            </div>
+         </div>`;
+      // Kart animasyonunu her seçimde yeniden oynat
+      kart.style.animation = 'none';
+      void kart.offsetWidth;
+      kart.style.animation = '';
+   }
+
+   sec(0);
+})();
+
+
 /* ---------- 7. Koku piramidi ----------
    Uzun bölümün ne kadarının kaydırıldığını 0-1 arası hesaplar,
    --ilerleme değişkenine ve data-asama'ya yazar. */
