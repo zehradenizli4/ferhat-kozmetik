@@ -3303,85 +3303,173 @@ body.imlec-basili .imlec {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: clamp(2rem, 6vw, 6rem);
+	gap: clamp(3rem, 8vw, 8rem);
 	padding-top: 5rem;
 	pointer-events: none;
 	visibility: hidden;
 }
 
 .damla-hero.kalkti .damla-sise-sahne { visibility: visible; }
+/* Şişe sahnesinde açılış damlası ve halkaları görünmesin */
+.damla-hero.kalkti .damla-dusus,
+.damla-hero.kalkti .damla-kenar { display: none; }
 .damla-hero.doldu .damla-sise-sahne { pointer-events: auto; }
 
+/* Yukarıdan vuran spot ışığı */
+.ds-spot {
+	position: absolute;
+	left: 50%;
+	top: 0;
+	width: min(70vw, 900px);
+	height: 100%;
+	margin-left: calc(min(70vw, 900px) / -2 - 12vw);
+	background:
+		radial-gradient(ellipse 30% 60% at 50% 0%, rgba(255, 236, 196, 0.16), transparent 70%),
+		radial-gradient(ellipse 22% 10% at 50% 82%, rgba(232, 190, 110, 0.22), transparent 70%);
+	opacity: var(--ciz, 0);
+	pointer-events: none;
+}
+
+.ds-sise-kutu { position: relative; }
+
 .damla-sise {
-	height: min(60vh, 480px);
+	display: block;
+	height: min(62vh, 520px);
 	overflow: visible;
-	filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.6));
+	filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.7));
+}
+
+/* Altında yumuşak yansıma ve gölge */
+.ds-yansima {
+	position: absolute;
+	left: 8%;
+	right: 8%;
+	bottom: -22px;
+	height: 40px;
+	border-radius: 50%;
+	background: radial-gradient(ellipse at center, rgba(232, 190, 110, calc(var(--dolum, 0) * 0.45)), rgba(0, 0, 0, 0.6) 45%, transparent 70%);
+	filter: blur(6px);
+	opacity: var(--ciz, 0);
 }
 
 .ds-cizgi {
 	fill: none;
-	stroke: #D8BC8A;
-	stroke-width: 1.3;
+	stroke: #E8D3A2;
+	stroke-opacity: 0.85;
+	stroke-width: 1;
 	stroke-dasharray: 1;
 	stroke-dashoffset: calc(1 - var(--ciz, 0));
 	vector-effect: non-scaling-stroke;
 }
 
+.ds-cizgi.ince { stroke-opacity: 0.25; }
+
+/* Cam, kapak ve yazı çizgiler bittikçe belirir */
+.ds-govde,
+.ds-cam-parca { opacity: calc(var(--ciz, 0) * 1.4 - 0.4); }
+
 .ds-kapak {
-	fill: rgba(216, 188, 138, calc(var(--dolum, 0) * 0.55));
-	transform: translateY(calc(var(--kapak, 0) * -70px));
+	opacity: calc(var(--ciz, 0) * 1.6 - 0.6);
+	transform: translateY(calc(var(--kapak, 0) * -90px)) rotate(calc(var(--kapak, 0) * -6deg));
+	transform-box: fill-box;
+	transform-origin: center;
+	filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
 }
 
 .ds-sivi {
 	transform-box: fill-box;
 	transform-origin: bottom;
 	transform: scaleY(var(--dolum, 0));
-	opacity: 0.92;
 }
 
-.ds-etiket,
-.ds-etiket-alt {
-	fill: #F3ECE0;
-	opacity: var(--ciz, 0);
-	font-family: var(--font-display);
+/* Dolu sıvının üstünden süzülen parıltı */
+.ds-parilti {
+	opacity: var(--son, 0);
+	animation: ds-parilti 4.5s ease-in-out infinite;
 }
 
-.ds-etiket { font-size: 15px; letter-spacing: 6px; }
-.ds-etiket-alt { font-size: 13px; font-style: italic; letter-spacing: 2px; fill: #E2C48A; }
+@keyframes ds-parilti {
+	0%, 35% { transform: skewX(-18deg) translateX(0); }
+	100%    { transform: skewX(-18deg) translateX(320px); }
+}
+
+.ds-yazi { opacity: calc(var(--dolum, 0) * 1.3 - 0.3); }
+.ds-yazi text { fill: #FBEFD0; }
+.ds-marka { font-family: var(--font-display); font-size: 13px; letter-spacing: 7px; }
+.ds-ad { font-family: 'Pinyon Script', cursive; font-size: 27px; }
+.ds-no { font-family: var(--font-body); font-size: 5.5px; letter-spacing: 2.4px; opacity: 0.85; }
 
 /* İkinci damla: yukarıdan boyuna kadar düşer */
 .ds-damla {
-	transform: translateY(calc(-520px + var(--dus, 0) * 560px));
+	transform: translateY(calc(-520px + var(--dus, 0) * 590px));
 	opacity: calc(min(var(--dus, 0) * 25, (1 - var(--dus, 0)) * 12, 1));
 	filter: drop-shadow(0 0 6px rgba(246, 213, 142, 0.9));
 }
 
+/* ---------- Sağdaki ürün yazısı ---------- */
 .damla-son {
-	max-width: 320px;
+	max-width: 400px;
 	opacity: var(--son, 0);
-	transform: translateX(calc((1 - var(--son, 0)) * 30px));
+	transform: translateX(calc((1 - var(--son, 0)) * 40px));
 }
 
 .damla-son .ruya-etiket { color: #D8BC8A; }
 
 .damla-son-ad {
-	margin: 0.6rem 0 0.4rem;
+	margin: 0.9rem 0 1.4rem;
 	font-family: var(--font-display);
-	font-style: italic;
 	font-weight: 300;
-	font-size: clamp(2.6rem, 4.5vw, 4rem);
-	line-height: 1;
+	font-size: clamp(3.2rem, 5.6vw, 5.4rem);
+	line-height: 0.95;
 	color: #F3ECE0;
 }
 
-.damla-son-not {
-	margin-bottom: 1.8rem;
-	font-family: var(--font-body);
-	font-size: 0.8rem;
-	letter-spacing: 0.2em;
-	color: rgba(243, 236, 224, 0.6);
+.damla-son-ad em { font-style: italic; color: #E2C48A; }
+
+.damla-son-cizgi {
+	display: block;
+	width: 64px;
+	height: 1px;
+	background: linear-gradient(90deg, #D8BC8A, transparent);
 }
 
+.damla-son-notalar {
+	display: grid;
+	grid-template-columns: repeat(3, auto);
+	justify-content: start;
+	gap: 2rem;
+	margin: 1.6rem 0;
+}
+
+.damla-son-notalar dt {
+	margin-bottom: 0.35rem;
+	font: 500 0.58rem var(--font-body);
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+	color: rgba(243, 236, 224, 0.5);
+}
+
+.damla-son-notalar dd {
+	font: italic 1.15rem var(--font-display);
+	color: #F3ECE0;
+}
+
+.damla-son-fiyat {
+	margin-bottom: 1.8rem;
+	font: 400 1.9rem var(--font-display);
+	color: #E8D3A2;
+}
+
+.damla-son-fiyat small {
+	display: block;
+	margin-top: 0.2rem;
+	font: 0.72rem var(--font-body);
+	letter-spacing: 0.18em;
+	color: rgba(243, 236, 224, 0.5);
+}
+
+.damla-son-butonlar { display: flex; align-items: center; gap: 1.8rem; }
+.damla-son .salon-buton { width: auto; padding-inline: 2.2rem; }
 .damla-son .link-kesfet { color: #E8D3A2; }
 
 /* Hero hep koyu: İnci temasında da header en üstteyken açık renkli olsun */
@@ -3402,8 +3490,14 @@ body.imlec-basili .imlec {
 	.damla-linkler { flex-direction: column; align-items: flex-start; gap: 1.4rem; }
 	.damla-kose, .damla-kaydir { display: none; }
 	.damla-sise-sahne { flex-direction: column; gap: 1.6rem; padding-top: 4rem; text-align: center; }
-	.damla-sise { height: 44vh; }
+	.damla-sise { height: 38vh; }
 	.damla-son { transform: translateY(calc((1 - var(--son, 0)) * 20px)); }
+	.damla-son-ad { margin: 0.5rem 0 0.8rem; font-size: 2.6rem; }
+	.damla-son-cizgi { margin: 0 auto; }
+	.damla-son-notalar { justify-content: center; gap: 1.2rem; margin: 1rem 0; }
+	.damla-son-fiyat { margin-bottom: 1rem; font-size: 1.5rem; }
+	.damla-son-butonlar { justify-content: center; }
+	.ds-spot { margin-left: calc(min(70vw, 900px) / -2); }
 }
 
 /* =========================================================
