@@ -28,13 +28,13 @@ const MEDIAPIPE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14'
 /* Ten tonuna göre modeller. "ten" rengi, fondöten ve pudrada
    bu tene en yakın tonu önermek için kullanılır. */
 const MODELLER = [
-   { ad: 'Açık',   ten: '#EBC9B0', foto: '1556942057-94aaf3ae5d6e',
+   { ad: 'Açık',   ten: '#EBC9B0', foto: '1697094458943-7ae0ebf5fde5',
      not: 'Pembe alt tonlu açık ten: gül ve şeftali tonları yüzü aydınlatır.' },
-   { ad: 'Buğday', ten: '#DDB596', foto: '1618835962148-cf177563c6c0',
+   { ad: 'Buğday', ten: '#DDB596', foto: '1679611978819-f10168367155',
      not: 'Buğday ten: mercan, nude ve altın ışıltı en çok yakışanlar.' },
-   { ad: 'Esmer',  ten: '#A9775A', foto: '1624819581070-7868475f038c',
+   { ad: 'Esmer',  ten: '#A9775A', foto: '1609371497456-3a55a205d5eb',
      not: 'Sıcak esmer ten: bronz, kiremit ve bordo tonları derinlik katar.' },
-   { ad: 'Koyu',   ten: '#6B4532', foto: '1614697494087-62e00112965d',
+   { ad: 'Koyu',   ten: '#6B4532', foto: '1585890483046-9461ebc1dace',
      not: 'Koyu ten: yoğun pigmentli bordo, erik ve altın tonlar parlar.' }
 ];
 const portreAdresi = m =>
