@@ -774,3 +774,84 @@
       });
    });
 })();
+
+/* ---------------------------------------------------------
+   AYRICALIKLAR: HEDİYE KUTUSU RİTÜELİ
+   Bölümün kaydırılma oranı (0–1) aşamalara bölünür:
+   kurdele → kapak → ipek kâğıt → dört kart sırayla yükselir.
+   Kartlar kutunun içinden çıkıp üstte bir sıra (dar
+   ekranda 2×2) halinde yerine oturur.
+   --------------------------------------------------------- */
+(function hediyeKutusu() {
+   const bolum = document.querySelector('.kutu-rituel');
+   if (!bolum) return;
+
+   const sahne = bolum.querySelector('.kutu-sabit');
+   const kutu = bolum.querySelector('.kutu');
+   const kartlar = [...bolum.querySelectorAll('.ayricalik-kart')];
+   const adim = document.getElementById('kutuAdim');
+   const ADIMLAR = [['01', 'İpek kurdele'], ['02', 'Lake kapak'], ['03', 'İpek kâğıt'], ['04', 'Dört ayrıcalık']];
+   let sonAdim = -1;
+
+   // a ile b arasında 0 → 1 (dışında sabit)
+   const aralik = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+   const yumusak = t => 1 - Math.pow(1 - t, 3);
+
+   function guncelle() {
+      const kutuBolum = bolum.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -kutuBolum.top / (kutuBolum.height - window.innerHeight)));
+
+      const kurdele = aralik(p, 0.05, 0.22);
+      const kapak = aralik(p, 0.22, 0.37);
+      const kagit = aralik(p, 0.36, 0.46);
+      const baslik = aralik(p, 0.40, 0.48);
+      bolum.style.setProperty('--kurdele', kurdele.toFixed(3));
+      bolum.style.setProperty('--kapak', kapak.toFixed(3));
+      bolum.style.setProperty('--kagit', kagit.toFixed(3));
+      bolum.style.setProperty('--baslik', baslik.toFixed(3));
+
+      const simdiki = kurdele < 1 ? 0 : kapak < 1 ? 1 : kagit < 1 ? 2 : 3;
+      if (simdiki !== sonAdim) {
+         sonAdim = simdiki;
+         adim.innerHTML = `<b>${ADIMLAR[simdiki][0]}</b><span>${ADIMLAR[simdiki][1]}</span>`;
+      }
+
+      /* Kartlar: kutudan çıkış ve yerleşim */
+      const sahneKutu = sahne.getBoundingClientRect();
+      const k = kutu.getBoundingClientRect();
+      const kutuUst = k.top - sahneKutu.top;
+      const dar = window.innerWidth < 760;
+      const sutun = dar ? 2 : 4;
+      const kartGen = kartlar[0].offsetWidth;
+      const kartYuk = Math.max(...kartlar.map(kart => kart.offsetHeight));
+      const bosluk = dar ? 12 : 28;
+      const satir = Math.ceil(kartlar.length / sutun);
+
+      // Başlık çubuğunun altı ile kutunun üstü arasındaki alana sığdır
+      const alanUst = dar ? 150 : 100;
+      const alanAlt = kutuUst + (kapak >= 1 ? k.height * 0.15 : 0) - 16;
+      const gerekenYuk = satir * kartYuk + (satir - 1) * bosluk;
+      const olcek = Math.min(1, (alanAlt - alanUst) / gerekenYuk);
+      const baslangicY = alanUst + ((alanAlt - alanUst) - gerekenYuk * olcek) / 2;
+
+      kartlar.forEach((kart, i) => {
+         const t = yumusak(aralik(p, 0.46 + i * 0.1, 0.62 + i * 0.1));
+         const sut = i % sutun, sat = Math.floor(i / sutun);
+         const hedefX = (sut - (sutun - 1) / 2) * (kartGen + bosluk) * olcek;
+         const hedefY = baslangicY + sat * (kartYuk + bosluk) * olcek - kartYuk * (1 - olcek) / 2;
+         const cikisY = kutuUst + k.height * 0.25 - kartYuk / 2;
+         // Kutunun içinden yükselirken hafif yay çizer
+         const x = hedefX * t;
+         const y = cikisY + (hedefY - cikisY) * t - Math.sin(t * Math.PI) * 30;
+         const s = (0.25 + 0.75 * t) * olcek;
+         kart.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${s.toFixed(3)})`;
+         kart.style.opacity = Math.min(1, t * 2.2).toFixed(3);
+         kart.style.pointerEvents = t > 0.95 ? 'auto' : 'none';
+      });
+   }
+
+   window.addEventListener('scroll', guncelle, { passive: true });
+   window.addEventListener('resize', guncelle);
+   window.addEventListener('load', guncelle);
+   guncelle();
+})();

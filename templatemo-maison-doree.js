@@ -131,7 +131,7 @@ const observer = new IntersectionObserver((entries) => {
 // Add fade-in animation to sections
 // Sayfanın ilk bölümü (hero ya da .sayfa-ilk) açılışta zaten ekrandadır;
 // onu gizleyip beklemek sayfayı bir an boş gösterir, bu yüzden hariç.
-document.querySelectorAll('section:not(.hero):not(.ruya-hero):not(.harf-hero):not(.sayfa-ilk)').forEach(section => {
+document.querySelectorAll('section:not(.hero):not(.ruya-hero):not(.harf-hero):not(.sayfa-ilk):not(.yolculuk):not(.kutu-rituel)').forEach(section => {
    section.style.opacity = '0';
    section.style.transform = 'translateY(30px)';
    section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';

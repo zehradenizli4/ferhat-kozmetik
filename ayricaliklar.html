@@ -25,7 +25,7 @@ https://templatemo.com/tm-611-maison-doree
 
 -->
 </head>
-<body>
+<body class="koyu-hero">
     <!-- Özel altın imleç -->
     <div class="imlec" id="imlec" aria-hidden="true"></div>
     <div class="imlec-nokta" id="imlecNokta" aria-hidden="true"></div>
@@ -76,35 +76,69 @@ https://templatemo.com/tm-611-maison-doree
         </div>
     </nav>
 
-    <!-- Ayrıcalıklar: Maison hizmetleri -->
-    <section class="hizmetler sayfa-ilk" id="hizmetler">
-        <div class="container">
-            <div class="hizmet-baslik">
-                <p class="ruya-etiket" lang="fr">Les Services de la Maison</p>
-                <h2 class="koleksiyon-h2">Maison'un <em>ayrıcalıkları</em></h2>
-            </div>
+    <!-- Ayrıcalıklar: hediye kutusu ritüeli. Kaydırdıkça kurdele
+         çözülür, kapak kalkar, ipek kâğıt açılır ve Maison'un
+         dört ayrıcalığı kutudan yükselir. -->
+    <section class="kutu-rituel" id="hizmetler">
+        <div class="kutu-sabit">
+            <header class="kutu-baslik">
+                <p class="ruya-etiket" lang="fr">Les Privilèges de la Maison</p>
+                <h1 class="kutu-h1">Her sipariş<br><em>bir ritüeldir</em></h1>
+                <p class="kutu-aciklama">Kutuyu açmak için aşağı kaydırın.</p>
+            </header>
 
-            <div class="hizmet-izgara">
-                <article class="hizmet">
-                    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="18" width="32" height="22" rx="1"/><path d="M6 12h36v6H6zM24 12v28M24 12c-4-7-12-6-10 0M24 12c4-7 12-6 10 0"/></svg>
+            <!-- Adım yazısı (JS değiştirir) -->
+            <p class="kutu-adim" id="kutuAdim" aria-live="polite"><b>01</b><span>Kurdele</span></p>
+
+            <!-- Kutudan yükselen ayrıcalıklar -->
+            <div class="kutu-kartlar">
+                <article class="ayricalik-kart">
+                    <div class="ayricalik-foto"><img src="https://images.unsplash.com/photo-1674620213535-9b2a2553ef40?w=520&h=420&fit=crop&q=75&auto=format" alt="Altın fiyonklu siyah ve beyaz hediye kutuları" loading="lazy"></div>
+                    <span class="ayricalik-no">I</span>
                     <h3>İmza Hediye Kutusu</h3>
-                    <p>Her sipariş siyah kadife kutuda, altın mühür ve ipek kurdeleyle hazırlanır.</p>
+                    <p>Siyah lake kutu, ipek kurdele ve altın mühür. Her sipariş bir hediye gibi hazırlanır.</p>
                 </article>
-                <article class="hizmet">
-                    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6h12v8H18zM15 14h18v6c6 3 8 8 8 13v9H7v-9c0-5 2-10 8-13z"/><path d="M16 32h16M20 36h8"/></svg>
+                <article class="ayricalik-kart">
+                    <div class="ayricalik-foto"><img src="https://images.unsplash.com/photo-1709662217788-6a8a1b31562a?w=520&h=420&fit=crop&q=75&auto=format" alt="Masada duran parfüm şişesi" loading="lazy"></div>
+                    <span class="ayricalik-no">II</span>
                     <h3>Kişiye Özel Gravür</h3>
-                    <p>Parfüm şişenize ya da ruj kılıfınıza adınız veya bir tarih ustalıkla kazınır.</p>
+                    <p>Şişenize ya da ruj kılıfınıza adınız veya bir tarih altınla kazınır.</p>
+                    <a class="ayricalik-link" href="#gravur">Gravürü Deneyin</a>
                 </article>
-                <article class="hizmet">
-                    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 10h6v28h-6zM28 10h6v28h-6zM14 16h6M28 16h6"/><circle cx="17" cy="7" r="2"/><circle cx="31" cy="7" r="2"/></svg>
+                <article class="ayricalik-kart">
+                    <div class="ayricalik-foto"><img src="https://images.unsplash.com/photo-1622618991746-fe6004db3a47?w=520&h=420&fit=crop&q=75&auto=format" alt="Parfüm şişesi ve iki küçük numune" loading="lazy"></div>
+                    <span class="ayricalik-no">III</span>
                     <h3>Numune Hediyesi</h3>
                     <p>Her siparişe, yeni kokuları keşfetmeniz için iki numune eşlik eder.</p>
                 </article>
-                <article class="hizmet">
-                    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 14h26v20H4zM30 20h8l6 7v7H30z"/><circle cx="12" cy="36" r="4"/><circle cx="36" cy="36" r="4"/></svg>
-                    <h3>Ücretsiz Teslimat</h3>
-                    <p>Türkiye'nin her yerine ücretsiz, İstanbul içinde aynı gün özel kurye ile.</p>
+                <article class="ayricalik-kart">
+                    <div class="ayricalik-foto"><img src="https://images.unsplash.com/photo-1646568779353-b9d2b903b3e1?w=520&h=420&fit=crop&q=75&auto=format" alt="Mum mühürlü zarf" loading="lazy"></div>
+                    <span class="ayricalik-no">IV</span>
+                    <h3>Özel Kurye</h3>
+                    <p>Türkiye'nin her yerine ücretsiz; İstanbul içinde aynı gün, eldivenli kuryeyle elden teslim.</p>
                 </article>
+            </div>
+
+            <!-- Hediye kutusu (tamamı CSS) -->
+            <div class="kutu" aria-hidden="true">
+                <div class="kutu-govde">
+                    <span class="kutu-ic"></span>
+                    <span class="kutu-kagit sol"></span>
+                    <span class="kutu-kagit sag"></span>
+                    <span class="kutu-on"><b>FERHAT</b><small>Maison de Parfum</small></span>
+                    <span class="kurdele dikey"></span>
+                    <span class="kurdele yatay"></span>
+                </div>
+                <div class="kutu-kapak">
+                    <span class="kurdele dikey"></span>
+                    <span class="fiyonk">
+                        <i class="halka sol"></i><i class="halka sag"></i>
+                        <i class="uc sol"></i><i class="uc sag"></i>
+                        <i class="dugum"></i>
+                    </span>
+                    <span class="muhur-kucuk">F</span>
+                </div>
+                <span class="kutu-golge"></span>
             </div>
         </div>
     </section>
