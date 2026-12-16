@@ -708,11 +708,13 @@
    Yazılan metin şişedeki SVG yazısına aktarılır; yazı tipi,
    kutu ve kurdele seçimleri sahnenin data- değerlerine yazılır. */
 (function gravur() {
+   const pencere = document.getElementById('gravur');
    const giris = document.getElementById('gravurGiris');
-   if (!giris) return;
+   if (!pencere || !giris) return;
    const yazi = document.getElementById('gravurYazi');
    const sayac = document.getElementById('gravurSayac');
    const sahne = document.getElementById('gravurSahne');
+   const onayYazi = document.getElementById('gravurOnayYazi');
 
    // Uzun metin etiketten taşmasın: genişlik 104 birimi aşarsa sıkıştır
    function sigdir() {
@@ -723,16 +725,21 @@
       }
    }
 
+   function parlat() {
+      yazi.classList.remove('parla');
+      void yazi.getBBox(); // animasyonu yeniden başlatmak için
+      yazi.classList.add('parla');
+   }
+
    giris.addEventListener('input', () => {
       yazi.textContent = giris.value.trim() || 'Adınız';
       sigdir();
       sayac.textContent = giris.value.length + ' / ' + giris.maxLength;
-      yazi.classList.remove('parla');
-      void yazi.getBBox(); // animasyonu yeniden başlatmak için
-      yazi.classList.add('parla');
+      onayYazi.textContent = '';
+      parlat();
    });
 
-   document.querySelectorAll('.secenekler').forEach(grup => {
+   pencere.querySelectorAll('.secenekler').forEach(grup => {
       grup.addEventListener('click', olay => {
          const secenek = olay.target.closest('.secenek');
          if (!secenek) return;
@@ -741,6 +748,41 @@
          sigdir();
       });
    });
+
+   document.getElementById('gravurOnay').addEventListener('click', () => {
+      const metin = giris.value.trim() || 'Adınız';
+      onayYazi.textContent = `“${metin}” siparişinize not edildi.`;
+      parlat();
+   });
+
+   /* Pencereyi aç / kapat */
+   function ac() {
+      if (pencere.open) return;
+      pencere.showModal();
+      sigdir();
+      parlat();
+   }
+
+   function kapat() {
+      pencere.close();
+      if (location.hash === '#gravur') history.replaceState(null, '', location.pathname + location.search);
+   }
+
+   document.getElementById('gravurKapat').addEventListener('click', kapat);
+   // Pencerenin dışına (karartılmış alana) tıklayınca kapanır
+   pencere.addEventListener('click', olay => { if (olay.target === pencere) kapat(); });
+
+   document.addEventListener('click', olay => {
+      const bag = olay.target.closest('a[href="#gravur"], a[href="ayricaliklar.html#gravur"]');
+      if (!bag) return;
+      olay.preventDefault();
+      ac();
+   });
+
+   // Başka sayfadan "ayricaliklar.html#gravur" ile gelindiyse
+   if (location.hash === '#gravur') {
+      window.addEventListener('load', () => setTimeout(ac, 300));
+   }
 
    document.fonts.ready.then(sigdir);
 })();

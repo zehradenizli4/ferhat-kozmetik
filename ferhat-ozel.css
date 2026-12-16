@@ -2414,88 +2414,135 @@ body.imlec-basili .imlec {
 }
 
 /* =========================================================
-   11. GRAVÜR STÜDYOSU
-   Kutu ve kurdele renkleri sahnenin data-kutu / data-kurdele
-   değerlerinden gelir; yazı tipi data-yazi ile değişir.
+   11. GRAVÜR PENCERESİ
+   Hediye kutusundaki kart ya da başka sayfalardaki gravür
+   bağlantıları bu pencereyi açar. Yazı tipi data-yazi ile değişir.
    ========================================================= */
-.gravur {
-	padding: 7rem 0;
-	background: var(--zemin);
+/* Pencere: tam ekranın üstünde, koyu cam bir perdeyle açılır.
+   Sahne her temada koyu kalır. */
+.gravur-pencere {
+	--metin: #F3ECE0;
+	--metin-soft: rgba(243, 236, 224, 0.6);
+	--cizgi: rgba(201, 169, 110, 0.3);
+	--zemin: #0E0B09;
+	width: min(1080px, 100% - 2rem);
+	max-height: calc(100vh - 2rem);
+	margin: auto;
+	padding: 0;
+	overflow: auto;
+	border: 1px solid rgba(216, 188, 138, 0.45);
+	color: var(--metin);
+	background:
+		radial-gradient(ellipse at 25% 40%, rgba(216, 188, 138, 0.14), transparent 60%),
+		linear-gradient(160deg, #17120D, #0A0908 60%);
+	box-shadow: 0 60px 140px -30px #000;
 }
+
+.gravur-pencere::backdrop {
+	background: rgba(5, 4, 3, 0.78);
+	backdrop-filter: blur(6px);
+}
+
+.gravur-pencere[open] { animation: pencere-ac 0.7s cubic-bezier(.2, .8, .2, 1) both; }
+
+@keyframes pencere-ac {
+	from { opacity: 0; transform: translateY(40px) scale(0.97); }
+}
+
+/* İnce iç çerçeve */
+.gravur-pencere::before {
+	content: "";
+	position: absolute;
+	inset: 8px;
+	border: 1px solid rgba(216, 188, 138, 0.16);
+	pointer-events: none;
+}
+
+.gravur-kapat {
+	position: absolute;
+	right: 1.2rem;
+	top: 1.1rem;
+	z-index: 2;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	border: 1px solid var(--cizgi);
+	background: rgba(10, 9, 8, 0.6);
+	color: #E8D3A2;
+	font-size: 1.4rem;
+	line-height: 1;
+	cursor: pointer;
+	transition: background 0.3s, color 0.3s;
+}
+
+.gravur-kapat:hover { background: var(--color-gold); color: #0A0908; }
 
 .gravur-ic {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 5rem;
+	gap: 3rem;
 	align-items: center;
+	padding: clamp(1.5rem, 4vw, 3.5rem);
 }
 
 .gravur-ic > * { min-width: 0; }
 
 .gravur-sahne {
-	--kutu: #141210;
-	--kutu-golge: #070605;
-	--kurdele: #C9A96E;
 	position: relative;
-	height: 560px;
+	height: 480px;
 	display: grid;
 	place-items: center;
-	border-radius: 28px;
-	border: 1px solid var(--cizgi);
-	background: radial-gradient(ellipse at 50% 30%, rgba(201, 169, 110, 0.14), transparent 60%), var(--zemin-kart);
-	overflow: hidden;
 }
 
-.gravur-sahne[data-kutu="ivoire"]   { --kutu: #EFE6D6; --kutu-golge: #CFC3AE; }
-.gravur-sahne[data-kutu="bordeaux"] { --kutu: #4A1520; --kutu-golge: #2A0A10; }
-.gravur-sahne[data-kurdele="argent"] { --kurdele: #C8C8CC; }
-.gravur-sahne[data-kurdele="rose"]   { --kurdele: #D9A3A0; }
-
-/* Açık hediye kutusu: şişenin arkasında durur */
-.kutu {
+/* Şişenin arkasındaki sıcak ışık */
+.gravur-isik {
 	position: absolute;
-	bottom: 70px;
-	width: 300px;
-	height: 150px;
+	width: 70%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(232, 194, 122, 0.28), transparent 65%);
+	filter: blur(10px);
 }
 
-.kutu-govde {
-	position: absolute;
-	inset: 0;
-	border-radius: 4px;
-	background: linear-gradient(180deg, var(--kutu), var(--kutu-golge));
-	box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
-	transition: background 0.6s;
+.gravur-baslik {
+	margin: 0.8rem 0 1rem;
+	font-family: var(--font-display);
+	font-weight: 300;
+	font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+	line-height: 1.05;
+	color: var(--metin);
 }
 
-.kutu-kapak {
-	position: absolute;
-	left: -12px;
-	right: -12px;
-	top: -230px;
-	height: 44px;
-	border-radius: 4px;
-	background: linear-gradient(180deg, var(--kutu), var(--kutu-golge));
-	transform: rotate(-8deg);
-	box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
-	animation: suzul 7s ease-in-out infinite;
-	transition: background 0.6s;
+.gravur-baslik em { font-style: italic; color: #D8BC8A; }
+
+.gravur-aciklama {
+	max-width: 420px;
+	margin-bottom: 2rem;
+	font-family: var(--font-body);
+	line-height: 1.85;
+	color: var(--metin-soft);
 }
 
-.kurdele-dikey,
-.kurdele-yatay {
-	position: absolute;
-	background: linear-gradient(90deg, color-mix(in srgb, var(--kurdele) 70%, #000), var(--kurdele), color-mix(in srgb, var(--kurdele) 70%, #fff), var(--kurdele));
-	transition: background 0.6s;
+.gravur-butonlar {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 1.2rem;
+	margin-top: 1.8rem;
 }
 
-.kurdele-dikey { left: 50%; top: 0; bottom: 0; width: 22px; margin-left: -11px; }
-.kurdele-yatay { left: 0; right: 0; top: 50%; height: 22px; margin-top: -11px; }
+.gravur-pencere .btn-cam { color: #F3ECE0; }
+
+.gravur-onay {
+	font-family: var(--font-display);
+	font-style: italic;
+	font-size: 1.05rem;
+	color: #D8BC8A;
+}
 
 .gravur-sise {
 	position: relative;
 	height: 400px;
-	margin-bottom: 40px;
 	filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6));
 	animation: suzul 8s ease-in-out infinite;
 }
@@ -2753,11 +2800,9 @@ body.imlec-basili .imlec {
 }
 
 @media (max-width: 960px) {
-	.gravur-ic { grid-template-columns: 1fr; gap: 3rem; }
-	.gravur-sahne { height: 460px; }
-	.gravur-sise { height: 320px; }
-	.kutu { width: 240px; height: 120px; bottom: 56px; }
-	.kutu-kapak { top: -190px; }
+	.gravur-ic { grid-template-columns: 1fr; gap: 1rem; padding-top: 3.5rem; }
+	.gravur-sahne { height: 300px; }
+	.gravur-sise { height: 270px; }
 	.vip-kartlar { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
 }
 

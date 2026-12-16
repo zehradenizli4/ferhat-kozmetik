@@ -143,16 +143,13 @@ https://templatemo.com/tm-611-maison-doree
         </div>
     </section>
 
-    <!-- Gravür stüdyosu: adınız şişeye canlı kazınır -->
-    <section class="gravur" id="gravur">
-        <div class="container gravur-ic">
-            <div class="gravur-sahne" id="gravurSahne" data-kutu="noir" data-kurdele="or">
-                <div class="kutu" aria-hidden="true">
-                    <span class="kutu-kapak"></span>
-                    <span class="kutu-govde"></span>
-                    <span class="kurdele-dikey"></span>
-                    <span class="kurdele-yatay"></span>
-                </div>
+    <!-- Gravür penceresi: hediye kutusundaki "Gravürü Deneyin"
+         ya da başka sayfalardaki gravür bağlantılarıyla açılır. -->
+    <dialog class="gravur-pencere" id="gravur" aria-labelledby="gravurBaslik">
+        <button type="button" class="gravur-kapat" id="gravurKapat" aria-label="Kapat">×</button>
+        <div class="gravur-ic">
+            <div class="gravur-sahne" id="gravurSahne" data-yazi="el">
+                <span class="gravur-isik" aria-hidden="true"></span>
                 <svg class="gravur-sise" viewBox="0 0 240 360" role="img" aria-label="Gravürlü parfüm şişesi önizlemesi">
                     <defs>
                         <linearGradient id="gCamG" x1="0" x2="1">
@@ -192,11 +189,11 @@ https://templatemo.com/tm-611-maison-doree
 
             <div class="gravur-panel">
                 <p class="ruya-etiket" lang="fr">L'Atelier de Gravure</p>
-                <h2 class="koleksiyon-h2">Adınız,<br><em>altınla</em> kazınsın.</h2>
-                <p class="ayna-aciklama">
-                    Şişenize bir isim, bir baş harf ya da unutulmaz bir tarih
-                    yazın; ustalarımız onu elde kazısın. Gravür ve imza
-                    kutusu tüm siparişlerde ücretsizdir.
+                <h2 class="gravur-baslik" id="gravurBaslik">Adınız, <em>altınla</em> kazınsın.</h2>
+                <p class="gravur-aciklama">
+                    Bir isim, bir baş harf ya da unutulmaz bir tarih yazın;
+                    ustalarımız onu şişenize elde kazısın. Gravür tüm
+                    siparişlerde ücretsizdir.
                 </p>
 
                 <label class="gravur-alan">
@@ -213,25 +210,14 @@ https://templatemo.com/tm-611-maison-doree
                         <button type="button" class="secenek" data-deger="sade" style="font-family:'Jost',sans-serif;letter-spacing:.15em">AA</button>
                     </div>
                 </div>
-                <div class="gravur-secim">
-                    <span>Kutu</span>
-                    <div class="secenekler" data-ayar="kutu">
-                        <button type="button" class="secenek renk aktif" data-deger="noir" style="--r:#141210" aria-label="Siyah kadife"></button>
-                        <button type="button" class="secenek renk" data-deger="ivoire" style="--r:#EFE6D6" aria-label="Fildişi"></button>
-                        <button type="button" class="secenek renk" data-deger="bordeaux" style="--r:#4A1520" aria-label="Bordo"></button>
-                    </div>
-                </div>
-                <div class="gravur-secim">
-                    <span>Kurdele</span>
-                    <div class="secenekler" data-ayar="kurdele">
-                        <button type="button" class="secenek renk aktif" data-deger="or" style="--r:#C9A96E" aria-label="Altın"></button>
-                        <button type="button" class="secenek renk" data-deger="argent" style="--r:#C8C8CC" aria-label="Gümüş"></button>
-                        <button type="button" class="secenek renk" data-deger="rose" style="--r:#D9A3A0" aria-label="Pudra pembesi"></button>
-                    </div>
+
+                <div class="gravur-butonlar">
+                    <button type="button" class="btn-cam" id="gravurOnay">Gravürü Onayla</button>
+                    <p class="gravur-onay" id="gravurOnayYazi" aria-live="polite"></p>
                 </div>
             </div>
         </div>
-    </section>
+    </dialog>
 
     <!-- VIP üyelik kartları -->
     <section class="vip" id="vip">
