@@ -117,44 +117,82 @@ https://templatemo.com/tm-611-maison-doree
         </div>
     </nav>
 
-    <!-- Hero: harfin içinden geçiş.
-         Dev FERHAT yazısının harflerinden parfüm görünür; kaydırdıkça
-         kamera T harfinin içine dalar ve görüntü tüm ekranı kaplar. -->
-    <section class="harf-hero" id="anasayfa">
-        <div class="harf-sabit">
-            <div class="harf-gorsel">
+    <!-- Hero: altın damla.
+         Açılışta siyah ekrana bir altın damla düşer; yere değince
+         halkalar yayılır ve dalga açıldıkça fotoğraf ortaya çıkar.
+         Kaydırınca ikinci damla altın çizgili şişeye düşüp onu doldurur. -->
+    <section class="damla-hero" id="anasayfa">
+        <div class="damla-sabit">
+            <div class="damla-gorsel">
                 <img src="https://images.unsplash.com/photo-1709661878949-204870c2e169?w=2000&q=85&auto=format&fit=crop"
                      alt="Ferhat'ın laboratuvarında şişeye damlatılan amber esans">
-                <!-- Harflerin içinde görünen sıvı altın; harfe dalınca laboratuvar fotoğrafına geçer -->
-                <img class="harf-doku" src="https://images.unsplash.com/photo-1779259600941-b8724e087332?w=2000&q=80&auto=format&fit=crop" alt="" aria-hidden="true">
             </div>
-            <div class="harf-golge" aria-hidden="true"></div>
-
-            <!-- Siyah perde; beyaz harfler "multiply" ile fotoğrafı içinden gösterir -->
-            <div class="harf-perde" aria-hidden="true">
-                <span class="harf-yazi">FERHA<span class="harf-hedef">T</span></span>
-            </div>
+            <div class="damla-karartma" aria-hidden="true"></div>
+            <span class="damla-kenar" aria-hidden="true"></span>
             <canvas id="altinToz" aria-hidden="true"></canvas>
 
-            <div class="harf-giris">
-                <span class="harf-cizgi"></span>
-                <p class="ruya-etiket" lang="fr">Maison de Parfum · Nişantaşı · Depuis 2001</p>
-                <p class="harf-slogan">Ayrıcalığın kokusu.</p>
+            <!-- Açılış damlası, sıçrayan zerreler ve halkalar -->
+            <div class="damla-dusus" aria-hidden="true">
+                <span class="damla-iz"></span>
+                <span class="damla"></span>
+                <span class="sicrama" style="--dx:-46px; --dy:-70px"></span>
+                <span class="sicrama" style="--dx:-22px; --dy:-104px"></span>
+                <span class="sicrama" style="--dx:4px; --dy:-120px"></span>
+                <span class="sicrama" style="--dx:30px; --dy:-96px"></span>
+                <span class="sicrama" style="--dx:52px; --dy:-62px"></span>
+                <span class="halka"></span>
+                <span class="halka"></span>
+                <span class="halka"></span>
             </div>
-            <p class="harf-kose sol" lang="fr">N° 01 — L'Or de Nuit</p>
-            <p class="harf-kose sag">İstanbul · Paris</p>
-            <a href="#vitrin" class="harf-kaydir" aria-label="Aşağı kaydır">Kaydır<i></i></a>
 
-            <div class="harf-final">
-                <p class="ruya-etiket" lang="fr">L'Or de Nuit · Eau de Parfum</p>
-                <h1>Ayrıcalığın<br><em>kokusu.</em></h1>
-                <p class="harf-aciklama">
+            <div class="damla-metin">
+                <p class="ruya-etiket" lang="fr">Maison de Parfum · Nişantaşı · Depuis 2001</p>
+                <h1><span>Ayrıcalığın</span> <em>kokusu.</em></h1>
+                <p class="damla-aciklama">
                     Ferhat'ın laboratuvarında yalnızca seçkin misafirleri için
                     yaratılan numaralı parfümler ve kusursuz renkler.
                 </p>
-                <div class="harf-linkler">
+                <div class="damla-linkler">
                     <a href="koleksiyon.html" class="btn-cam">Koleksiyonu Keşfet</a>
                     <a href="ayna.html" class="link-kesfet">Aynada Dene ✦</a>
+                </div>
+            </div>
+            <p class="damla-kose sol" lang="fr">N° 01 — L'Or de Nuit</p>
+            <p class="damla-kose sag">İstanbul · Paris</p>
+            <a href="#vitrin" class="damla-kaydir" aria-label="Aşağı kaydır">Kaydır<i></i></a>
+
+            <!-- Kaydırınca: altın çizgili şişe dolar -->
+            <div class="damla-sise-sahne" aria-hidden="true">
+                <svg class="damla-sise" viewBox="0 0 200 340">
+                    <defs>
+                        <linearGradient id="dsSivi" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#F6D58E"/>
+                            <stop offset="0.5" stop-color="#C98F3A"/>
+                            <stop offset="1" stop-color="#6E4418"/>
+                        </linearGradient>
+                        <linearGradient id="dsDamla" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#FFF1C9"/>
+                            <stop offset="0.45" stop-color="#E2B65E"/>
+                            <stop offset="1" stop-color="#8A5A22"/>
+                        </linearGradient>
+                        <clipPath id="dsGovde">
+                            <rect x="22" y="74" width="156" height="256" rx="30"/>
+                        </clipPath>
+                    </defs>
+                    <rect class="ds-sivi" x="22" y="74" width="156" height="256" fill="url(#dsSivi)" clip-path="url(#dsGovde)"/>
+                    <rect class="ds-cizgi" x="20" y="72" width="160" height="260" rx="32" pathLength="1"/>
+                    <rect class="ds-cizgi" x="86" y="50" width="28" height="22" pathLength="1"/>
+                    <rect class="ds-cizgi ds-kapak" x="68" y="2" width="64" height="48" rx="3" pathLength="1"/>
+                    <rect class="ds-cizgi" x="40" y="170" width="120" height="74" pathLength="1"/>
+                    <text class="ds-etiket" x="100" y="200" text-anchor="middle">FERHAT</text>
+                    <text class="ds-etiket-alt" x="100" y="226" text-anchor="middle">N° 01</text>
+                    <path class="ds-damla" d="M100 0c6 10 10 16 10 22a10 10 0 0 1-20 0c0-6 4-12 10-22z" fill="url(#dsDamla)"/>
+                </svg>
+                <div class="damla-son">
+                    <p class="ruya-etiket" lang="fr">N° 01 · Eau de Parfum</p>
+                    <p class="damla-son-ad" lang="fr">L'Or de Nuit</p>
+                    <p class="damla-son-not">Amber · Ud · Damask Gülü</p>
+                    <a href="koleksiyon.html#parfum" class="link-kesfet">Parfümleri Keşfedin</a>
                 </div>
             </div>
         </div>

@@ -1,6 +1,6 @@
 /*
    Ferhat Kozmetik — özel efektler
-   1. Mühürlü davetiye açılışı + harf geçişli hero
+   1. Mühürlü davetiye açılışı + altın damla hero
    2. Özel altın imleç
    3. Altın toz parçacıkları
    4. Kayan şerit
@@ -60,46 +60,30 @@
    });
 })();
 
-/* ---------- 1b. Hero: harfin içinden geçiş ----------
-   Kaydırma ilerlemesi p (0 → 1) CSS değişkenlerine yazılır;
-   asıl görünüm ferhat-ozel.css'te bu değişkenlerle kurulur. */
-(function harfGecisi() {
-   const bolum = document.querySelector('.harf-hero');
+/* ---------- 1b. Hero: altın damla ----------
+   Açılış animasyonu tamamen CSS'te. Burada yalnızca kaydırma
+   ilerlemesi p (0 → 1) aşamalara bölünüp CSS'e yazılır:
+   yazılar kalkar → şişe çizilir → kapak kalkar → damla düşer
+   → şişe dolar → kapak kapanır → parfüm adı belirir. */
+(function damlaHero() {
+   const bolum = document.querySelector('.damla-hero');
    if (!bolum) return;
-   const yazi = bolum.querySelector('.harf-yazi');
-   const hedef = bolum.querySelector('.harf-hedef');
-   const sinirla = (d, alt = 0, ust = 1) => Math.min(ust, Math.max(alt, d));
-
-   // Büyütmenin odağı: T harfinin dikey gövdesi. Ölçek 1 iken ölçülür.
-   function odakla() {
-      bolum.style.setProperty('--harf-olcek', 1);
-      const y = yazi.getBoundingClientRect();
-      const t = hedef.getBoundingClientRect();
-      // Harf kutusu sağdaki harf aralığını da içerir; onu düşüp ortayı al
-      const aralik = parseFloat(getComputedStyle(yazi).letterSpacing) || 0;
-      const x = t.left - y.left + (t.width - aralik) * 0.5;
-      const yy = t.top - y.top + t.height * 0.5;
-      bolum.style.setProperty('--odak-x', x + 'px');
-      bolum.style.setProperty('--odak-y', yy + 'px');
-      guncelle();
-   }
+   const aralik = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
 
    function guncelle() {
       const kutu = bolum.getBoundingClientRect();
-      const p = sinirla(-kutu.top / (kutu.height - innerHeight));
-
-      const dalis = sinirla(p / 0.7);              // 0 → 1: harfe dalış
-      const olcek = 1 + Math.pow(dalis, 3) * 90;   // yavaş başlar, hızlanır
-
-      bolum.style.setProperty('--harf-olcek', olcek.toFixed(3));
-      bolum.style.setProperty('--gorsel-olcek', (1.25 - dalis * 0.25).toFixed(3));
-      // Harf ekranı kaplarken sıvı altın laboratuvar fotoğrafına dönüşür
-      bolum.style.setProperty('--doku', (1 - sinirla((dalis - 0.7) / 0.25)).toFixed(3));
-      bolum.style.setProperty('--giris', (1 - sinirla(p / 0.12)).toFixed(3));
-      bolum.style.setProperty('--perde', (1 - sinirla((p - 0.6) / 0.12)).toFixed(3));
-      const son = sinirla((p - 0.68) / 0.17);
-      bolum.style.setProperty('--final', son.toFixed(3));
-      bolum.classList.toggle('son', son > 0.6);
+      const p = aralik(-kutu.top / (kutu.height - innerHeight), 0, 1);
+      const deger = {
+         cik: aralik(p, 0, 0.2),
+         ciz: aralik(p, 0.14, 0.38),
+         kapak: aralik(p, 0.34, 0.42) - aralik(p, 0.74, 0.82),
+         dus: aralik(p, 0.42, 0.56),
+         dolum: aralik(p, 0.54, 0.78),
+         son: aralik(p, 0.78, 0.92)
+      };
+      Object.entries(deger).forEach(([ad, d]) => bolum.style.setProperty('--' + ad, d.toFixed(3)));
+      bolum.classList.toggle('kalkti', deger.cik > 0.5);
+      bolum.classList.toggle('doldu', deger.son > 0.6);
    }
 
    let bekliyor = false;
@@ -108,11 +92,8 @@
       bekliyor = true;
       requestAnimationFrame(() => { guncelle(); bekliyor = false; });
    }, { passive: true });
-   window.addEventListener('resize', odakla);
-   // Harfler yerine oturduktan sonra (açılış animasyonu bitince) yeniden ölç
-   yazi.addEventListener('animationend', odakla);
-   document.fonts.ready.then(odakla);
-   odakla();
+   window.addEventListener('resize', guncelle);
+   guncelle();
 })();
 /* ---------- 2. Özel imleç ---------- */
 (function imlec() {
