@@ -3032,7 +3032,8 @@ body.imlec-basili .imlec {
 /* ---------- Fotoğraf: dalga ile açılır ---------- */
 .damla-gorsel {
 	clip-path: circle(150vmax at var(--darbe-x) var(--darbe-y));
-	transform: scale(calc(1 + var(--cik, 0) * 0.08));
+	/* Fotoğraf aynalanır: altın sağda akar, başlık soldaki siyahta kalır */
+	transform: scale(calc(1 + var(--cik, 0) * 0.08)) scaleX(-1);
 	animation: dalga-ac 2s 1.5s cubic-bezier(.65, 0, .25, 1) both;
 }
 
@@ -3040,7 +3041,7 @@ body.imlec-basili .imlec {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	object-position: 50% 45%;
+	object-position: 30% 50%;
 	animation: yavas-yaklas 8s 1.5s cubic-bezier(.2, .6, .2, 1) both;
 }
 
