@@ -5208,6 +5208,106 @@ body.imlec-basili .imlec {
 	.sepet-bildirim { left: 1rem; right: 1rem; bottom: 1rem; }
 }
 
+/* =========================================================
+   14. LOGO: MONOGRAM İMZA
+   Altın bir mühür (F monogramı, dönen noktalı halka, tepede
+   elmas) ve aralıklı FERHAT yazısı. Sayfa açılınca halka
+   çizilir; üzerine gelince mühür döner ve harf parlar.
+   ========================================================= */
+.logo.logo-imza {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.9rem;
+	color: inherit;
+}
+
+.logo-monogram {
+	flex: none;
+	width: 46px;
+	height: 46px;
+	overflow: visible;
+	transition: transform 0.9s cubic-bezier(.2, .8, .2, 1);
+}
+
+.mono-dis {
+	fill: none;
+	stroke: var(--color-gold);
+	stroke-width: 0.9;
+	stroke-dasharray: 139;
+	animation: mono-ciz 1.8s 0.2s cubic-bezier(.6, 0, .2, 1) backwards;
+}
+
+.mono-ic {
+	fill: none;
+	stroke: var(--color-gold);
+	stroke-width: 0.9;
+	stroke-dasharray: 0.1 2.6;
+	stroke-linecap: round;
+	opacity: 0.8;
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: mono-don 40s linear infinite;
+}
+
+.mono-elmas { fill: var(--color-gold); }
+
+.mono-harf {
+	font-family: 'Pinyon Script', cursive;
+	font-size: 25px;
+	fill: var(--color-gold);
+	animation: mono-harf 1.2s 0.9s ease backwards;
+	transition: filter 0.5s;
+}
+
+@keyframes mono-ciz { from { stroke-dashoffset: 139; } }
+@keyframes mono-don { to { transform: rotate(360deg); } }
+@keyframes mono-harf { from { opacity: 0; transform: translateY(3px); } }
+
+.logo-imza:hover .logo-monogram { transform: rotate(-12deg) scale(1.06); }
+.logo-imza:hover .mono-harf { filter: drop-shadow(0 0 4px rgba(246, 226, 174, 0.9)); }
+.logo-imza:hover .mono-ic { animation-duration: 6s; }
+
+.logo-yazi { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+
+.logo.logo-imza .logo-ad {
+	margin-right: -0.42em; /* son harfin aralığını dengeler */
+	font-family: var(--font-display);
+	font-size: 1.5rem;
+	font-weight: 500;
+	letter-spacing: 0.42em;
+	text-transform: uppercase;
+	color: inherit;
+}
+
+.logo.logo-imza .logo-alt {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	margin-top: 0.45rem;
+	font-family: var(--font-body);
+	font-size: 0.55rem;
+	font-weight: 500;
+	letter-spacing: 0.5em;
+	text-transform: uppercase;
+	color: var(--color-gold);
+}
+
+/* Kozmetik yazısının iki yanında ince altın çizgiler */
+.logo-alt::before,
+.logo-alt::after {
+	content: "";
+	width: 16px;
+	height: 1px;
+	background: currentColor;
+	opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+	.logo.logo-imza { gap: 0.65rem; }
+	.logo-monogram { width: 38px; height: 38px; }
+	.logo.logo-imza .logo-ad { font-size: 1.15rem; }
+	.logo.logo-imza .logo-alt { font-size: 0.48rem; letter-spacing: 0.42em; }
+}
 /* Hareket azaltma tercihi olanlara saygı */
 @media (prefers-reduced-motion: reduce) {
 	.org-esans, .org-formul, .org-damla.dus, .org-raf.sirada .org-raf-baslik::after { animation: none; }
