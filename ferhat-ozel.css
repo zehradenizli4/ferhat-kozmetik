@@ -4181,6 +4181,9 @@ body.imlec-basili .imlec {
 	width: var(--kw);
 	height: calc(var(--kw) * 0.84);
 	margin-left: calc(var(--kw) / -2);
+	/* Kartlar yükselirken kutu biraz aşağı iner ve küçülür */
+	transform-origin: bottom center;
+	transform: translateY(calc(var(--baslik) * 5vh)) scale(calc(1 - var(--baslik) * 0.22));
 }
 
 .kutu-golge {
@@ -4228,7 +4231,7 @@ body.imlec-basili .imlec {
 	background:
 		repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.0) 0 14px, rgba(120, 90, 50, 0.10) 14px 16px),
 		linear-gradient(#F2E6D0, #D9C7A6);
-	opacity: calc(var(--kapak) * 0.96 - var(--baslik) * 0.75);
+	opacity: calc(var(--kapak) * 0.96 - var(--baslik) * 1.2);
 }
 
 .kutu-kagit.sol {
@@ -4394,10 +4397,11 @@ body.imlec-basili .imlec {
 }
 
 /* --- Kutudan yükselen kartlar (konumu JS verir) --- */
-.kutu-kartlar { position: absolute; inset: 0; }
+/* Kartlar kutunun ve ipek kâğıdın her zaman önünde */
+.kutu-kartlar { position: absolute; inset: 0; z-index: 5; }
 
 .ayricalik-kart {
-	--kg: clamp(190px, 16.5vw, 245px);
+	--kg: clamp(210px, 19vw, 285px);
 	position: absolute;
 	left: 50%;
 	top: 0;
@@ -4433,15 +4437,15 @@ body.imlec-basili .imlec {
 	margin: 0.15rem 0 0.45rem;
 	font-family: var(--font-display);
 	font-weight: 400;
-	font-size: 1.35rem;
+	font-size: 1.65rem;
 	color: #F3ECE0;
 }
 
 .ayricalik-kart p {
 	padding: 0 0.4rem;
 	font-family: var(--font-body);
-	font-size: 0.78rem;
-	line-height: 1.65;
+	font-size: 0.95rem;
+	line-height: 1.6;
 	color: rgba(243, 236, 224, 0.68);
 }
 
@@ -4451,7 +4455,7 @@ body.imlec-basili .imlec {
 	padding-bottom: 2px;
 	border-bottom: 1px solid #D8BC8A;
 	font-family: var(--font-body);
-	font-size: 0.58rem;
+	font-size: 0.68rem;
 	letter-spacing: 0.26em;
 	text-transform: uppercase;
 	color: #D8BC8A;
@@ -4465,7 +4469,7 @@ body.imlec-basili .imlec {
 	.kutu-adim b { font-size: 2.6rem; }
 	.kutu { bottom: 6vh; }
 	.ayricalik-kart { --kg: min(43vw, 175px); padding: 0.45rem 0.45rem 0.8rem; }
-	.ayricalik-kart h3 { font-size: 1rem; }
+	.ayricalik-kart h3 { font-size: 1.15rem; }
 	.ayricalik-kart p { display: none; }
 	.ayricalik-no { margin-top: 0.4rem; font-size: 0.8rem; }
 }
