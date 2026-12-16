@@ -25,7 +25,7 @@ https://templatemo.com/tm-611-maison-doree
 
 -->
 </head>
-<body>
+<body class="koyu-hero">
     <!-- Özel altın imleç -->
     <div class="imlec" id="imlec" aria-hidden="true"></div>
     <div class="imlec-nokta" id="imlecNokta" aria-hidden="true"></div>
@@ -76,12 +76,31 @@ https://templatemo.com/tm-611-maison-doree
         </div>
     </nav>
 
-    <!-- Ayna: gerçek portre üzerinde tüm makyaj ürünlerini deneme -->
-    <section class="ayna sayfa-ilk" id="ayna">
-        <div class="container ayna-ic">
-            <div class="ayna-sol">
-                <div class="ayna-cerceve">
-                    <div class="ayna-cam">
+    <!-- Ayna: kulis aynası. Ampullü aynada model, altta ürün tezgâhı -->
+    <section class="kulis sayfa-ilk" id="ayna">
+        <div class="kulis-sahne">
+            <!-- Sol: kategori ve ten tonu seçimi -->
+            <aside class="kulis-sol">
+                <p class="ruya-etiket" lang="fr">Le Miroir · Votre Loge Privée</p>
+                <h1 class="kulis-baslik">Aynada <em>Dene</em></h1>
+
+                <div class="kulis-sekmeler ayna-sekmeler" role="tablist" aria-label="Ürün kategorisi">
+                    <button class="filtre-dugme aktif" data-kat="dudak" type="button">Dudak</button>
+                    <button class="filtre-dugme" data-kat="goz" type="button">Göz</button>
+                    <button class="filtre-dugme" data-kat="ten" type="button">Ten</button>
+                </div>
+
+                <div class="ten-secimi">
+                    <p class="kulis-etiket">Ten tonunuz</p>
+                    <div class="ten-modeller" id="aynaModeller" role="radiogroup" aria-label="Ten tonu"></div>
+                    <p class="ten-not" id="aynaTenNot"></p>
+                </div>
+            </aside>
+
+            <!-- Orta: ampullü kulis aynası -->
+            <div class="kulis-ayna">
+                <div class="kulis-cerceve" id="kulisCerceve">
+                    <div class="ayna-cam kulis-cam">
                         <canvas id="aynaTuval" aria-label="Seçilen ürünlerin uygulandığı portre"></canvas>
                         <div class="ayna-durum" id="aynaDurum">
                             <span class="ayna-yukleniyor"></span>
@@ -90,45 +109,42 @@ https://templatemo.com/tm-611-maison-doree
                         <button class="ayna-karsilastir" id="aynaKarsilastir" type="button">Basılı tut: önce</button>
                     </div>
                 </div>
-
-                <!-- Yüzde şu an uygulanmış ürünler -->
-                <div class="uygulananlar" id="aynaUygulananlar" aria-live="polite"></div>
             </div>
 
-            <div class="ayna-panel">
-                <p class="ruya-etiket" lang="fr">Le Miroir</p>
-                <h1 class="koleksiyon-h2">Aynada <em>Dene</em></h1>
-                <p class="ayna-aciklama">
-                    Koleksiyondaki tüm dudak, göz ve ten ürünleri burada.
-                    Bir ürün seçin, tonunu belirleyin; yapay zekâ yüzü tanır
-                    ve ürünü doğru bölgeye uygular. Birden fazla ürünü
-                    birlikte deneyebilirsiniz.
-                </p>
-
-                <div class="ayna-sekmeler" role="tablist">
-                    <button class="filtre-dugme aktif" data-kat="dudak" type="button">Dudak</button>
-                    <button class="filtre-dugme" data-kat="goz" type="button">Göz</button>
-                    <button class="filtre-dugme" data-kat="ten" type="button">Ten</button>
-                </div>
-
-                <div class="ayna-urunler" id="aynaUrunler" role="listbox" aria-label="Denenebilecek ürünler"></div>
-
-                <div class="ayna-secim">
-                    <p class="ayna-secili" id="aynaSecili" lang="fr">Bir ürün seçin</p>
-                    <p class="ayna-secili-tur" id="aynaSeciliTur"></p>
-                    <div class="ayna-tonlar" id="aynaTonlar"></div>
-                </div>
+            <!-- Sağ: seçili ürün, tonlar ve "Votre Look" -->
+            <aside class="kulis-sag">
+                <p class="kulis-etiket" id="aynaSeciliNo">Seçili ürün</p>
+                <p class="ayna-secili" id="aynaSecili" lang="fr">Bir ürün seçin</p>
+                <p class="ayna-secili-tur" id="aynaSeciliTur">Tezgâhtan bir ürüne dokunun</p>
+                <div class="ayna-tonlar" id="aynaTonlar"></div>
+                <p class="ton-oneri" id="aynaTonOneri"></p>
 
                 <label class="ayna-yogunluk">
                     <span>Yoğunluk</span>
                     <input type="range" id="aynaYogunluk" min="10" max="100" value="65">
                 </label>
 
+                <div class="votre-look">
+                    <p class="votre-look-baslik">Votre Look</p>
+                    <div class="uygulananlar" id="aynaUygulananlar" aria-live="polite"></div>
+                    <div class="look-toplam">
+                        <span>Toplam</span>
+                        <b id="aynaToplam">0 ₺</b>
+                    </div>
+                </div>
+
                 <div class="ayna-butonlar">
                     <button class="btn-cam" id="aynaKamera" type="button">Kameramla Dene</button>
-                    <button class="link-kesfet" id="aynaTemizle" type="button">Tümünü Temizle</button>
+                    <button class="link-kesfet" id="aynaTemizle" type="button">Temizle</button>
                 </div>
-            </div>
+            </aside>
+        </div>
+
+        <!-- Alt: ürünlerin dizildiği tezgâh -->
+        <div class="kulis-tezgah">
+            <button class="tezgah-ok sol" type="button" data-yon="-1" aria-label="Önceki ürünler">←</button>
+            <div class="tezgah-raf ayna-urunler" id="aynaUrunler" role="listbox" aria-label="Denenebilecek ürünler"></div>
+            <button class="tezgah-ok sag" type="button" data-yon="1" aria-label="Sonraki ürünler">→</button>
         </div>
     </section>
 
@@ -205,6 +221,6 @@ https://templatemo.com/tm-611-maison-doree
     <script src="templatemo-maison-doree.js"></script>
     <script src="ferhat-tema.js"></script>
     <script src="ferhat-efektler.js"></script>
-    <script type="module" src="ferhat-ayna.js"></script>
+    <script src="ferhat-ayna.js"></script>
 </body>
 </html>

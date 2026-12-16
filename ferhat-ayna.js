@@ -1,23 +1,44 @@
 /* =========================================================
-   FERHAT KOZMETİK — AYNA (SANAL DENEME)
+   FERHAT KOZMETİK — AYNA (KULİS AYNASI)
+
+   Ampullü bir kulis aynası. İçinde dört farklı ten tonundan
+   bir model durur; ziyaretçi kendi tenine en yakın modeli seçer.
+   Ürünler alttaki tezgâhta dizilidir.
 
    Google'ın MediaPipe Face Landmarker modeli yüzde 478 nokta
    bulur. Bu noktalardan dudak, göz kapağı, kirpik çizgisi,
    yanaklar ve yüz ovali gibi bölgeleri çizip seçilen rengi
    portrenin üstüne karıştırarak boyuyoruz.
 
-   Ürünler urunler.js'teki listeden gelir: dudak, göz ve ten
-   kategorisindeki her ürün burada denenebilir. Ürünün tipine
-   göre ("Maskara", "Allık" ...) hangi bölgeye uygulanacağı
-   etkiTuru() ile belirlenir. Her bölgede aynı anda bir ürün
-   durur; böylece ruj + far + allık birlikte denenebilir.
+   Ürünler urunler.js'teki listeden gelir. Ürünün tipine göre
+   ("Maskara", "Allık" ...) hangi bölgeye uygulanacağını
+   etkiTuru() belirler. Her bölgede aynı anda bir ürün durur;
+   böylece ruj, far ve allık birlikte denenebilir.
+
+   Not: Bu dosya bilerek "module" değil, klasik betik. Sayfa
+   doğrudan dosyadan (file://) açıldığında tarayıcılar modül
+   betiklerini engeller. MediaPipe ise CDN'den import() ile
+   sonradan yüklenir; bu her iki durumda da çalışır.
    ========================================================= */
 
-import { FaceLandmarker, FilesetResolver }
-   from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
+(function () {
 
-// Platin sarışın, kameraya bakan model; facearea kırpması yüzü ortalar
-const PORTRE = 'https://images.unsplash.com/photo-1589442507114-995c7dde3434?w=900&h=1200&fit=crop&crop=faces&q=85';
+const MEDIAPIPE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+
+/* Ten tonuna göre modeller. "ten" rengi, fondöten ve pudrada
+   bu tene en yakın tonu önermek için kullanılır. */
+const MODELLER = [
+   { ad: 'Açık',   ten: '#EBC9B0', foto: '1674932668403-33398b81c92f',
+     not: 'Pembe alt tonlu açık ten: gül ve şeftali tonları yüzü aydınlatır.' },
+   { ad: 'Buğday', ten: '#DDB596', foto: '1589525231707-f2de2428f59c',
+     not: 'Buğday ten: mercan, nude ve altın ışıltı en çok yakışanlar.' },
+   { ad: 'Esmer',  ten: '#A9775A', foto: '1520529277867-dbf8c5e0b340',
+     not: 'Sıcak esmer ten: bronz, kiremit ve bordo tonları derinlik katar.' },
+   { ad: 'Koyu',   ten: '#6B4532', foto: '1613876215075-276fd62c89a4',
+     not: 'Koyu ten: yoğun pigmentli bordo, erik ve altın tonlar parlar.' }
+];
+const portreAdresi = m =>
+   `https://images.unsplash.com/photo-${m.foto}?w=960&h=1200&fit=crop&crop=faces&q=85`;
 
 /* Yüz haritasındaki nokta numaraları */
 const N = {
@@ -68,9 +89,14 @@ async function baslat() {
    const durumYazi = durum.querySelector('p');
    const urunKutu = document.getElementById('aynaUrunler');
    const tonKutu = document.getElementById('aynaTonlar');
+   const tonOneri = document.getElementById('aynaTonOneri');
+   const seciliNo = document.getElementById('aynaSeciliNo');
    const seciliAd = document.getElementById('aynaSecili');
    const seciliTur = document.getElementById('aynaSeciliTur');
    const uygulananKutu = document.getElementById('aynaUygulananlar');
+   const toplamYazi = document.getElementById('aynaToplam');
+   const modelKutu = document.getElementById('aynaModeller');
+   const tenNot = document.getElementById('aynaTenNot');
    const yogunluk = document.getElementById('aynaYogunluk');
    const kameraDugme = document.getElementById('aynaKamera');
    const karsilastir = document.getElementById('aynaKarsilastir');
@@ -79,22 +105,107 @@ async function baslat() {
 
    const uygulanan = {};      // bölge -> { urun, renk }
    let seciliUrun = null;
+   let aktifKat = 'dudak';
+   let model = MODELLER[0];
+   let portre = null;
+   let yuzBulucu = null;
    let noktalar = null;
    let kaynak = null;
    let kameraAcik = false;
    let onceGoster = false;
    let akis = null;
 
-   /* --- Ürün listesi --- */
+   ampulleriYak();
+
+   /* --- Kulis ampulleri: aynanın üç kenarına dizilir, sırayla yanar --- */
+   function ampulleriYak() {
+      const cerceve = document.getElementById('kulisCerceve');
+      const yerler = [];
+      for (let i = 0; i < 6; i++) yerler.push([0, 6 + i * 17.6]);        // sol kenar
+      for (let i = 0; i < 5; i++) yerler.push([18 + i * 16, 0]);          // üst kenar
+      for (let i = 0; i < 6; i++) yerler.push([100, 6 + i * 17.6]);      // sağ kenar
+      yerler.forEach(([x, y], n) => {
+         const ampul = document.createElement('i');
+         ampul.className = 'kulis-ampul';
+         ampul.style.setProperty('--x', x / 100);
+         ampul.style.setProperty('--y', y / 100);
+         ampul.style.animationDelay = (0.15 + n * 0.07) + 's';
+         cerceve.appendChild(ampul);
+      });
+   }
+
+   /* --- Ten tonu / model seçimi --- */
+   modelKutu.innerHTML = MODELLER.map((m, i) => `
+      <button type="button" class="ten-model${i === 0 ? ' secili' : ''}" role="radio"
+              aria-checked="${i === 0}" data-i="${i}" style="--ten:${m.ten}">
+         <img src="https://images.unsplash.com/photo-${m.foto}?w=120&h=120&fit=crop&crop=faces&q=70" alt="">
+         <span>${m.ad}</span>
+      </button>`).join('');
+   tenNot.textContent = model.not;
+
+   modelKutu.addEventListener('click', async olay => {
+      const dugme = olay.target.closest('.ten-model');
+      if (!dugme || MODELLER[dugme.dataset.i] === model) return;
+      model = MODELLER[dugme.dataset.i];
+      modelKutu.querySelectorAll('.ten-model').forEach(d => {
+         const secili = d === dugme;
+         d.classList.toggle('secili', secili);
+         d.setAttribute('aria-checked', secili);
+      });
+      tenNot.textContent = model.not;
+
+      // Uygulanmış ten ürünleri yeni modelin tenine uyan tona geçer
+      SIRA.forEach(b => {
+         const u = uygulanan[b];
+         if (u && b === 'fondoten') u.renk = enYakinTon(u.urun);
+      });
+      if (seciliUrun) urunSec(seciliUrun, false);
+      guncelle();
+
+      if (kameraAcik) await kamerayiKapat(false);
+      await modeliYukle();
+   });
+
+   async function modeliYukle() {
+      durum.classList.remove('gizli');
+      durumYazi.textContent = 'Model hazırlanıyor…';
+      const istenenModel = model;
+      const resim = await resimYukle(portreAdresi(model));
+      if (istenenModel !== model) return;   // bu arada başka model seçildi
+      portre = resim;
+      kaynak = portre;
+      tuval.width = portre.naturalWidth;
+      tuval.height = portre.naturalHeight;
+      noktalar = yuzBulucu ? (yuzBulucu.detect(portre).faceLandmarks[0] || null) : null;
+      if (yuzBulucu) durum.classList.add('gizli');
+      ciz();
+   }
+
+   /* Fondöten/pudrada modelin tenine en yakın ton */
+   function enYakinTon(urun) {
+      const ten = hexRgb(model.ten);
+      let enIyi = urun.tonlar[0], enAz = Infinity;
+      urun.tonlar.forEach(t => {
+         const r = hexRgb(t);
+         const fark = Math.hypot(r[0] - ten[0], r[1] - ten[1], r[2] - ten[2]);
+         if (fark < enAz) { enAz = fark; enIyi = t; }
+      });
+      return enIyi;
+   }
+
+   /* --- Ürün tezgâhı --- */
    function listele(kat) {
+      aktifKat = kat;
       document.querySelectorAll('.ayna-sekmeler .filtre-dugme')
          .forEach(s => s.classList.toggle('aktif', s.dataset.kat === kat));
-      urunKutu.innerHTML = denenebilir.filter(u => u.kat === kat).map(u => `
-         <button type="button" class="ayna-urun${seciliUrun === u ? ' secili' : ''}" role="option" data-ad="${u.ad}">
-            <img src="https://images.unsplash.com/photo-${u.foto}?w=140&h=140&q=70&auto=format&fit=crop" alt="" loading="lazy">
-            <span><b lang="fr">${u.ad}</b><small>${u.tur}</small></span>
+      urunKutu.innerHTML = denenebilir.filter(u => u.kat === kat).map((u, i) => `
+         <button type="button" class="ayna-urun tezgah-urun${seciliUrun === u ? ' secili' : ''}" role="option" data-ad="${u.ad}" style="--sira:${i}">
+            <span class="tezgah-foto"><img src="https://images.unsplash.com/photo-${u.foto}?w=220&h=220&q=70&auto=format&fit=crop" alt="" loading="lazy"></span>
+            <b lang="fr">${u.ad}</b>
+            <small>${u.tur}</small>
             <i class="ayna-urun-ton" style="--ton:${u.tonlar[0]}"></i>
          </button>`).join('');
+      urunKutu.scrollLeft = 0;
    }
 
    urunKutu.addEventListener('click', olay => {
@@ -103,21 +214,30 @@ async function baslat() {
       urunSec(denenebilir.find(u => u.ad === dugme.dataset.ad));
    });
 
+   document.querySelectorAll('.tezgah-ok').forEach(ok => ok.addEventListener('click', () => {
+      urunKutu.scrollBy({ left: ok.dataset.yon * urunKutu.clientWidth * 0.8, behavior: 'smooth' });
+   }));
+
    function urunSec(urun, otomatikUygula = true) {
       seciliUrun = urun;
       urunKutu.querySelectorAll('.ayna-urun')
          .forEach(d => d.classList.toggle('secili', d.dataset.ad === urun.ad));
+      const sira = denenebilir.filter(u => u.kat === urun.kat).indexOf(urun) + 1;
+      seciliNo.textContent = `Seçili · N° ${String(sira).padStart(2, '0')}`;
       seciliAd.textContent = urun.ad;
-      seciliTur.textContent = `${urun.tur} · ${BOLGE_ADI[etkiTuru(urun)]} · ${urun.fiyat.toLocaleString('tr-TR')} ₺`;
+      seciliTur.textContent = `${urun.tur} · ${urun.fiyat.toLocaleString('tr-TR')} ₺`;
 
       const bolge = etkiTuru(urun);
+      const tenUrunu = bolge === 'fondoten' && urun.tonlar.length > 1;
+      const onerilen = tenUrunu ? enYakinTon(urun) : null;
       const aktifRenk = uygulanan[bolge] && uygulanan[bolge].urun === urun ? uygulanan[bolge].renk : null;
       tonKutu.innerHTML = urun.tonlar.map((t, i) =>
-         `<button type="button" class="ton-sec${t === aktifRenk ? ' secili' : ''}" style="--ton:${t}" data-renk="${t}" aria-label="Ton ${i + 1}"></button>`
+         `<button type="button" class="ton-sec${t === aktifRenk ? ' secili' : ''}${t === onerilen ? ' onerilen' : ''}" style="--ton:${t}" data-renk="${t}" aria-label="Ton ${i + 1}${t === onerilen ? ', teninize önerilen' : ''}"></button>`
       ).join('');
+      tonOneri.textContent = tenUrunu ? `◆ İşaretli ton ${model.ad.toLowerCase()} tene göre seçildi` : '';
 
-      // Ürüne tıklanınca ilk tonu hemen uygula
-      if (otomatikUygula && !aktifRenk) tonUygula(urun.tonlar[0]);
+      // Ürüne tıklanınca ilk tonu (ten ürününde tene uyan tonu) hemen uygula
+      if (otomatikUygula && !aktifRenk) tonUygula(onerilen || urun.tonlar[0]);
    }
 
    tonKutu.addEventListener('click', olay => {
@@ -140,7 +260,7 @@ async function baslat() {
       guncelle();
    }
 
-   /* --- Uygulanan ürün çipleri --- */
+   /* --- "Votre Look": uygulanan ürünler ve toplam --- */
    function guncelle() {
       const bolgeler = SIRA.filter(b => uygulanan[b]);
       uygulananKutu.innerHTML = bolgeler.length
@@ -148,9 +268,12 @@ async function baslat() {
             <span class="uygulanan">
                <i style="--ton:${uygulanan[b].renk}"></i>
                <small>${BOLGE_ADI[b]}</small> <b lang="fr">${uygulanan[b].urun.ad}</b>
+               <em>${uygulanan[b].urun.fiyat.toLocaleString('tr-TR')} ₺</em>
                <button type="button" data-bolge="${b}" aria-label="${uygulanan[b].urun.ad} kaldır">×</button>
             </span>`).join('')
          : '<span class="uygulanan-bos">Henüz ürün uygulanmadı</span>';
+      const toplam = bolgeler.reduce((t, b) => t + uygulanan[b].urun.fiyat, 0);
+      toplamYazi.textContent = toplam.toLocaleString('tr-TR') + ' ₺';
       ciz();
    }
 
@@ -184,18 +307,17 @@ async function baslat() {
    guncelle();
 
    /* --- Portreyi yükle --- */
-   const portre = await resimYukle(PORTRE);
-   kaynak = portre;
-   tuval.width = portre.naturalWidth;
-   tuval.height = portre.naturalHeight;
-   ciz();
+   try {
+      await modeliYukle();
+   } catch (hata) {
+      durumYazi.textContent = 'Portre yüklenemedi';
+      return;
+   }
 
    /* --- Yüz tanıma modelini yükle --- */
-   let yuzBulucu;
    try {
-      const dosyalar = await FilesetResolver.forVisionTasks(
-         'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
-      );
+      const { FaceLandmarker, FilesetResolver } = await import(`${MEDIAPIPE}/vision_bundle.mjs`);
+      const dosyalar = await FilesetResolver.forVisionTasks(`${MEDIAPIPE}/wasm`);
       yuzBulucu = await FaceLandmarker.createFromOptions(dosyalar, {
          baseOptions: {
             modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'
@@ -210,13 +332,15 @@ async function baslat() {
    } catch (hata) {
       console.warn('Ayna: yüz tanıma yüklenemedi', hata);
       durumYazi.textContent = 'Ayna şu an kullanılamıyor';
-      durum.querySelector('.ayna-yukleniyor').remove();
+      const donen = durum.querySelector('.ayna-yukleniyor');
+      if (donen) donen.remove();
       return;
    }
 
    /* --- Kamera ile deneme --- */
    kameraDugme.addEventListener('click', async () => {
       if (kameraAcik) { kamerayiKapat(); return; }
+      if (!yuzBulucu) return;   // yüz tanıma henüz hazır değil
       try {
          akis = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
       } catch (hata) {
@@ -471,3 +595,5 @@ function resimYukle(adres) {
       resim.src = adres;
    });
 }
+
+})();

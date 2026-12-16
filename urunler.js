@@ -83,14 +83,14 @@ const URUNLER = [
 
    /* ---------- TEN ---------- */
    { kat: 'ten', ad: 'Poudre Libre',    tur: 'Gevşek Pudra',          tonlar: ['#E8D2B8', '#D9BC9C'],            fiyat: 3200, rozet: '',         foto: '1515688594390-b649af70d282' },
-   { kat: 'ten', ad: 'Teint Soie',      tur: 'Likit Fondöten',        tonlar: ['#E8C8A8', '#D4AE8A', '#B88E6A'], fiyat: 4400, rozet: 'Yeni',     foto: '1627885793933-584e53987c14' },
+   { kat: 'ten', ad: 'Teint Soie',      tur: 'Likit Fondöten',        tonlar: ['#F0D4BC', '#E8C8A8', '#D4AE8A', '#B88E6A', '#8E6446', '#6B4630'], fiyat: 4400, rozet: 'Yeni',     foto: '1627885793933-584e53987c14' },
    { kat: 'ten', ad: 'Poudre Rosée',    tur: 'Pudra',                 tonlar: ['#E8B8A8', '#D9A090'],            fiyat: 2900, rozet: '',         foto: '1701271482230-5ecaec3cd3e1' },
    { kat: 'ten', ad: 'Éclat Pêche',     tur: 'Işıltılı Pudra',        tonlar: ['#F0C0A0', '#E0A888'],            fiyat: 2900, rozet: '',         foto: '1531646317777-0619c7c5d1d3' },
-   { kat: 'ten', ad: 'Fond Lumière',    tur: 'Aydınlatıcı Fondöten',  tonlar: ['#E0BC98', '#C9A07A'],            fiyat: 4600, rozet: '',         foto: '1654973433534-1238e06f6b38' },
+   { kat: 'ten', ad: 'Fond Lumière',    tur: 'Aydınlatıcı Fondöten',  tonlar: ['#E0BC98', '#C9A07A', '#9A6E4E', '#6E4A32'],            fiyat: 4600, rozet: '',         foto: '1654973433534-1238e06f6b38' },
    { kat: 'ten', ad: 'Palette Contour', tur: "6'lı Kontür Paleti",    tonlar: ['#E8D0B0', '#C9A07A', '#8A6A4A'], fiyat: 3800, rozet: '',         foto: '1583241800804-8eea95214a87' },
    { kat: 'ten', ad: 'Bronze Soleil',   tur: 'Bronzlaştırıcı',        tonlar: ['#B88A5A', '#9A6A40'],            fiyat: 3100, rozet: '',         foto: '1617422275559-0db290a4ac79' },
    { kat: 'ten', ad: 'Prisme Visage',   tur: "4'lü Allık Paleti",     tonlar: ['#F0A080', '#E08A70', '#C97060'], fiyat: 3900, rozet: '',         foto: '1590156424570-698d124ec7dd' },
-   { kat: 'ten', ad: 'Poudre Compacte', tur: 'Sıkıştırılmış Pudra',   tonlar: ['#D9BC9C', '#C9A888'],            fiyat: 3300, rozet: '',         foto: '1737016765829-5f8e43b2cbe3' },
+   { kat: 'ten', ad: 'Poudre Compacte', tur: 'Sıkıştırılmış Pudra',   tonlar: ['#D9BC9C', '#C9A888', '#A88060', '#7A5238'],            fiyat: 3300, rozet: '',         foto: '1737016765829-5f8e43b2cbe3' },
    { kat: 'ten', ad: 'Blush Corail',    tur: 'Allık',                 tonlar: ['#E8806A', '#D86F5A'],            fiyat: 2700, rozet: '',         foto: '1590156351935-500f39544b27' },
    { kat: 'ten', ad: "Écrin d'Or",      tur: 'Kompakt Pudra',         tonlar: ['#E0C8A8', '#C9AE8A'],            fiyat: 3600, rozet: 'Numaralı', foto: '1737014976491-9d4f2cc243ff' },
    { kat: 'ten', ad: 'Voile Satin',     tur: 'Kompakt Pudra',         tonlar: ['#E8D0B8', '#D4B898'],            fiyat: 3400, rozet: '',         foto: '1737015601064-9fa5d860ccb8' },
@@ -99,7 +99,7 @@ const URUNLER = [
    { kat: 'ten', ad: 'Glow Rosé',       tur: 'Krem Allık',            tonlar: ['#E8A0A0', '#D88A8A'],            fiyat: 2600, rozet: 'Yeni',     foto: '1503236823255-94609f598e71' },
    { kat: 'ten', ad: 'Palette Joues',   tur: "5'li Allık Paleti",     tonlar: ['#E890A0', '#D07080', '#F0A890'], fiyat: 3800, rozet: '',         foto: '1602558618194-3037081afe0d' },
    { kat: 'ten', ad: 'Blush Velours',   tur: 'Toz Allık',             tonlar: ['#B87078', '#A05A62'],            fiyat: 2700, rozet: '',         foto: '1632322781997-8fb327c7ac9b' },
-   { kat: 'ten', ad: 'Teint Nu',        tur: 'Ten Eşitleyici',        tonlar: ['#E8C8A8', '#D4AE8A'],            fiyat: 3900, rozet: '',         foto: '1716287384717-972e03bf4179' },
+   { kat: 'ten', ad: 'Teint Nu',        tur: 'Ten Eşitleyici',        tonlar: ['#E8C8A8', '#D4AE8A', '#A07450', '#6B4630'],            fiyat: 3900, rozet: '',         foto: '1716287384717-972e03bf4179' },
    { kat: 'ten', ad: 'Mosaïque',        tur: 'Aydınlatıcı Mozaik',    tonlar: ['#E8B8A0', '#C99080', '#F0D0B8'], fiyat: 3500, rozet: '',         foto: '1606876430311-6b09172238b9' }
 ];
 
