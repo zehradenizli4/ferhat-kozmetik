@@ -351,41 +351,61 @@
 })();
 
 /* ---------------------------------------------------------
-   HİKÂYE: BİR PARFÜMÜN YOLCULUĞU
-   Bölümün ne kadarının kaydırıldığına (0–1) bakarak aktif
-   sahneyi seçer, köşedeki şişeyi doldurur ve gün sayacını
-   ilerletir.
+   HİKÂYE: KİMYAGERİN DEFTERİ
+   Kaydırma 8 parçaya bölünür: çift parçalarda bir yaprak
+   çevrilir, tek parçalarda (mobilde) kamera sol sayfadan
+   sağ sayfaya kayar. Görünen sayfalara .gorunur verilir,
+   yazılar mürekkep gibi belirir.
    --------------------------------------------------------- */
-(function yolculuk() {
-   const bolum = document.querySelector('.yolculuk');
+(function kimyagerDefteri() {
+   const bolum = document.querySelector('.defter');
    if (!bolum) return;
 
-   const gorseller = bolum.querySelectorAll('.yolculuk-gorseller img');
-   const sahneler = bolum.querySelectorAll('.sahne');
-   const adimlar = bolum.querySelectorAll('.yolculuk-adimlar li');
-   const sise = bolum.querySelector('.yolculuk-sise');
-   const gun = document.getElementById('yolculukGun');
-   const TOPLAM_GUN = 412;
-   let aktif = -1;
+   const kitap = document.getElementById('kitap');
+   const yapraklar = [...kitap.querySelectorAll('.yaprak:not(.son)')];
+   const sonYaprak = kitap.querySelector('.yaprak.son');
+   const adimlar = bolum.querySelectorAll('.defter-adim li');
+   const mobil = window.matchMedia('(max-width: 760px)');
+   const PARCA = 8;
+   const yumusat = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+   const sinir = x => Math.min(1, Math.max(0, x));
+
+   // Her sayfadaki yazılara sıra numarası ver (sırayla belirsinler)
+   kitap.querySelectorAll('.yuz').forEach(yuz =>
+      yuz.querySelectorAll('.yaz').forEach((el, i) => el.style.setProperty('--sira', i)));
+
+   let oncekiDurum = -1;
 
    function guncelle() {
       const kutu = bolum.getBoundingClientRect();
       const yol = kutu.height - window.innerHeight;
-      const oran = Math.min(1, Math.max(0, -kutu.top / yol));
-      const sira = Math.min(sahneler.length - 1, Math.floor(oran * sahneler.length));
+      const oran = sinir(-kutu.top / yol);
+      const parca = oran * (PARCA + 0.6);
 
-      sise.style.setProperty('--dolum', oran.toFixed(3));
-      gun.textContent = Math.round(oran * TOPLAM_GUN);
-
-      if (sira === aktif) return;
-      aktif = sira;
-      bolum.dataset.sahne = sira;
-      [gorseller, sahneler].forEach(liste =>
-         liste.forEach((el, i) => el.classList.toggle('aktif', i === sira)));
-      adimlar.forEach((li, i) => {
-         li.classList.toggle('aktif', i === sira);
-         li.classList.toggle('gecti', i < sira);
+      let kay = -0.5;
+      let durum = 0;
+      yapraklar.forEach((yaprak, i) => {
+         const p = yumusat(sinir(parca - 2 * i));
+         const q = yumusat(sinir(parca - 2 * i - 1));
+         yaprak.style.setProperty('--p', p.toFixed(4));
+         yaprak.style.setProperty('--golge', Math.sin(p * Math.PI).toFixed(3));
+         // Çevrilmemiş yapraklarda öndeki üstte, çevrilmişlerde sondaki üstte
+         yaprak.style.zIndex = p > 0 && p < 1 ? 50 : p >= 0.5 ? 10 + i : 10 + yapraklar.length - i;
+         if (p >= 0.5) durum = i + 1;
+         kay += mobil.matches ? p - q : i === 0 ? p * 0.5 : 0;
       });
+      if (mobil.matches) kay = Math.min(0.5, Math.max(-0.5, kay));
+      kitap.style.setProperty('--kay', kay.toFixed(4));
+      kitap.style.setProperty('--acik', yumusat(sinir(parca)).toFixed(3));
+
+      if (durum === oncekiDurum) return;
+      oncekiDurum = durum;
+
+      // Açık olan iki sayfa: önceki yaprağın arkası + sıradaki yaprağın önü
+      kitap.querySelectorAll('.yuz').forEach(y => y.classList.remove('gorunur'));
+      if (durum > 0) yapraklar[durum - 1].querySelector('.arka').classList.add('gorunur');
+      (yapraklar[durum] || sonYaprak).querySelector('.on').classList.add('gorunur');
+      adimlar.forEach((li, i) => li.classList.toggle('aktif', i === durum));
    }
 
    window.addEventListener('scroll', guncelle, { passive: true });
