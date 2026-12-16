@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ferhat Kozmetik — lüks parfüm ve makyaj, kişiye özel VIP hizmet.">
+    <title>Salon Privé — Ferhat Kozmetik</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="templatemo-maison-style.css">
+    <link rel="stylesheet" href="ferhat-ozel.css">
+    <!-- Kayıtlı temayı sayfa çizilmeden önce uygula (yanıp sönmeyi önler) -->
+    <script>
+        try { document.documentElement.dataset.tema = localStorage.getItem('ferhat-tema') || 'gece'; }
+        catch (e) { document.documentElement.dataset.tema = 'gece'; }
+    </script>
+    <!--
+
+TemplateMo 611 Maison Doree
+
+https://templatemo.com/tm-611-maison-doree
+
+-->
+</head>
+<body class="koyu-hero">
+    <!-- Özel altın imleç -->
+    <div class="imlec" id="imlec" aria-hidden="true"></div>
+    <div class="imlec-nokta" id="imlecNokta" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="site-header" id="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">Ferhat <span>Kozmetik</span></a>
+
+                <nav class="nav-main">
+                    <a href="koleksiyon.html">Koleksiyon</a>
+                    <a href="ayna.html">Ayna</a>
+                    <a href="hikayemiz.html">Hikâyemiz</a>
+                    <a href="atolye.html">Atölye</a>
+                    <a href="ayricaliklar.html">Ayrıcalıklar</a>
+                    <button class="tema-dugmesi" type="button" aria-label="Temayı değiştir">
+                        <span class="tema-gece">Gece</span><i class="tema-ikon"></i><span class="tema-inci">İnci</span>
+                    </button>
+                    <a href="ayna.html" class="nav-cta">Aynada Dene</a>
+                </nav>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobil Menü -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <nav class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose" aria-label="Menüyü kapat">×</button>
+        <ul class="mobile-nav-links">
+            <li><a href="koleksiyon.html">Koleksiyon</a></li>
+            <li><a href="ayna.html">Ayna</a></li>
+            <li><a href="hikayemiz.html">Hikâyemiz</a></li>
+            <li><a href="atolye.html">Atölye</a></li>
+            <li><a href="ayricaliklar.html">Ayrıcalıklar</a></li>
+        </ul>
+        <div class="mobile-nav-cta">
+            <button class="tema-dugmesi" type="button" aria-label="Temayı değiştir" style="margin-bottom: 1.5rem;">
+                <span class="tema-gece">Gece</span><i class="tema-ikon"></i><span class="tema-inci">İnci</span>
+            </button>
+            <a href="ayna.html" class="btn-primary">Aynada Dene</a>
+        </div>
+    </nav>
+
+    <!-- Salon Privé: üyelik, giriş, profil ve sepet.
+         Veriler ferhat-hesap.js ile tarayıcıda saklanır. -->
+    <section class="salon sayfa-ilk" id="salon">
+        <span class="salon-isik" aria-hidden="true"></span>
+        <div class="container">
+            <header class="salon-baslik">
+                <p class="ruya-etiket" lang="fr">Le Salon Privé</p>
+                <h1 class="salon-h1" id="salonH1">Maison'a <em>hoş geldiniz</em></h1>
+            </header>
+
+            <div class="salon-ic">
+                <!-- Sol: giriş / üyelik ya da üye profili -->
+                <div class="salon-hesap">
+
+                    <div class="salon-kart" id="girisAlani">
+                        <div class="salon-sekmeler" role="tablist">
+                            <button type="button" class="salon-sekme aktif" data-sekme="giris" role="tab" aria-selected="true">Giriş Yap</button>
+                            <button type="button" class="salon-sekme" data-sekme="uye" role="tab" aria-selected="false">Üye Ol</button>
+                            <span class="sekme-cizgi" aria-hidden="true"></span>
+                        </div>
+
+                        <form class="salon-form" id="girisFormu" method="post" novalidate>
+                            <p class="form-giris" lang="fr">Bon retour parmi nous.</p>
+                            <label class="salon-alan">
+                                <span>E-posta</span>
+                                <input type="email" name="eposta" autocomplete="email" required>
+                            </label>
+                            <label class="salon-alan">
+                                <span>Şifre</span>
+                                <input type="password" name="sifre" autocomplete="current-password" required>
+                                <button type="button" class="sifre-goster" aria-label="Şifreyi göster">Göster</button>
+                            </label>
+                            <p class="form-hata" aria-live="polite"></p>
+                            <button type="submit" class="salon-buton">Salona Girin</button>
+                        </form>
+
+                        <form class="salon-form" id="uyeFormu" method="post" novalidate hidden>
+                            <p class="form-giris" lang="fr">Rejoignez le Cercle Privé.</p>
+                            <label class="salon-alan">
+                                <span>Ad Soyad</span>
+                                <input type="text" name="ad" autocomplete="name" required>
+                            </label>
+                            <label class="salon-alan">
+                                <span>E-posta</span>
+                                <input type="email" name="eposta" autocomplete="email" required>
+                            </label>
+                            <label class="salon-alan">
+                                <span>Şifre <small>(en az 6 karakter)</small></span>
+                                <input type="password" name="sifre" autocomplete="new-password" minlength="6" required>
+                                <button type="button" class="sifre-goster" aria-label="Şifreyi göster">Göster</button>
+                                <i class="sifre-guc" aria-hidden="true"><b></b></i>
+                            </label>
+                            <label class="salon-onay">
+                                <input type="checkbox" name="bulten" checked>
+                                <span>Yeni kokulardan ve özel davetlerden haberdar olmak istiyorum.</span>
+                            </label>
+                            <p class="form-hata" aria-live="polite"></p>
+                            <button type="submit" class="salon-buton">Üyeliğimi Oluştur</button>
+                        </form>
+
+                        <ul class="salon-avantajlar">
+                            <li><b>I</b>Cercle Privé seviyeniz ve üye kartınız</li>
+                            <li><b>II</b>Sipariş geçmişiniz tek yerde</li>
+                            <li><b>III</b>Ücretsiz gravür ve imza kutusu</li>
+                        </ul>
+                    </div>
+
+                    <div class="salon-profil" id="profilAlani" hidden>
+                        <!-- Metal üye kartı: seviyeye göre renk değiştirir -->
+                        <div class="uye-karti" id="uyeKarti" data-seviye="Ivoire">
+                            <span class="kart-parilti" aria-hidden="true"></span>
+                            <div class="kart-ust">
+                                <span class="kart-marka">FERHAT</span>
+                                <span class="kart-cember" lang="fr">Cercle Privé</span>
+                            </div>
+                            <span class="kart-cip" aria-hidden="true"></span>
+                            <p class="kart-seviye" id="kartSeviye">Ivoire</p>
+                            <div class="kart-alt">
+                                <div><small>Üye</small><b id="kartAd">—</b></div>
+                                <div><small>N°</small><b id="kartNo">—</b></div>
+                                <div><small>Depuis</small><b id="kartYil">—</b></div>
+                            </div>
+                        </div>
+
+                        <div class="seviye-ilerleme">
+                            <p id="seviyeYazi"></p>
+                            <i><b id="seviyeCubuk"></b></i>
+                        </div>
+
+                        <div class="siparisler">
+                            <h2>Siparişlerim</h2>
+                            <ol id="siparisListe"></ol>
+                            <p class="siparis-bos" id="siparisBos">Henüz bir siparişiniz yok. İlk ritüeliniz sizi bekliyor.</p>
+                        </div>
+
+                        <button type="button" class="link-kesfet" id="cikisYap">Çıkış Yap</button>
+                    </div>
+                </div>
+
+                <!-- Sağ: sepet -->
+                <aside class="salon-sepet" id="sepet" aria-labelledby="sepetBaslik">
+                    <div class="sepet-ust">
+                        <p class="ruya-etiket" lang="fr">Votre Coffret</p>
+                        <h2 id="sepetBaslik">Sepetiniz <small id="sepetAdet"></small></h2>
+                    </div>
+
+                    <ul class="sepet-liste" id="sepetListe"></ul>
+
+                    <div class="sepet-bos" id="sepetBos">
+                        <span class="bos-muhur" aria-hidden="true">F</span>
+                        <p>Sepetiniz henüz boş.</p>
+                        <a class="link-kesfet" href="koleksiyon.html">Koleksiyonu Keşfedin</a>
+                    </div>
+
+                    <dl class="sepet-ozet" id="sepetOzet">
+                        <div><dt>Ara toplam</dt><dd id="araToplam">0 ₺</dd></div>
+                        <div><dt>İmza kutusu ve gravür</dt><dd>Ücretsiz</dd></div>
+                        <div><dt>Özel kurye</dt><dd>Ücretsiz</dd></div>
+                        <div class="ozet-toplam"><dt>Toplam</dt><dd id="genelToplam">0 ₺</dd></div>
+                    </dl>
+
+                    <button type="button" class="salon-buton" id="siparisVer">Siparişi Tamamla</button>
+                    <p class="sepet-not" id="sepetNot" aria-live="polite"></p>
+
+                    <!-- Sipariş onayı: mühür basılır -->
+                    <div class="siparis-onay" id="siparisOnay" hidden>
+                        <span class="onay-muhur" aria-hidden="true">F</span>
+                        <p class="ruya-etiket" lang="fr">Merci</p>
+                        <h3>Siparişiniz ritüele alındı</h3>
+                        <p id="onayNo"></p>
+                        <button type="button" class="link-kesfet" id="onayKapat">Tamam</button>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Sütun 1: Marka ve iletişim -->
+                <div class="footer-brand">
+                    <p class="footer-logo">Ferhat <span>Kozmetik</span></p>
+                    <p class="footer-tagline">
+                        Laboratuvardan şişeye: lüks parfüm ve makyajın en kişisel hali.
+                    </p>
+                    <div class="footer-contact-info">
+                        <p>Nişantaşı, Şişli</p>
+                        <p>İstanbul</p>
+                        <p><a href="tel:+902120000000">+90 (212) 000 00 00</a></p>
+                        <p><a href="mailto:vip@ferhatkozmetik.com">vip@ferhatkozmetik.com</a></p>
+                    </div>
+                </div>
+
+                <!-- Sütun 2: Koleksiyonlar -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Koleksiyonlar</h4>
+                    <ul class="footer-links">
+                        <li><a href="koleksiyon.html">Tüm Koleksiyonlar</a></li>
+                        <li><a href="koleksiyon.html#parfum">Parfüm</a></li>
+                        <li><a href="koleksiyon.html#dudak">Ruj &amp; Dudak</a></li>
+                        <li><a href="koleksiyon.html#goz">Göz Makyajı</a></li>
+                        <li><a href="koleksiyon.html#ten">Ten &amp; Pudra</a></li>
+                    </ul>
+                </div>
+
+                <!-- Sütun 3: Maison -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Maison</h4>
+                    <ul class="footer-links">
+                        <li><a href="ayna.html">Ayna</a></li>
+                        <li><a href="hikayemiz.html">Hikâyemiz</a></li>
+                        <li><a href="atolye.html">Atölye</a></li>
+                        <li><a href="ayricaliklar.html">Ayrıcalıklar</a></li>
+                        <li><a href="ayricaliklar.html#gravur">Kişiye Özel Gravür</a></li>
+                        <li><a href="ayricaliklar.html#vip">VIP Üyelik</a></li>
+                    </ul>
+                </div>
+
+                <!-- Sütun 4: Bu site hakkında -->
+                <div class="footer-column footer-about">
+                    <h4 class="footer-column-title">Bu Site Hakkında</h4>
+                    <p>
+                        Bu site, İleri CSS dersi için hazırlanmış bir öğrenci projesidir.
+                    </p>
+                    <p>
+                        Şablon: <a href="https://templatemo.com/tm-611-maison-doree" target="_blank">TemplateMo — Maison Doree</a>
+                    </p>
+                    <p>
+                        Görseller: <a href="https://unsplash.com" target="_blank">Unsplash</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer Alt -->
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 Ferhat Kozmetik. Tasarım: <a href="https://templatemo.com" target="_blank" rel="nofollow">TemplateMo</a></p>
+                <div class="footer-social">
+                    <a href="#">Instagram</a>
+                    <a href="#">Pinterest</a>
+                    <a href="#">Facebook</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="templatemo-maison-doree.js"></script>
+    <script src="ferhat-tema.js"></script>
+    <script src="ferhat-hesap.js"></script>
+    <script src="ferhat-efektler.js"></script>
+    <script src="ferhat-salon.js"></script>
+</body>
+</html>

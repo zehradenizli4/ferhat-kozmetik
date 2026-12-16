@@ -128,7 +128,10 @@ function urunKarti(urun, buyuk = false) {
             ${alt}
             <div class="urun-alt">
                <span class="urun-fiyat">${fiyat}</span>
-               ${link}
+               <div class="urun-eylem">
+                  ${link}
+                  <button type="button" class="urun-sepet" data-sepete data-ad="${urun.ad}" data-tur="${urun.tur}" data-fiyat="${urun.fiyat}" data-foto="${urun.foto}" aria-label="${urun.ad} sepete ekle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14l-1.2 12H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg></button>
+               </div>
             </div>
          </div>
       </article>`;

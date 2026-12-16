@@ -691,6 +691,7 @@
          </ul>
          <p class="formul-fiyat">${fiyat.toLocaleString('tr-TR')} ₺</p>
          <div class="formul-butonlar">
+            <button type="button" class="salon-buton" data-sepete data-ad="${kalp.fr} ${dip.fr}" data-tur="Formule Privée N° ${numara} · 50 ml" data-fiyat="${fiyat}">Sepete Ekle</button>
             <a class="btn-cam" href="ayricaliklar.html#gravur">Adınızla Gravürletin</a>
             <button type="button" class="link-kesfet" id="orgYeniden">Yeniden Besteleyin</button>
          </div>`;
