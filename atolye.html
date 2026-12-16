@@ -25,7 +25,7 @@ https://templatemo.com/tm-611-maison-doree
 
 -->
 </head>
-<body>
+<body class="koyu-hero">
     <!-- Özel altın imleç -->
     <div class="imlec" id="imlec" aria-hidden="true"></div>
     <div class="imlec-nokta" id="imlecNokta" aria-hidden="true"></div>
@@ -76,80 +76,57 @@ https://templatemo.com/tm-611-maison-doree
         </div>
     </nav>
 
-    <!-- Atölye: kaydırdıkça dolan koku piramidi -->
-    <section class="piramit" id="craftsmanship">
-        <div class="piramit-sabit">
-            <div class="container piramit-ic">
-                <div class="piramit-sol">
-                    <p class="ruya-etiket" lang="fr">L'Atelier · L'Or de Nuit</p>
-                    <h2 class="koleksiyon-h2">Bir kokunun<br><em>anatomisi</em></h2>
+    <!-- Atölye: koku orgu. Ziyaretçi üç kattan birer nota seçer,
+         şişe kat kat dolar ve ona özel bir formül kartı oluşur. -->
+    <section class="org sayfa-ilk" id="craftsmanship">
+        <div class="org-ic">
+            <header class="org-baslik">
+                <p class="ruya-etiket" lang="fr">L'Atelier · L'Orgue à Parfums</p>
+                <h1 class="org-h1">Kendi kokunuzu <em>besteleyin</em></h1>
+                <p class="org-aciklama">
+                    Parfümcünün orgu: katlar halinde dizilmiş esanslar. Her kattan
+                    bir nota seçin; Ferhat'ın atölyesinde size özel formülünüz
+                    hazırlansın.
+                </p>
+            </header>
 
-                    <ol class="notalar">
-                        <li class="nota" data-asama="1">
-                            <span class="nota-no">01</span>
-                            <div>
-                                <h3>Dip Notalar</h3>
-                                <p>Önce temel kurulur · Oud, amber, vanilya</p>
-                            </div>
-                        </li>
-                        <li class="nota" data-asama="2">
-                            <span class="nota-no">02</span>
-                            <div>
-                                <h3>Kalp Notaları</h3>
-                                <p>Sonra kalp atar · Damask gülü, yasemin, iris</p>
-                            </div>
-                        </li>
-                        <li class="nota" data-asama="3">
-                            <span class="nota-no">03</span>
-                            <div>
-                                <h3>Üst Notalar</h3>
-                                <p>En son ışıltı eklenir · Safran, bergamot, pembe biber</p>
-                            </div>
-                        </li>
-                    </ol>
+            <div class="org-sahne">
+                <!-- Sol: üç katlı esans orgu (JS doldurur) -->
+                <div class="org-raflar" id="orgRaflar"></div>
+
+                <!-- Sağ: dolan şişe ve formül -->
+                <div class="org-sag">
+                    <div class="org-sise" id="orgSise">
+                        <svg viewBox="0 0 200 300" aria-hidden="true">
+                            <defs>
+                                <clipPath id="orgSiseIci">
+                                    <path d="M36 118 Q36 104 50 104 H150 Q164 104 164 118 V270 Q164 284 150 284 H50 Q36 284 36 270 Z"/>
+                                </clipPath>
+                                <linearGradient id="orgCam" x1="0" x2="1">
+                                    <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
+                                    <stop offset=".18" stop-color="#fff" stop-opacity="0"/>
+                                    <stop offset=".85" stop-color="#fff" stop-opacity="0"/>
+                                    <stop offset="1" stop-color="#fff" stop-opacity=".1"/>
+                                </linearGradient>
+                            </defs>
+                            <g clip-path="url(#orgSiseIci)">
+                                <rect class="org-katman" data-kat="dip"  x="30" y="224" width="140" height="62"/>
+                                <rect class="org-katman" data-kat="kalp" x="30" y="166" width="140" height="58"/>
+                                <rect class="org-katman" data-kat="ust"  x="30" y="118" width="140" height="48"/>
+                            </g>
+                            <path d="M36 118 Q36 104 50 104 H150 Q164 104 164 118 V270 Q164 284 150 284 H50 Q36 284 36 270 Z" fill="url(#orgCam)"/>
+                            <path class="org-sise-cizgi" d="M36 118 Q36 104 50 104 H150 Q164 104 164 118 V270 Q164 284 150 284 H50 Q36 284 36 270 Z"/>
+                            <rect class="org-sise-cizgi" x="82" y="80" width="36" height="24"/>
+                            <rect class="org-sise-kapak" x="68" y="26" width="64" height="54" rx="3"/>
+                            <text class="org-sise-harf" x="100" y="62" text-anchor="middle">F</text>
+                            <circle class="org-damla" id="orgDamla" cx="100" cy="0" r="5"/>
+                        </svg>
+                    </div>
+
+                    <!-- Seçimler; üç nota seçilince formül kartına dönüşür -->
+                    <div class="org-secimler" id="orgSecimler" aria-live="polite"></div>
+                    <article class="org-formul" id="orgFormul" hidden></article>
                 </div>
-
-                <div class="piramit-sag" aria-hidden="true">
-                    <svg class="sise-kesit" viewBox="0 0 300 420">
-                        <defs>
-                            <clipPath id="siseIci">
-                                <path d="M118 120 h64 v20 q60 18 60 90 v130 q0 30 -30 30 h-124 q-30 0 -30 -30 v-130 q0 -72 60 -90 z"/>
-                            </clipPath>
-                            <linearGradient id="kat1" x1="0" x2="1"><stop offset="0" stop-color="#F3D9A4"/><stop offset="1" stop-color="#E8C27A"/></linearGradient>
-                            <linearGradient id="kat2" x1="0" x2="1"><stop offset="0" stop-color="#C98B6A"/><stop offset="1" stop-color="#A8604A"/></linearGradient>
-                            <linearGradient id="kat3" x1="0" x2="1"><stop offset="0" stop-color="#6B3A1E"/><stop offset="1" stop-color="#3E1F10"/></linearGradient>
-                        </defs>
-                        <!-- Sıvı katmanları: dipten yukarı dolar -->
-                        <g clip-path="url(#siseIci)">
-                            <rect class="sivi s3" x="0" y="290" width="300" height="100" fill="url(#kat3)"/>
-                            <rect class="sivi s2" x="0" y="215" width="300" height="75" fill="url(#kat2)"/>
-                            <rect class="sivi s1" x="0" y="150" width="300" height="65" fill="url(#kat1)"/>
-                        </g>
-                        <!-- Şişe çizgisi -->
-                        <path class="sise-cizgi" d="M118 120 h64 v20 q60 18 60 90 v130 q0 30 -30 30 h-124 q-30 0 -30 -30 v-130 q0 -72 60 -90 z"/>
-                        <rect class="sise-kapak" x="110" y="40" width="80" height="80" rx="6"/>
-                        <path class="sise-parlama" d="M80 210 q0 -40 30 -58" />
-                    </svg>
-                    <span class="malzeme m1">Oud</span>
-                    <span class="malzeme m2">Amber</span>
-                    <span class="malzeme m3">Damask Gülü</span>
-                    <span class="malzeme m4">Yasemin</span>
-                    <span class="malzeme m5">Safran</span>
-                    <span class="malzeme m6">Bergamot</span>
-                </div>
-            </div>
-            <div class="piramit-ilerleme"><span></span></div>
-        </div>
-    </section>
-
-    <!-- Atölye kapanışı -->
-    <section class="sayfa-gecis">
-        <div class="container">
-            <p class="ruya-etiket" lang="fr">L'Or de Nuit</p>
-            <h2 class="koleksiyon-h2">Bu kokuyu <em>adınızla</em> taşıyın.</h2>
-            <div class="sayfa-gecis-linkler">
-                <a href="ayricaliklar.html#gravur" class="btn-cam">Gravürle Sipariş Et</a>
-                <a href="koleksiyon.html#parfum" class="link-kesfet">Tüm Parfümler</a>
             </div>
         </div>
     </section>

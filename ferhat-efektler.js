@@ -550,6 +550,160 @@
    window.addEventListener('resize', guncelle);
    guncelle();
 })();
+
+/* ---------------------------------------------------------
+   ATÖLYE: KOKU ORGU
+   Üç raf (üst, kalp, dip) ve her rafta altı esans. Bir esansa
+   basınca o rafın seçimi olur, şişeye o renkte bir katman
+   dolar. Üç nota da seçilince ziyaretçiye özel formül kartı
+   oluşur: ad, numara, koku karakteri ve fiyat seçimlerden
+   hesaplanır.
+   --------------------------------------------------------- */
+(function kokuOrgu() {
+   const raflarKutu = document.getElementById('orgRaflar');
+   if (!raflarKutu) return;
+
+   const secimlerKutu = document.getElementById('orgSecimler');
+   const formulKutu = document.getElementById('orgFormul');
+   const damla = document.getElementById('orgDamla');
+
+   // fr: formül adında kullanılan Fransızca karşılık; fiyat: esansın katkısı (₺)
+   const RAFLAR = [
+      { kat: 'ust', no: '01', ad: 'Üst Notalar', not: 'İlk izlenim', esanslar: [
+         { ad: 'Bergamot',    aile: 'Narenciye', renk: '#E3C24A', fr: 'Bergamote', fiyat: 900 },
+         { ad: 'Safran',      aile: 'Baharatlı', renk: '#C8551E', fr: 'Safran',    fiyat: 2400 },
+         { ad: 'Pembe Biber', aile: 'Baharatlı', renk: '#D9677A', fr: 'Poivre',    fiyat: 1100 },
+         { ad: 'Neroli',      aile: 'Çiçeksi',   renk: '#F1DDA6', fr: 'Néroli',    fiyat: 1600 },
+         { ad: 'Lavanta',     aile: 'Aromatik',  renk: '#9C8AC9', fr: 'Lavande',   fiyat: 800 },
+         { ad: 'Limon',       aile: 'Narenciye', renk: '#EEDB5C', fr: 'Citron',    fiyat: 700 }
+      ]},
+      { kat: 'kalp', no: '02', ad: 'Kalp Notaları', not: 'Kokunun ruhu', esanslar: [
+         { ad: 'Damask Gülü', aile: 'Çiçeksi',   renk: '#C2405A', fr: 'Rose',       fiyat: 2600 },
+         { ad: 'Yasemin',     aile: 'Çiçeksi',   renk: '#F0E2BE', fr: 'Jasmin',     fiyat: 2300 },
+         { ad: 'İris',        aile: 'Pudralı',   renk: '#A99BD0', fr: 'Iris',       fiyat: 3200 },
+         { ad: 'Tuberoz',     aile: 'Çiçeksi',   renk: '#EADBCB', fr: 'Tubéreuse',  fiyat: 2100 },
+         { ad: 'Tarçın',      aile: 'Baharatlı', renk: '#9E5A2E', fr: 'Cannelle',   fiyat: 1200 },
+         { ad: 'Menekşe',     aile: 'Pudralı',   renk: '#7E5AA8', fr: 'Violette',   fiyat: 1500 }
+      ]},
+      { kat: 'dip', no: '03', ad: 'Dip Notalar', not: 'Tende kalan iz', esanslar: [
+         { ad: 'Ud',      aile: 'Odunsu',  renk: '#4A2A1A', fr: 'Noire',       fiyat: 4800 },
+         { ad: 'Amber',   aile: 'Amber',   renk: '#C88A2E', fr: "d'Ambre",     fiyat: 2200 },
+         { ad: 'Vanilya', aile: 'Gurme',   renk: '#E3C79A', fr: 'de Vanille',  fiyat: 1800 },
+         { ad: 'Sandal',  aile: 'Odunsu',  renk: '#B98B5E', fr: 'de Santal',   fiyat: 2600 },
+         { ad: 'Misk',    aile: 'Pudralı', renk: '#E6DACA', fr: 'Blanche',     fiyat: 1400 },
+         { ad: 'Paçuli',  aile: 'Odunsu',  renk: '#5E4B2C', fr: 'Sauvage',     fiyat: 1300 }
+      ]}
+   ];
+   const TABAN_FIYAT = 8500;   // Extrait de Parfum · 50 ml, el işçiliği dahil
+
+   const secim = { ust: null, kalp: null, dip: null };
+
+   /* --- Rafları çiz --- */
+   let sira = 0;
+   raflarKutu.innerHTML = RAFLAR.map(raf => `
+      <div class="org-raf" data-kat="${raf.kat}">
+         <p class="org-raf-baslik"><b>${raf.no}</b>${raf.ad} · ${raf.not}<em></em></p>
+         <div class="org-sira">
+            ${raf.esanslar.map((e, i) => {
+               // Yay: ortadaki şişeler alçakta, kenardakiler yukarıda
+               const yay = Math.pow(i - 2.5, 2) * -2.4;
+               return `
+               <button type="button" class="org-esans" data-kat="${raf.kat}" data-i="${i}"
+                       style="--renk:${e.renk};--yay:${yay.toFixed(1)}px;--sira:${sira++}"
+                       aria-label="${raf.ad}: ${e.ad}">
+                  <span class="esans-cam"><i></i></span>
+                  <span class="esans-ad">${e.ad}</span>
+                  <span class="esans-aile">${e.aile}</span>
+               </button>`;
+            }).join('')}
+         </div>
+      </div>`).join('');
+
+   raflarKutu.addEventListener('click', olay => {
+      const esansDugme = olay.target.closest('.org-esans');
+      if (!esansDugme) return;
+      const raf = RAFLAR.find(r => r.kat === esansDugme.dataset.kat);
+      const esans = raf.esanslar[esansDugme.dataset.i];
+      if (secim[raf.kat] === esans) return;
+      secim[raf.kat] = esans;
+      damlat(esans.renk);
+      guncelle();
+   });
+
+   function damlat(renk) {
+      damla.style.setProperty('--renk', renk);
+      damla.classList.remove('dus');
+      void damla.getBoundingClientRect();
+      damla.classList.add('dus');
+   }
+
+   function guncelle() {
+      const ilkBos = RAFLAR.find(r => !secim[r.kat]);
+
+      RAFLAR.forEach(raf => {
+         const e = secim[raf.kat];
+         const rafKutu = raflarKutu.querySelector(`.org-raf[data-kat="${raf.kat}"]`);
+         rafKutu.classList.toggle('dolu', !!e);
+         rafKutu.classList.toggle('sirada', ilkBos === raf);
+         rafKutu.querySelector('em').textContent = e ? e.ad : '';
+         rafKutu.querySelectorAll('.org-esans').forEach(d =>
+            d.classList.toggle('secili', e && raf.esanslar[d.dataset.i] === e));
+
+         const katman = document.querySelector(`.org-katman[data-kat="${raf.kat}"]`);
+         katman.classList.toggle('dolu', !!e);
+         if (e) katman.style.setProperty('--renk', e.renk);
+      });
+
+      const tamam = !ilkBos;
+      secimlerKutu.hidden = tamam;
+      formulKutu.hidden = !tamam;
+
+      if (!tamam) {
+         secimlerKutu.innerHTML = RAFLAR.map(raf => {
+            const e = secim[raf.kat];
+            return `
+               <p class="org-secim${e ? '' : ' bos'}" style="--renk:${e ? e.renk : 'transparent'}">
+                  <i></i><span>${raf.ad}</span><b>${e ? e.ad : 'seçilmedi'}</b>
+               </p>`;
+         }).join('');
+         return;
+      }
+      formulYaz();
+   }
+
+   function formulYaz() {
+      const { ust, kalp, dip } = secim;
+      // Aynı seçim hep aynı numarayı versin
+      const indeks = RAFLAR.map(r => r.esanslar.indexOf(secim[r.kat]));
+      const numara = String(1000 + indeks[0] * 37 + indeks[1] * 211 + indeks[2] * 1297).padStart(4, '0');
+      const aileler = [...new Set([kalp.aile, dip.aile, ust.aile])].join(' · ');
+      const fiyat = TABAN_FIYAT + ust.fiyat + kalp.fiyat + dip.fiyat;
+
+      formulKutu.innerHTML = `
+         <p class="formul-no">N° ${numara} · FORMULE PRIVÉE</p>
+         <h2 class="formul-ad" lang="fr">${kalp.fr} ${dip.fr}</h2>
+         <p class="formul-tur">Extrait de Parfum · 50 ml</p>
+         <p class="formul-karakter">${aileler}</p>
+         <ul class="formul-notalar">
+            <li><span>Üst</span><b>${ust.ad}</b></li>
+            <li><span>Kalp</span><b>${kalp.ad}</b></li>
+            <li><span>Dip</span><b>${dip.ad}</b></li>
+         </ul>
+         <p class="formul-fiyat">${fiyat.toLocaleString('tr-TR')} ₺</p>
+         <div class="formul-butonlar">
+            <a class="btn-cam" href="ayricaliklar.html#gravur">Adınızla Gravürletin</a>
+            <button type="button" class="link-kesfet" id="orgYeniden">Yeniden Besteleyin</button>
+         </div>`;
+
+      document.getElementById('orgYeniden').addEventListener('click', () => {
+         secim.ust = secim.kalp = secim.dip = null;
+         guncelle();
+      });
+   }
+
+   guncelle();
+})();
+
 /* ---------- 8. Gravür stüdyosu ----------
    Yazılan metin şişedeki SVG yazısına aktarılır; yazı tipi,
    kutu ve kurdele seçimleri sahnenin data- değerlerine yazılır. */
