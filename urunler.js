@@ -100,10 +100,29 @@ const URUNLER = [
    { kat: 'ten', ad: 'Palette Joues',   tur: "5'li Allık Paleti",     tonlar: ['#E890A0', '#D07080', '#F0A890'], fiyat: 3800, rozet: '',         foto: '1602558618194-3037081afe0d' },
    { kat: 'ten', ad: 'Blush Velours',   tur: 'Toz Allık',             tonlar: ['#B87078', '#A05A62'],            fiyat: 2700, rozet: '',         foto: '1632322781997-8fb327c7ac9b' },
    { kat: 'ten', ad: 'Teint Nu',        tur: 'Ten Eşitleyici',        tonlar: ['#E8C8A8', '#D4AE8A', '#A07450', '#6B4630'],            fiyat: 3900, rozet: '',         foto: '1716287384717-972e03bf4179' },
-   { kat: 'ten', ad: 'Mosaïque',        tur: 'Aydınlatıcı Mozaik',    tonlar: ['#E8B8A0', '#C99080', '#F0D0B8'], fiyat: 3500, rozet: '',         foto: '1606876430311-6b09172238b9' }
+   { kat: 'ten', ad: 'Mosaïque',        tur: 'Aydınlatıcı Mozaik',    tonlar: ['#E8B8A0', '#C99080', '#F0D0B8'], fiyat: 3500, rozet: '',         foto: '1606876430311-6b09172238b9' },
+
+   // Hediye setleri: imza kutusunda, kurdele ve mühürle
+   { kat: 'set', ad: 'Coffret Royal',      tur: 'Parfüm & Ruj Seti',      detay: "L'Or de Nuit 50 ml · Rouge Absolu · Gravür",  fiyat: 16900, rozet: 'Numaralı', foto: '1638225437870-1090bc859162' },
+   { kat: 'set', ad: 'Le Rituel Noir',     tur: 'Tam Ritüel Kutusu',      detay: 'Parfüm · Ruj · Allık · Kokulu Mum',            fiyat: 22500, rozet: 'Yeni',     foto: '1761156337873-b9c9d3d43ebe' },
+   { kat: 'set', ad: "Trésor d'Or",        tur: 'Altın Hediye Kutusu',    detay: 'Or Liquide 30 ml · Gloss Doré',                fiyat: 21400, rozet: '',         foto: '1672575007490-8b4764e43e68' },
+   { kat: 'set', ad: 'Discovery Privée',   tur: "6'lı Mini Parfüm Seti",  detay: '6 × 10 ml imza koku',                         fiyat: 6900,  rozet: 'Yeni',     foto: '1764385827123-45525c44373c' },
+   { kat: 'set', ad: 'Duo Rubis',          tur: 'Parfüm & Ruj İkilisi',   detay: 'Rubis 50 ml · Cerise',                         fiyat: 16800, rozet: '',         foto: '1671150590216-f138600130ce' },
+   { kat: 'set', ad: 'Rose Éternelle',     tur: 'Gül Koleksiyonu Kutusu', detay: 'Belle Rose · Rose Céleste mini · Gül Mum',     fiyat: 14600, rozet: '',         foto: '1625552186152-668cd2f0b707' },
+   { kat: 'set', ad: 'Trio Rouge',         tur: "3'lü Ruj Kutusu",        detay: 'Rouge Absolu · Cerise · Laque de Nuit',        fiyat: 8200,  rozet: '',         foto: '1570088727237-68500d217455' },
+   { kat: 'set', ad: 'Palette des Saisons',tur: 'Dudak & Allık Seti',     detay: '4 ruj tonu · Blush Rubis',                     fiyat: 9400,  rozet: '',         foto: '1631214499500-2e34edcaccfe' },
+   { kat: 'set', ad: 'Atelier Pinceaux',   tur: 'Fırça & Ten Seti',       detay: '5 fırça · Teint Soie · Poudre Compacte',       fiyat: 8900,  rozet: '',         foto: '1596462502278-27bfdc403348' },
+   { kat: 'set', ad: 'Nuit Bleue',         tur: 'Erkek Hediye Seti',      detay: 'Bois Secret 50 ml · Ud Sabunu',                fiyat: 17400, rozet: '',         foto: '1669994814741-fa5a07c97c67' },
+   { kat: 'set', ad: 'Jardin Secret',      tur: 'Bahar Kutusu',           detay: "Jardin d'Hiver · Pétale Nu mini · Nude Soie",  fiyat: 13200, rozet: '',         foto: '1707944145479-12755f0434d8' },
+   { kat: 'set', ad: 'Bouquet Poudré',     tur: 'Pudra Hediye Seti',      detay: 'Iris Poudré 50 ml · Rosé Pétale',              fiyat: 12300, rozet: '',         foto: '1521478706270-f2e33c203d95' },
+   { kat: 'set', ad: 'Écrin Rose',         tur: 'Pembe Hediye Kutusu',    detay: 'Lumière 50 ml · Glow Rosé',                    fiyat: 10600, rozet: '',         foto: '1617118601021-4992c028fe5d' },
+   { kat: 'set', ad: 'Soirée',             tur: 'Gece Makyaj Seti',       detay: 'Rouge Velours · Rimel · Göz Kalemi',           fiyat: 7600,  rozet: '',         foto: '1509024102370-fd7802f4a7a7' },
+   { kat: 'set', ad: 'Petit Cadeau',       tur: 'Mini Keşif Kutusu',      detay: '3 × 10 ml parfüm · Mini Ruj',                  fiyat: 4200,  rozet: '',         foto: '1668463876833-339717e58c4c' },
+   { kat: 'set', ad: 'Coffret Doré',       tur: 'Lüks Ritüel Seti',       detay: 'Ambre Noir · Rouge Absolu · İpek Kurdele',     fiyat: 19800, rozet: '',         foto: '1764385827580-7a602f33c524' },
+   { kat: 'set', ad: 'Cadeau Signature',   tur: 'Kişiye Özel Kutu',       detay: 'Seçtiğiniz parfüm · Gravür · Mühür',           fiyat: 15500, rozet: 'Özel',     foto: '1713496736683-ffb12c754c27' }
 ];
 
-const KATEGORI_ADLARI = { parfum: 'Parfüm', dudak: 'Dudak', goz: 'Göz', ten: 'Ten' };
+const KATEGORI_ADLARI = { parfum: 'Parfüm', dudak: 'Dudak', goz: 'Göz', ten: 'Ten', set: 'Hediye Seti' };
 
 /* Bir ürün için kart HTML'i üretir.
    buyuk: true ise kart iki satır kaplar (vitrin için). */
@@ -113,8 +132,10 @@ function urunKarti(urun, buyuk = false) {
    const alt = urun.tonlar
       ? `<div class="tonlar" aria-label="Renk tonları">${urun.tonlar.map(t => `<i style="--ton:${t}"></i>`).join('')}</div>`
       : `<p class="urun-nota">${urun.detay}</p>`;
-   // Tüm makyaj ürünleri aynada o ürün seçili açılır, parfümler gravürle alınır
-   const link = urun.kat === 'parfum'
+   // Makyaj ürünleri aynada açılır, parfümler gravürle alınır, setler kutu ritüeline gider
+   const link = urun.kat === 'set'
+      ? '<a href="ayricaliklar.html" class="urun-link">Ritüeli Gör</a>'
+      : urun.kat === 'parfum'
       ? '<a href="ayricaliklar.html#gravur" class="urun-link">Gravürle Al</a>'
       : `<a href="ayna.html?urun=${encodeURIComponent(urun.ad)}" class="urun-link">Aynada Dene</a>`;
 
