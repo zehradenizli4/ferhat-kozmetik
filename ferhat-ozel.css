@@ -3032,16 +3032,17 @@ body.imlec-basili .imlec {
 /* ---------- Fotoğraf: dalga ile açılır ---------- */
 .damla-gorsel {
 	clip-path: circle(150vmax at var(--darbe-x) var(--darbe-y));
-	/* Fotoğraf aynalanır: altın sağda akar, başlık soldaki siyahta kalır */
-	transform: scale(calc(1 + var(--cik, 0) * 0.08)) scaleX(-1);
+	transform: scale(calc(1 + var(--cik, 0) * 0.08));
 	animation: dalga-ac 2s 1.5s cubic-bezier(.65, 0, .25, 1) both;
 }
 
 .damla-gorsel img {
-	width: 100%;
+	/* Şişe başlığın sağında kalsın diye görsel sağa kaydırılır */
+	width: 118%;
+	margin-left: 4%;
 	height: 100%;
 	object-fit: cover;
-	object-position: 30% 50%;
+	object-position: 62% 55%;
 	animation: yavas-yaklas 8s 1.5s cubic-bezier(.2, .6, .2, 1) both;
 }
 
@@ -3076,7 +3077,7 @@ body.imlec-basili .imlec {
 .damla-karartma {
 	background:
 		linear-gradient(to top, rgba(6, 5, 4, 0.92), rgba(6, 5, 4, 0.1) 60%),
-		linear-gradient(to right, rgba(6, 5, 4, 0.55), transparent 55%);
+		linear-gradient(to right, rgba(6, 5, 4, 0.72), rgba(6, 5, 4, 0.25) 45%, transparent 65%);
 	pointer-events: none;
 }
 
@@ -3486,6 +3487,7 @@ body.imlec-basili .imlec {
 
 @media (max-width: 760px) {
 	.damla-hero { height: 260vh; --darbe-y: 38%; }
+	.damla-gorsel img { width: 100%; margin-left: 0; object-position: 66% 50%; }
 	.damla-metin { bottom: 9vh; right: 1.4rem; }
 	.damla-linkler { flex-direction: column; align-items: flex-start; gap: 1.4rem; }
 	.damla-kose, .damla-kaydir { display: none; }
